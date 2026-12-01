@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Fire Safety Operations',
-    'version': '14.0.1.0.25',
+    'version': '14.0.1.0.26',
     'author': 'CPA Books',
-    'summary': 'Fire alarm and fire fighting jobs from inspection and quotation to invoice',
+    'summary': 'Fire alarm and fire fighting contractor jobs: CRM lead, site inspection, quotation, project, materials, testing, handover certificate, invoice and payment',
     'sequence': -95,
     'description': """
 CPABooks FAFF — One job → One wizard → Start to Finish.
 CRM → Inspection → Estimate → Quotation → Project → Materials →
 Execute → Test → Handover → Invoice → Payment.
+
+Keywords: fire safety, fire alarm, fire fighting, fire protection, fire contractor, sprinkler, site inspection, handover certificate, MEP contractor, maintenance job.
     """,
     'category': 'Services/Fire Safety',
     'website': 'https://www.cpabooks.co',
@@ -17,7 +19,7 @@ Execute → Test → Handover → Invoice → Payment.
     'price': 0.00,
     'currency': 'USD',
     'live_test_url': 'https://cpabooks.org/contactus?debug=1',
-    'images': ['static/description/fire_safety_banner_20261116.jpg'],
+    'images': ['static/description/safety_banner.jpg'],
     'depends': [
         'crm',
         'sale_management',

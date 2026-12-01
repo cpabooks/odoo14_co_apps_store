@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Restaurant Recipe Costing',
-    'summary': 'Restaurant recipe book, food costing, ingredient consumption and closing stock',
+    'summary': 'Restaurant recipe book and food cost: ingredient cost per dish, selling price and margin, theoretical consumption, actual vs theoretical variance and closing stock',
     'description': """
 Recipe Book for restaurants on Odoo 14.
 
@@ -10,8 +10,10 @@ Recipe Book for restaurants on Odoo 14.
 * Build theoretical ingredient consumption from confirmed sales.
 * Enter chef closing stock and see variance against theoretical use.
 * Load sample recipes, then clone them into live recipes.
+
+Keywords: recipe costing, food cost, restaurant, recipe book, menu costing, ingredients, kitchen, F&B, food and beverage, stock variance.
     """,
-    'version': '14.0.1.0.46',
+    'version': '14.0.1.0.47',
     'category': 'Operations/Restaurant',
     'author': 'CPA Books',
     'website': 'https://www.cpabooks.co',
@@ -43,7 +45,7 @@ Recipe Book for restaurants on Odoo 14.
         'static/src/xml/dashboard.xml',
         'static/src/xml/key_results.xml',
     ],
-    'images': ['static/description/recipe_costing_banner_20261116.jpg'],
+    'images': ['static/description/costing_banner.jpg'],
     'installable': True,
     'application': True,
     'auto_install': False,

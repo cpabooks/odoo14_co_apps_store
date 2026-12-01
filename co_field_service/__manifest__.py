@@ -2,10 +2,12 @@
 {
     'name': 'Onsite Service Management',
 
-    'summary': "Complaint registration, site visit, quotation, work and invoice",
+    'summary': 'Field service management: customer complaint, technician site visit, onsite quotation, work order, material issue, job completion report and invoice',
     'description': """
 Field Service — register a complaint, visit the site, issue a quotation,
 do the work, invoice and close.
+
+Keywords: field service, FSM, service order, complaint management, technician, site visit, work order, job card, job completion report, maintenance service.
     """,
     'author': 'CPA Books',
     'website': "https://www.cpabooks.co",
@@ -15,13 +17,13 @@ do the work, invoice and close.
     'currency': 'USD',
     'live_test_url': 'https://cpabooks.org/contactus?debug=1',
     'sequence': -90,
-    'images': ['static/description/field_service_banner_20261116.jpg'],
+    'images': ['static/description/service_banner.jpg'],
 
     # Categories can be used to filter modules in modules listing
     # Check https://github.com/odoo/odoo/blob/14.0/odoo/addons/base/data/ir_module_category_data.xml
     # for the full list
     'category': 'Services/Field Service',
-    'version': '14.0.1.1.1',
+    'version': '14.0.1.1.2',
 
     # any module necessary for this one to work correctly
     'depends': [

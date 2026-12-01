@@ -3,11 +3,14 @@
 # After adding or replacing that file: Apps > Update Apps List (developer mode).
 {
     'name': 'Facilities and AMC',
-    'version': '14.0.1.1.170',
+    'version': '14.0.1.1.171',
     'author': 'CPA Books',
-    'summary': 'Facility management, CAFM, AMC contracts, PPM and maintenance service calls',
+    'summary': 'Facility management (CAFM): AMC maintenance contracts, planned preventive maintenance (PPM), service requests, towers, floors, units and monthly billing',
     'sequence': -100,
-    'description': """CPABooks CAFM for UAE facilities management operations.""",
+    'description': """CPABooks CAFM for UAE facilities management operations.
+
+Keywords: facility management, CAFM, AMC, annual maintenance contract, PPM, preventive maintenance, service request, maintenance ticket, property maintenance, building maintenance.
+    """,
     'category': 'Services/Facility Management',
     'website': 'https://www.cpabooks.co',
     'support': 'info@cpabooks.org',
@@ -15,7 +18,7 @@
     'price': 0.00,
     'currency': 'USD',
     'live_test_url': 'https://cpabooks.org/contactus?debug=1',
-    'images': ['static/description/cafm_banner_20261116.jpg'],
+    'images': ['static/description/cafm_banner.jpg'],
     'depends': [
         'co_document_sequences',
         'maintenance',
