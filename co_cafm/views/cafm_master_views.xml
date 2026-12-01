@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <data>
-        <record id="view_cpabooks_cafm_location_tree" model="ir.ui.view">
+        <record id="view_cafm_cpa_location_tree" model="ir.ui.view">
             <field name="name">cpabooks.cafm.location.tree</field>
             <field name="model">cpabooks.cafm.location</field>
             <field name="arch" type="xml">
-                <tree>
+                <list>
                     <field name="name"/>
                     <field name="active"/>
-                </tree>
+                </list>
             </field>
         </record>
 
-        <record id="view_cpabooks_cafm_location_form" model="ir.ui.view">
+        <record id="view_cafm_cpa_location_form" model="ir.ui.view">
             <field name="name">cpabooks.cafm.location.form</field>
             <field name="model">cpabooks.cafm.location</field>
             <field name="arch" type="xml">
@@ -28,31 +28,31 @@
             </field>
         </record>
 
-        <record id="action_cpabooks_cafm_locations" model="ir.actions.act_window">
+        <record id="action_cafm_cpa_locations" model="ir.actions.act_window">
             <field name="name">Locations</field>
             <field name="res_model">cpabooks.cafm.location</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
         </record>
 
-        <menuitem id="menu_cpabooks_cafm_locations"
+        <menuitem id="menu_cafm_cpa_locations"
                   name="Location Master"
-                  parent="menu_cpabooks_cafm_configuration"
-                  action="action_cpabooks_cafm_locations"
+                  parent="menu_cafm_cpa_configuration"
+                  action="action_cafm_cpa_locations"
                   sequence="10"/>
 
-        <record id="view_cpabooks_cafm_contact_person_tree" model="ir.ui.view">
+        <record id="view_cafm_cpa_contact_person_tree" model="ir.ui.view">
             <field name="name">cpabooks.cafm.contact.person.tree</field>
             <field name="model">cpabooks.cafm.contact.person</field>
             <field name="arch" type="xml">
-                <tree editable="bottom">
+                <list editable="bottom">
                     <field name="name"/>
                     <field name="mobile"/>
                     <field name="active"/>
-                </tree>
+                </list>
             </field>
         </record>
 
-        <record id="view_cpabooks_cafm_contact_person_form" model="ir.ui.view">
+        <record id="view_cafm_cpa_contact_person_form" model="ir.ui.view">
             <field name="name">cpabooks.cafm.contact.person.form</field>
             <field name="model">cpabooks.cafm.contact.person</field>
             <field name="arch" type="xml">
@@ -69,30 +69,30 @@
             </field>
         </record>
 
-        <record id="action_cpabooks_cafm_contact_persons" model="ir.actions.act_window">
+        <record id="action_cafm_cpa_contact_persons" model="ir.actions.act_window">
             <field name="name">Contact Persons</field>
             <field name="res_model">cpabooks.cafm.contact.person</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
         </record>
 
-        <menuitem id="menu_cpabooks_cafm_contact_persons"
+        <menuitem id="menu_cafm_cpa_contact_persons"
                   name="Contact Persons"
-                  parent="menu_cpabooks_cafm_configuration"
-                  action="action_cpabooks_cafm_contact_persons"
+                  parent="menu_cafm_cpa_configuration"
+                  action="action_cafm_cpa_contact_persons"
                   sequence="20"/>
 
-        <record id="view_cpabooks_cafm_customer_group_tree" model="ir.ui.view">
+        <record id="view_cafm_cpa_customer_group_tree" model="ir.ui.view">
             <field name="name">cpabooks.cafm.customer.group.tree</field>
             <field name="model">cpabooks.cafm.customer.group</field>
             <field name="arch" type="xml">
-                <tree editable="bottom">
+                <list editable="bottom">
                     <field name="name"/>
                     <field name="active"/>
-                </tree>
+                </list>
             </field>
         </record>
 
-        <record id="view_cpabooks_cafm_customer_group_form" model="ir.ui.view">
+        <record id="view_cafm_cpa_customer_group_form" model="ir.ui.view">
             <field name="name">cpabooks.cafm.customer.group.form</field>
             <field name="model">cpabooks.cafm.customer.group</field>
             <field name="arch" type="xml">
@@ -108,16 +108,16 @@
             </field>
         </record>
 
-        <record id="action_cpabooks_cafm_customer_groups" model="ir.actions.act_window">
+        <record id="action_cafm_cpa_customer_groups" model="ir.actions.act_window">
             <field name="name">Customer Groups</field>
             <field name="res_model">cpabooks.cafm.customer.group</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
         </record>
 
-        <menuitem id="menu_cpabooks_cafm_customer_groups"
+        <menuitem id="menu_cafm_cpa_customer_groups"
                   name="Customer Groups"
-                  parent="menu_cpabooks_cafm_configuration"
-                  action="action_cpabooks_cafm_customer_groups"
+                  parent="menu_cafm_cpa_configuration"
+                  action="action_cafm_cpa_customer_groups"
                   sequence="30"/>
     </data>
 </odoo>

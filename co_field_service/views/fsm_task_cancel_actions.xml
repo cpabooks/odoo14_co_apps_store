@@ -33,7 +33,7 @@
         <field name="binding_model_id" ref="project.model_project_task"/>
         <field name="binding_type">action</field>
         <field name="binding_view_types">list</field>
-        <field name="groups_id" eval="[(4, ref('co_field_service.group_fsm_manager'))]"/>
+        <field name="group_ids" eval="[(4, ref('co_field_service.group_fsm_manager'))]"/>
         <field name="state">code</field>
         <field name="code">action = records.action_fsm_delete_selected()</field>
     </record>
@@ -44,7 +44,7 @@
         <field name="binding_model_id" ref="project.model_project_task"/>
         <field name="binding_type">action</field>
         <field name="binding_view_types">list</field>
-        <field name="groups_id" eval="[(4, ref('co_field_service.group_fsm_manager'))]"/>
+        <field name="group_ids" eval="[(4, ref('co_field_service.group_fsm_manager'))]"/>
         <field name="state">code</field>
         <field name="code">action = records.action_fsm_archive_selected()</field>
     </record>

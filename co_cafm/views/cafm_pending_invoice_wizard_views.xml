@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
-    <record id="view_cpabooks_cafm_pending_invoice_wizard_form" model="ir.ui.view">
+    <record id="view_cafm_cpa_pending_invoice_wizard_form" model="ir.ui.view">
         <field name="name">cpabooks.cafm.pending.invoice.wizard.form</field>
         <field name="model">cpabooks.cafm.pending.invoice.wizard</field>
         <field name="arch" type="xml">
@@ -44,17 +44,17 @@
         </field>
     </record>
 
-    <record id="action_cpabooks_cafm_pending_invoice_wizard" model="ir.actions.act_window">
+    <record id="action_cafm_cpa_pending_invoice_wizard" model="ir.actions.act_window">
         <field name="name">Create Pending Invoice</field>
         <field name="res_model">cpabooks.cafm.pending.invoice.wizard</field>
         <field name="view_mode">form</field>
-        <field name="view_id" ref="view_cpabooks_cafm_pending_invoice_wizard_form"/>
+        <field name="view_id" ref="view_cafm_cpa_pending_invoice_wizard_form"/>
         <field name="target">new</field>
     </record>
 
-    <menuitem id="menu_cpabooks_cafm_pending_invoices"
+    <menuitem id="menu_cafm_cpa_pending_invoices"
               name="Create Pending Invoice"
-              parent="menu_cpabooks_cafm_amc"
-              action="action_cpabooks_cafm_pending_invoice_wizard"
+              parent="menu_cafm_cpa_amc"
+              action="action_cafm_cpa_pending_invoice_wizard"
               sequence="21"/>
 </odoo>

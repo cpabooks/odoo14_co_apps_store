@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Community build: these open the same statements as the main dashboard.
+         Enterprise account.financial.html.report is not required. -->
     <record id="action_afg_multico_profit_loss" model="ir.actions.client">
         <field name="name">Profit and Loss</field>
         <field name="tag">audited_financials_dashboard</field>

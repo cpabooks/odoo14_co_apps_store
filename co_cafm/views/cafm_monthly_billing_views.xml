@@ -45,15 +45,15 @@
     </record>
 
     <!-- Main table = billed + unbilled in the same client row -->
-    <menuitem id="menu_cpabooks_cafm_monthly_billing_table"
+    <menuitem id="menu_cafm_cpa_monthly_billing_table"
               name="Monthly Billing Table"
-              parent="menu_cpabooks_cafm_amc"
+              parent="menu_cafm_cpa_amc"
               action="cafm_monthly_billing_pending_server"
               sequence="15"/>
 
-    <menuitem id="menu_cpabooks_cafm_monthly_billing_pending"
+    <menuitem id="menu_cafm_cpa_monthly_billing_pending"
               name="Monthly Billing Table - Invoiced"
-              parent="menu_cpabooks_cafm_amc"
+              parent="menu_cafm_cpa_amc"
               action="cafm_monthly_billing_invoiced_server"
               sequence="16"/>
 </odoo>

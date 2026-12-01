@@ -1,23 +1,27 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Fire Safety Operations',
-    'version': '14.0.1.0.25',
+    'version': '19.0.1.0.25',
     'author': 'CPA Books',
-    'summary': 'Fire alarm and fire fighting jobs from inspection and quotation to invoice',
+    'summary': 'Fire alarm and fire fighting contractor jobs: CRM lead, site inspection, quotation, project, materials, testing, handover certificate, invoice and payment',
     'sequence': -95,
     'description': """
 CPABooks FAFF — One job → One wizard → Start to Finish.
 CRM → Inspection → Estimate → Quotation → Project → Materials →
 Execute → Test → Handover → Invoice → Payment.
-    """,
+
+Keywords: fire safety, fire alarm, fire fighting, fire protection, fire contractor, sprinkler, site inspection, handover certificate, MEP contractor, maintenance job.
+""",
     'category': 'Services/Fire Safety',
     'website': 'https://www.cpabooks.co',
     'support': 'info@cpabooks.org',
     'license': 'LGPL-3',
-    'price': 0.00,
+    'price': 0.0,
     'currency': 'USD',
+    'images': [
+        'static/description/safety_banner.jpg',
+    ],
     'live_test_url': 'https://cpabooks.org/contactus?debug=1',
-    'images': ['static/description/fire_safety_banner_20261116.jpg'],
     'depends': [
         'crm',
         'sale_management',
@@ -27,6 +31,7 @@ Execute → Test → Handover → Invoice → Payment.
         'account',
         'mail',
         'hr',
+        'hr_timesheet',
         'co_document_sequences',
     ],
     'data': [
@@ -35,7 +40,6 @@ Execute → Test → Handover → Invoice → Payment.
         'data/sequence.xml',
         'data/job_type_data.xml',
         'data/default_task_data.xml',
-        'views/faff_backend_assets.xml',
         'views/faff_config_views.xml',
         'views/faff_job_views.xml',
         'views/faff_visit_views.xml',
@@ -55,10 +59,25 @@ Execute → Test → Handover → Invoice → Payment.
         'report/faff_mis_templates.xml',
     ],
     'demo': [],
-    'qweb': [
-        'static/src/xml/faff_dashboard.xml',
-        'static/src/xml/faff_process_flow.xml',
-    ],
+    'assets': {
+        'web.assets_backend': [
+            ('include', 'web._assets_jquery'),
+            'co_fire_safety/static/src/css/faff_backend_shell.css',
+            'co_fire_safety/static/src/css/faff_ui_theme_default.css',
+            'co_fire_safety/static/src/css/faff_dashboard.css',
+            'co_fire_safety/static/src/css/faff_process_wizard.css',
+            'co_fire_safety/static/src/css/faff_process_flow.css',
+            'co_fire_safety/static/src/js/legacy_compat.js',
+            'co_fire_safety/static/src/js/faff_ui_theme.js',
+            'co_fire_safety/static/src/js/faff_shell_sidebar.js',
+            'co_fire_safety/static/src/js/faff_dashboard.js',
+            'co_fire_safety/static/src/js/faff_process_flow.js',
+            'co_fire_safety/static/src/js/faff_wizard_progress_html.js',
+            'co_fire_safety/static/src/xml/faff_dashboard.xml',
+            'co_fire_safety/static/src/xml/faff_process_flow.xml',
+            'co_fire_safety/static/src/xml/faff_wizard_progress_html.xml',
+        ],
+    },
     'installable': True,
     'application': True,
     'auto_install': False,

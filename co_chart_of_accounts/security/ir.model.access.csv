@@ -29,7 +29,7 @@ access_coa_ifrs_coding_preview_line_account_manager,coa.ifrs.coding.preview.line
 access_coa_ifrs_name_suggestion_wizard_account_manager,coa.ifrs.name.suggestion.wizard account manager,model_coa_ifrs_name_suggestion_wizard,account.group_account_manager,1,1,1,1
 access_coa_ifrs_reset_confirm_wizard,coa.ifrs.reset.confirm.wizard,model_coa_ifrs_reset_confirm_wizard,base.group_system,1,1,1,1
 access_coa_ifrs_reset_confirm_wizard_account_manager,coa.ifrs.reset.confirm.wizard account manager,model_coa_ifrs_reset_confirm_wizard,account.group_account_manager,1,1,1,1
-access_function_call_coa,function_call_coa,model_function_call,account.group_account_manager,1,1,1,1
-access_coa_create,coa_create,model_coa_create,account.group_account_manager,1,1,1,1
+access_function_call_coa,function_call_coa,model_function_call,base.group_user,1,1,1,1
+access_coa_create,coa_create,model_coa_create,base.group_user,1,1,1,1
 access_success_message_wizard,success_message_wizard,model_success_message_wizard,base.group_user,1,1,1,1
-access_account_group_user_coa,account.group.user.coa,account.model_account_group,account.group_account_manager,1,1,1,1
+access_account_group_user_coa,account.group.user.coa,account.model_account_group,base.group_user,1,1,1,1

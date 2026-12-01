@@ -256,7 +256,7 @@ class CafmDashboard(models.AbstractModel):
             )
         views = action.get('views') or []
         action['views'] = [
-            [view_id, mode if mode != 'tree' else 'list']
+            [view_id, mode if mode != 'list' else 'list']
             for view_id, mode in views
         ] or [[False, 'list'], [False, 'form']]
         # Never drop into create-form when opening dashboard drills.
@@ -308,8 +308,8 @@ class CafmDashboard(models.AbstractModel):
             'type': 'ir.actions.act_window',
             'name': name or _('Call Register'),
             'res_model': 'maintenance.request',
-            'view_mode': 'tree,form',
-            'views': [[tree_view.id, 'tree'], [form_view.id, 'form']],
+            'view_mode': 'list,form',
+            'views': [[tree_view.id, 'list'], [form_view.id, 'form']],
             'search_view_id': [search_view.id, 'search'],
             'domain': merged_domain,
             'context': {},
@@ -545,7 +545,7 @@ class CafmDashboard(models.AbstractModel):
             ], 'fa-money', action_xmlid=_CALL_LIST_ACTION),
             self._kpi('Material Draft', Stock, [('state', '=', 'draft')], 'fa-cubes'),
             self._kpi('Active AMC', Contract, [('contract_status', '=', 'active')], 'fa-file-text-o',
-                      action_xmlid='co_cafm.action_cpabooks_cafm_amc'),
+                      action_xmlid='co_cafm.action_cafm_cpa_amc'),
         ]
 
     @api.model
@@ -570,7 +570,7 @@ class CafmDashboard(models.AbstractModel):
                     self._item('All AMC calls', Call, [('call_type', '=', 'amc')], 'progress',
                                action_xmlid=_CALL_LIST_ACTION),
                     self._item('Active AMC contracts', Contract, [('contract_status', '=', 'active')], 'progress',
-                               action_xmlid='co_cafm.action_cpabooks_cafm_amc'),
+                               action_xmlid='co_cafm.action_cafm_cpa_amc'),
                 ],
             },
             {
@@ -646,7 +646,7 @@ class CafmDashboard(models.AbstractModel):
                 self._item('Contract orders — pending invoice', Order, [
                     ('invoice_id', '=', False),
                     ('state', 'in', ['draft', 'order']),
-                ], 'pending', action_xmlid='co_cafm.action_cpabooks_cafm_pending_orders_to_invoice'),
+                ], 'pending', action_xmlid='co_cafm.action_cafm_cpa_pending_orders_to_invoice'),
             )
 
         sections.append({
@@ -655,13 +655,13 @@ class CafmDashboard(models.AbstractModel):
             'theme': 'portfolio',
             'items': [
                 self._item('Projects', 'project.project', [], 'progress',
-                           action_xmlid='co_cafm.action_cpabooks_cafm_projects'),
+                           action_xmlid='co_cafm.action_cafm_cpa_projects'),
                 self._item('Units', 'cpabooks.cafm.unit', [], 'progress',
-                           action_xmlid='co_cafm.action_cpabooks_cafm_units'),
+                           action_xmlid='co_cafm.action_cafm_cpa_units'),
                 self._item('Active PPM', 'cpabooks.cafm.ppm', [('state', '=', 'active')], 'progress',
-                           action_xmlid='co_cafm.action_cpabooks_cafm_ppm'),
+                           action_xmlid='co_cafm.action_cafm_cpa_ppm'),
                 self._item('Expiring AMC (90d)', Contract, self._expiring_90_domain(), 'pending',
-                           action_xmlid='co_cafm.action_cpabooks_cafm_amc'),
+                           action_xmlid='co_cafm.action_cafm_cpa_amc'),
             ],
         })
 

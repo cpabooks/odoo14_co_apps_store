@@ -22,6 +22,7 @@
                 <t t-set="afg_sign_last" t-value="bool(afg_doc.get('sign_last_only'))"/>
                 <t t-set="afg_print_cover" t-value="bool(afg_doc.get('print_cover') if afg_doc.get('print_cover') is not None else True)"/>
                 <t t-set="afg_contents_titles" t-value="afg_doc.get('contents_titles') or []"/>
+                <t t-set="afg_pts" t-value="doc._afg_pdf_type_pts()"/>
 
                 <!-- Margins come from report.paperformat (mm), not CSS padding — padding caused fake/double gaps. -->
                 <div t-att-class="'o_afg_audit_pdf' + (' o_afg_rtl' if (rtl or afg_doc.get('rtl') or (afg_doc.get('report_pack') or {}).get('rtl')) else '') + (' o_afg_compact_hf' if afg_doc.get('compact_hf') else '')"
@@ -221,6 +222,66 @@
                         .o_afg_audit_pdf .o_index_table td { padding: 3pt 6pt; text-align: left; }
                         .o_afg_audit_pdf .o_index_table td.sr { width: 8%; }
                         .o_afg_audit_pdf .o_index_table td.pgno, .o_afg_audit_pdf .o_index_table th.pg { width: 14%; text-align: right; }
+                        /* DPI scales pt text. Paperformat DPI does not. Wider amount columns stop year figures overlapping. */
+                        .o_afg_audit_pdf { font-size: <t t-esc="afg_pts.get('body')"/>pt; }
+                        .o_afg_audit_pdf .rpt-hdr .co { font-size: <t t-esc="afg_pts.get('title')"/>pt; }
+                        .o_afg_audit_pdf .rpt-hdr .rn,
+                        .o_afg_audit_pdf .rpt-hdr .pd,
+                        .o_afg_audit_pdf .rpt-hdr .place,
+                        .o_afg_audit_pdf .rpt-hdr .unit { font-size: <t t-esc="afg_pts.get('stat')"/>pt; }
+                        .o_afg_audit_pdf .o_stat_page { font-size: <t t-esc="afg_pts.get('stat')"/>pt; }
+                        .o_afg_audit_pdf .o_stat_page .co,
+                        .o_afg_audit_pdf .o_stat_page .title { font-size: <t t-esc="afg_pts.get('title')"/>pt; }
+                        .o_afg_audit_pdf .o_stat_page .place,
+                        .o_afg_audit_pdf .o_stat_page .period,
+                        .o_afg_audit_pdf .o_stat_page .unit,
+                        .o_afg_audit_pdf .o_stat_page .md,
+                        .o_afg_audit_pdf .o_stat_page .pg { font-size: <t t-esc="afg_pts.get('stat')"/>pt; }
+                        .o_afg_audit_pdf .o_stat_page th,
+                        .o_afg_audit_pdf .o_stat_page td { font-size: <t t-esc="afg_pts.get('stat')"/>pt; }
+                        .o_afg_audit_pdf .o_stat_page table { table-layout: fixed; width: 100%; }
+                        .o_afg_audit_pdf .o_stat_page td.num,
+                        .o_afg_audit_pdf .o_stat_page th.num {
+                            white-space: nowrap;
+                            text-align: right;
+                            padding-left: 8pt;
+                            padding-right: 1pt;
+                        }
+                        .o_afg_audit_pdf .o_stat_page table.o_afg_amt_2 td.note,
+                        .o_afg_audit_pdf .o_stat_page table.o_afg_amt_2 th.note { width: 7%; }
+                        .o_afg_audit_pdf .o_stat_page table.o_afg_amt_2 td.num,
+                        .o_afg_audit_pdf .o_stat_page table.o_afg_amt_2 th.num {
+                            width: 27%;
+                            font-size: <t t-esc="afg_pts.get('num2')"/>pt;
+                        }
+                        .o_afg_audit_pdf .o_stat_page table.o_afg_amt_4 td.num,
+                        .o_afg_audit_pdf .o_stat_page table.o_afg_amt_4 th.num {
+                            width: 17%;
+                            font-size: <t t-esc="afg_pts.get('num4')"/>pt;
+                            white-space: nowrap;
+                        }
+                        .o_afg_audit_pdf .o_stat_page table.o_afg_amt_4 th.num {
+                            white-space: normal;
+                            line-height: 1.2;
+                            vertical-align: bottom;
+                        }
+                        .o_afg_audit_pdf table.o_afg_stmt { table-layout: fixed; width: 100%; }
+                        .o_afg_audit_pdf table.o_afg_stmt td.amt,
+                        .o_afg_audit_pdf table.o_afg_stmt th.amt {
+                            width: 22%;
+                            min-width: 0;
+                            white-space: nowrap;
+                            font-size: <t t-esc="afg_pts.get('num2')"/>pt;
+                            padding-left: 6pt;
+                            padding-right: 1pt;
+                        }
+                        .o_afg_audit_pdf table.o_afg_many_amts td.amt,
+                        .o_afg_audit_pdf table.o_afg_many_amts th.amt,
+                        .o_afg_audit_pdf table.o_afg_tb_face td.amt,
+                        .o_afg_audit_pdf table.o_afg_tb_face th.amt {
+                            min-width: 0;
+                            font-size: <t t-esc="afg_pts.get('amt')"/>pt;
+                        }
                     </style>
 
                     <div class="chapter first o_afg_cover_letter" t-if="afg_print_cover and not (afg_chapters and (afg_chapters[0].get('kind') or '') == 'statutory_page')">
@@ -301,7 +362,8 @@
                                             <div class="pg" t-esc="ch.get('page') or ''"/>
                                         </t>
                                         <t t-else="">
-                                        <table>
+                                        <t t-set="afg_nnum" t-value="len([h for h in (ch.get('heads') or []) if (h.get('cls') or '') == 'num'])"/>
+                                        <table t-attf-class="o_afg_amt_{{afg_nnum}}">
                                             <thead>
                                                 <tr>
                                                     <th class="lbl"/>
@@ -358,7 +420,7 @@
                                     <t t-foreach="ch_notes" t-as="note">
                                         <t t-if="note">
                                             <h3 t-esc="note.get('title') or ''"/>
-                                            <div t-raw="note.get('body') or ''"/>
+                                            <div t-out="note.get('body') or ''"/>
                                         </t>
                                     </t>
                                 </t>
@@ -824,12 +886,12 @@
         </t>
     </template>
 
-    <!-- Replace any stale DB arch that still had schedules.get / cover.get crashes -->
-    <template id="afg_audit_report_pdf">
+    <template id="afg_simple_fs_pdf">
         <t t-call="co_audited_financials.afg_audit_report_pdf_v105"/>
     </template>
 
-    <template id="afg_simple_fs_pdf">
+    <!-- Replace any stale DB arch that still had schedules.get / cover.get crashes -->
+    <template id="afg_audit_report_pdf">
         <t t-call="co_audited_financials.afg_audit_report_pdf_v105"/>
     </template>
 

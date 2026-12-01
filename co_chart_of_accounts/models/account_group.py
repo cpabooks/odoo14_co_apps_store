@@ -71,21 +71,20 @@ CPA_GROUP_SECTION = {
 class AccountGroup(models.Model):
     _inherit = 'account.group'
 
-    def name_get(self):
+    @api.depends('name', 'code_prefix_start')
+    def _compute_display_name(self):
         """Clubbed chart rows show the group name only. The code stays in Group Code."""
-        result = []
         for group in self:
             name = (group.name or '').strip()
             prefix = (group.code_prefix_start or '').strip()
             if prefix and name.startswith(prefix):
                 name = name[len(prefix):].lstrip(' -')
-            result.append((group.id, name or group.name or ''))
-        return result
+            group.display_name = name or group.name or ''
 
     @api.model
-    def _search(self, args, offset=0, limit=None, order=None, count=False, access_rights_uid=None):
+    def _search(self, domain, offset=0, limit=None, order=None, **kwargs):
         """Switcher companies only. Super-admin skips ir.rules, so the same group name showed once per company."""
-        args = list(args or [])
+        args = list(domain or [])
         if not self.env.su and not self.env.context.get('cpabooks_group_all_companies'):
             company_ids = []
             for cid in (self.env.context.get('allowed_company_ids') or self.env.companies.ids):
@@ -96,8 +95,7 @@ class AccountGroup(models.Model):
             if company_ids:
                 args = expression.AND([args, [('company_id', 'in', company_ids)]])
         return super(AccountGroup, self)._search(
-            args, offset=offset, limit=limit, order=order, count=count,
-            access_rights_uid=access_rights_uid,
+            args, offset=offset, limit=limit, order=order, **kwargs,
         )
 
     def _cpabooks_should_skip_prefix_overlap(self):
@@ -130,21 +128,22 @@ class AccountGroup(models.Model):
             AccountGroup, self._cpabooks_with_skip_prefix_overlap(),
         ).write(vals)
 
-    def _adapt_parent_account_group(self):
-        """Rebuild group parents without Odoo's whole-company parent_path check.
+    def _adapt_parent_account_group(self, company=None):
+        """Rebuild group parents in SQL for the whole company.
 
         Core calls ``_parent_store_update`` on every group in the company. That
         check treats the first child's ancestors as a cycle and raises
         Recursion Detected on Reset Groups.
         """
-        if self.env.context.get('cpabooks_skip_parent_rebuild') or not self:
+        if self.env.context.get('cpabooks_skip_parent_rebuild') or self.env.context.get('delay_account_group_sync'):
             return
-        for company in self.mapped("company_id"):
+        companies = company or self.mapped("company_id")
+        for company in companies:
             self._cpa_rebuild_group_parents(company)
 
     def _cpa_rebuild_group_parents(self, company):
         cr = self.env.cr
-        self.env["account.group"].flush()
+        self.env["account.group"].env.flush_all()
         cr.execute(
             """
             UPDATE account_group agroup SET parent_id = (
@@ -159,50 +158,8 @@ class AccountGroup(models.Model):
             """,
             {"company_id": company.id},
         )
-        cr.execute(
-            """
-            UPDATE account_group
-               SET parent_path = NULL
-             WHERE company_id = %s
-            """,
-            (company.id,),
-        )
-        cr.execute(
-            """
-            UPDATE account_group
-               SET parent_path = id::text || '/'
-             WHERE company_id = %s
-               AND parent_id IS NULL
-            """,
-            (company.id,),
-        )
-        for _index in range(30):
-            cr.execute(
-                """
-                UPDATE account_group child
-                   SET parent_path = parent.parent_path || child.id::text || '/'
-                  FROM account_group parent
-                 WHERE child.company_id = %s
-                   AND child.parent_id = parent.id
-                   AND parent.parent_path IS NOT NULL
-                   AND child.parent_path IS NULL
-                   AND strpos(parent.parent_path, '/' || child.id::text || '/') = 0
-                """,
-                (company.id,),
-            )
-            if not cr.rowcount:
-                break
-        cr.execute(
-            """
-            UPDATE account_group
-               SET parent_id = NULL,
-                   parent_path = id::text || '/'
-             WHERE company_id = %s
-               AND parent_path IS NULL
-            """,
-            (company.id,),
-        )
-        self.env["account.group"].invalidate_cache(fnames=["parent_id", "parent_path"])
+        # Odoo 19 account.group has no parent_path (not a parent store).
+        self.env["account.group"].invalidate_model(["parent_id"])
         return True
 
     @api.constrains('code_prefix_start', 'code_prefix_end')
@@ -448,7 +405,7 @@ class AccountGroup(models.Model):
         self.env.cr.execute("UPDATE account_account SET group_id = NULL")
         self.env.cr.execute("UPDATE account_group SET parent_id = NULL")
         Group.search([]).unlink()
-        self.env['account.account'].invalidate_cache(fnames=['group_id'])
+        self.env['account.account'].invalidate_model(['group_id'])
         created = self._cpa_ensure_groups_on_all_companies()
         moved = self._cpa_assign_ledgers_from_setup()
         self._cpa_apply_group_portrait_links()

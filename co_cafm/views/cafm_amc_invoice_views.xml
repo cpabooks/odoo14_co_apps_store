@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <odoo>
     <data>
-        <record id="view_cpabooks_cafm_amc_invoice_tree" model="ir.ui.view">
+        <record id="view_cafm_cpa_amc_invoice_tree" model="ir.ui.view">
             <field name="name">account.move.cafm.amc.invoice.tree</field>
             <field name="model">account.move</field>
             <field name="inherit_id" ref="account.view_invoice_tree"/>
             <field name="priority">99</field>
             <field name="arch" type="xml">
-                <field name="partner_id" position="after">
+                <field name="invoice_partner_display_name" position="after">
                     <field name="project_title" optional="show"/>
                 </field>
             </field>
@@ -18,7 +18,7 @@
             <field name="model">account.move</field>
             <field name="priority">16</field>
             <field name="arch" type="xml">
-                <tree string="Invoice" sample="1">
+                <list string="Invoice" sample="1" js_class="cafm_amc_invoice_list">
                     <field name="cafm_invoice_sr" readonly="1"/>
                     <field name="name" decoration-bf="1" readonly="1"/>
                     <field name="project_title" string="Property Name" readonly="1"/>
@@ -45,7 +45,7 @@
                     <field name="cafm_track_remarks"/>
                     <field name="cafm_final_status_id" options="{'no_quick_create': False}"/>
                     <field name="move_type" invisible="1"/>
-                </tree>
+                </list>
             </field>
         </record>
 
@@ -53,47 +53,47 @@
             <field name="name">cpabooks.cafm.invoice.track.status.tree</field>
             <field name="model">cpabooks.cafm.invoice.track.status</field>
             <field name="arch" type="xml">
-                <tree editable="bottom">
+                <list editable="bottom">
                     <field name="sequence" widget="handle"/>
                     <field name="kind"/>
                     <field name="name"/>
-                </tree>
+                </list>
             </field>
         </record>
 
         <record id="action_cafm_invoice_track_status" model="ir.actions.act_window">
             <field name="name">Invoice Track Status Names</field>
             <field name="res_model">cpabooks.cafm.invoice.track.status</field>
-            <field name="view_mode">tree</field>
+            <field name="view_mode">list</field>
         </record>
 
-        <record id="action_cpabooks_cafm_amc_invoice_status" model="ir.actions.client">
+        <record id="action_cafm_cpa_amc_invoice_status" model="ir.actions.client">
             <field name="name">AMC Invoice Status</field>
-            <field name="tag">cpabooks_cafm_amc_invoice_status</field>
+            <field name="tag">cafm_cpa_amc_invoice_status</field>
             <field name="target">current</field>
         </record>
 
-        <record id="action_cpabooks_cafm_amc_invoices" model="ir.actions.act_window">
+        <record id="action_cafm_cpa_amc_invoices" model="ir.actions.act_window">
             <field name="name">Invoice</field>
             <field name="res_model">account.move</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
             <field name="view_id" ref="view_cafm_amc_customer_invoice_tree"/>
             <field name="domain">['&amp;', '|', ('cafm_contract_order_ids', '!=', False), ('cafm_amc_call_ids', '!=', False), ('move_type', 'in', ('out_invoice', 'out_refund'))]</field>
             <field name="context">{'default_move_type': 'out_invoice', 'cafm_amc_invoice_list': 1}</field>
             <field name="target">current</field>
         </record>
 
-        <record id="action_cpabooks_cafm_amc_invoices_open" model="ir.actions.server">
+        <record id="action_cafm_cpa_amc_invoices_open" model="ir.actions.server">
             <field name="name">Invoice</field>
             <field name="model_id" ref="account.model_account_move"/>
             <field name="state">code</field>
             <field name="code">action = env['account.move'].action_cafm_open_invoice_list()</field>
         </record>
 
-        <menuitem id="menu_cpabooks_cafm_amc_invoices"
+        <menuitem id="menu_cafm_cpa_amc_invoices"
                   name="Invoice"
-                  parent="menu_cpabooks_cafm_amc"
-                  action="action_cpabooks_cafm_amc_invoices_open"
+                  parent="menu_cafm_cpa_amc"
+                  action="action_cafm_cpa_amc_invoices_open"
                   sequence="22"/>
     </data>
 </odoo>

@@ -163,7 +163,7 @@ class VisaProduct(models.Model):
                         'vehicle_no': v_no.strip(),
                         'item_id':  product.id,
                         'analytic_acc_id':get_analytic_acc.id if get_analytic_acc else None,
-                        'analytic_group_id': get_analytic_acc.group_id.id if get_analytic_acc else None,
+                        'analytic_group_id': get_analytic_acc.plan_id.id if get_analytic_acc else None,
                         'company_id': com.id,
                         'expense_ledger_id':product.product_tmpl_id.with_company(com.id).property_account_expense_id.id
                     })
@@ -184,7 +184,7 @@ class VisaProduct(models.Model):
                 if get_analytic_acc and not self.env['visa.analytic.acc'].sudo().search([('analytic_acc_id','=',get_analytic_acc.id)]):
                     val_list.append({
                         'analytic_acc_id': get_analytic_acc.id,
-                        'analytic_group_id': get_analytic_acc.group_id.id,
+                        'analytic_group_id': get_analytic_acc.plan_id.id,
                         'company_id': com.id
                     })
         if val_list:
@@ -197,7 +197,7 @@ class VisaAnalyticAcc(models.Model):
     visa_ana_acc_id = fields.Many2one('product.analytic.acc.conf')
     analytic_acc_id=fields.Many2one('account.analytic.account',string="Analytical Account")
     company_id = fields.Many2one('res.company')
-    analytic_group_id = fields.Many2one('account.analytic.group', string="Analytical Group")
+    analytic_group_id = fields.Many2one('account.analytic.plan', string="Analytical Group")
 
 
 

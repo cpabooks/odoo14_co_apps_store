@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <data>
-        <record id="view_cpabooks_cafm_var_import_form" model="ir.ui.view">
+        <record id="view_cafm_cpa_var_import_form" model="ir.ui.view">
             <field name="name">cpabooks.cafm.var.import.form</field>
             <field name="model">cpabooks.cafm.var.import</field>
             <field name="arch" type="xml">
@@ -19,7 +19,7 @@
                                 <field name="file_data" filename="file_name" string="Select Excel File"/>
                             </group>
                         </group>
-                        <group attrs="{'invisible': [('missing_preview', '=', False)]}">
+                        <group invisible="not missing_preview">
                             <field name="missing_preview" nolabel="1" widget="text"/>
                             <field name="allow_create_missing"/>
                         </group>
@@ -40,7 +40,7 @@
             </field>
         </record>
 
-        <record id="action_cpabooks_cafm_var_import" model="ir.actions.act_window">
+        <record id="action_cafm_cpa_var_import" model="ir.actions.act_window">
             <field name="name">Import VAR Work</field>
             <field name="res_model">cpabooks.cafm.var.import</field>
             <field name="view_mode">form</field>

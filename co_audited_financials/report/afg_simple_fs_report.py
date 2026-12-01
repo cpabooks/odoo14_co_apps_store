@@ -130,8 +130,20 @@ class AfgSimpleFsPdfReport(models.AbstractModel):
                     "sign_gap_pt": int(built.get("sign_gap_pt") or 20),
                 }
 
+        from markupsafe import Markup
+
         cover = document.get("cover") if isinstance(document.get("cover"), dict) else {}
         chapters = document.get("chapters") if isinstance(document.get("chapters"), list) else []
+        safe_chapters = []
+        for chapter in chapters:
+            if isinstance(chapter, dict) and chapter.get("notes"):
+                chapter = dict(chapter)
+                chapter["notes"] = [
+                    dict(note, body=Markup(note.get("body") or "")) if isinstance(note, dict) else note
+                    for note in chapter.get("notes") or []
+                ]
+            safe_chapters.append(chapter)
+        chapters = safe_chapters
         signatory = document.get("signatory") if isinstance(document.get("signatory"), dict) else {}
         return {
             "doc_ids": docs.ids,

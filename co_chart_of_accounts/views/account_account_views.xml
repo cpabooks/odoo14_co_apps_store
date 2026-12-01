@@ -17,10 +17,10 @@
             <field name="name" position="attributes">
                 <attribute name="string">Ledger Name</attribute>
             </field>
-            <field name="user_type_id" position="replace">
+            <field name="account_type" position="after">
                 <field name="cpabooks_l1_type_code" invisible="1"/>
                 <field name="cpabooks_l1_type_label" invisible="1"/>
-                <field name="user_type_id" string="Account Type" optional="hide"/>
+                <field name="user_type_id" string="Account Type (CPA)" optional="hide"/>
             </field>
             <xpath expr="//field[@name='name']" position="after">
                 <field name="cpabooks_proposed_group_name" string="Proposed Group" optional="hide"/>
@@ -47,27 +47,17 @@
         <field name="inherit_id" ref="account.view_account_list"/>
         <field name="priority">999</field>
         <field name="arch" type="xml">
-            <xpath expr="//tree/field[@name='group_id']" position="attributes">
+            <xpath expr="//list/field[@name='group_id']" position="attributes">
                 <attribute name="invisible">1</attribute>
                 <attribute name="optional">hide</attribute>
             </xpath>
-            <xpath expr="//tree/field[@name='company_id']" position="attributes">
+            <xpath expr="//list/field[@name='company_ids']" position="attributes">
                 <attribute name="invisible">1</attribute>
                 <attribute name="optional">hide</attribute>
             </xpath>
         </field>
     </record>
 
-    <record id="view_account_form_cpabooks_pager" model="ir.ui.view">
-        <field name="name">account.account.form.cpabooks.pager</field>
-        <field name="model">account.account</field>
-        <field name="inherit_id" ref="account.view_account_form"/>
-        <field name="arch" type="xml">
-            <xpath expr="//form" position="attributes">
-                <attribute name="js_class">account_form_pager</attribute>
-            </xpath>
-        </field>
-    </record>
 
     <record id="view_account_form_cpabooks_ifrs" model="ir.ui.view">
         <field name="name">account.account.form.cpabooks.ifrs</field>
@@ -78,22 +68,19 @@
                 <button name="action_cpabooks_ifrs_name_review"
                         type="object"
                         class="oe_stat_button"
-                        icon="fa-pencil-square-o"
-                        attrs="{'invisible': [('cpabooks_ifrs_needs_name_review', '=', False)]}">
+                        icon="fa-pencil-square-o" invisible="not cpabooks_ifrs_needs_name_review">
                     <div class="o_stat_info">
                         <span class="o_stat_text">IFRS Name Review</span>
                     </div>
                 </button>
             </div>
-            <field name="user_type_id" position="before">
+            <field name="account_type" position="before">
                 <field name="cpabooks_l1_type_code" invisible="1"/>
                 <field name="cpabooks_l1_type_label" invisible="1"/>
             </field>
             <field name="group_id" position="after">
-                <field name="cpabooks_previous_code" readonly="1"
-                       attrs="{'invisible': [('cpabooks_previous_code', '=', False)]}"/>
-                <field name="cpabooks_previous_name" readonly="1"
-                       attrs="{'invisible': [('cpabooks_previous_name', '=', False)]}"/>
+                <field name="cpabooks_previous_code" readonly="1" invisible="not cpabooks_previous_code"/>
+                <field name="cpabooks_previous_name" readonly="1" invisible="not cpabooks_previous_name"/>
                 <field name="cpabooks_ifrs_needs_name_review" invisible="1"/>
             </field>
             <field name="group_id" position="before">

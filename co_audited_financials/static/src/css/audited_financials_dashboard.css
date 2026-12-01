@@ -2,6 +2,9 @@
     padding: 16px 8px 32px;
     background: #f8fafc;
     min-height: 100%;
+    /* .o_action_manager clips overflow; the action must scroll itself. */
+    height: 100%;
+    overflow-y: auto;
     display: flex;
     align-items: flex-start;
 }
@@ -593,6 +596,14 @@ body.o_afg_single_sidebar_shell .o_main_navbar .o_menu_brand {
     border-color: #475569;
     color: #e2e8f0;
 }
+/* Report level dropdown: black background + white text (open list too) */
+.o_afg_root .o_afg_export_level,
+.o_afg_root .o_afg_export_level option {
+    background: #000000 !important;
+    color: #ffffff !important;
+    border-color: #475569;
+    color-scheme: dark;
+}
 .o_afg_export_depth_label,
 .o_afg_toolbar label {
     color: #e2e8f0;
@@ -1079,4 +1090,25 @@ body.o_afg_single_sidebar_shell .o_main_navbar .o_menu_brand {
 .o_afg_root.o_afg_dark .o_afg_table tbody tr.o_afg_ungrouped_warn.o_afg_tone_structure td {
     color: #ff4d4f !important;
     font-weight: 700 !important;
+}
+
+/* Show periods dropdown: keep readable contrast (Bootstrap .form-control / :focus forced a white bg under light text) */
+.o_afg_period_span_card select.o_afg_period_span_select.form-control,
+.o_afg_period_span_card select.o_afg_period_span_select.form-control:focus {
+    background-color: #0f172a;
+    color: #f8fafc;
+    border-color: #38bdf8;
+    color-scheme: dark;
+}
+.o_afg_period_span_card select.o_afg_period_span_select.form-control:focus {
+    box-shadow: 0 0 0 0.15rem rgba(56, 189, 248, 0.45);
+}
+.o_afg_period_span_card select.o_afg_period_span_select option {
+    background-color: #0f172a;
+    color: #f8fafc;
+}
+.o_afg_period_span_card select.o_afg_period_span_select option:checked,
+.o_afg_period_span_card select.o_afg_period_span_select option:hover {
+    background-color: #0284c7;
+    color: #ffffff;
 }

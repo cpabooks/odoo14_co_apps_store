@@ -1,25 +1,26 @@
-odoo.define("co_cafm.CafmGuide", function (require) {
-    "use strict";
+/** @odoo-module **/
+import { _, core, legacyAction, LegacyDialog, registerLegacyAction, legacyRpc as rpc, loadChartJs, chartV2ToV4, currentAppXmlid, onShellUpdate, openMenuByXmlid } from "@co_cafm/js/legacy_compat";
+import { user } from "@web/core/user";
+import * as cafm_cpa_shell from "@co_cafm/js/cafm_shell_sidebar";
 
-    var AbstractAction = require("web.AbstractAction");
-    var core = require("web.core");
-
+const $ = window.jQuery;
+const _t = core._t;
     var AMC_STEPS = [
-        {step: 1, label: "Client / Project", xmlid: "co_cafm.action_cpabooks_cafm_projects", theme: "contract"},
-        {step: 2, label: "Create AMC Contract", xmlid: "co_cafm.action_cpabooks_cafm_amc", theme: "contract"},
-        {step: 3, label: "Setup SLA", xmlid: "co_cafm.action_cpabooks_cafm_priority", theme: "ops"},
+        {step: 1, label: "Client / Project", xmlid: "co_cafm.action_cafm_cpa_projects", theme: "contract"},
+        {step: 2, label: "Create AMC Contract", xmlid: "co_cafm.action_cafm_cpa_amc", theme: "contract"},
+        {step: 3, label: "Setup SLA", xmlid: "co_cafm.action_cafm_cpa_priority", theme: "ops"},
         {step: 4, label: "PPM Setup", xmlid: "co_cafm.action_cafm_ppm_setup_wizard", theme: "ops"},
         {step: 5, label: "Generate PPM", xmlid: "co_cafm.action_cafm_ppm_generate_wizard", theme: "ops"},
         {step: 6, label: "AMC Call", xmlid: "co_cafm.action_cafm_amc_call_form", theme: "ops"},
         {step: 7, label: "Stock Issue", xmlid: "co_cafm.action_cafm_stock_issue_amc", theme: "materials"},
-        {step: 8, label: "Cont. Order / Billing", xmlid: "co_cafm.action_cpabooks_cafm_contract_orders", theme: "billing"},
-        {step: 9, label: "Invoice", xmlid: "co_cafm.action_cpabooks_cafm_amc_invoices", theme: "billing"},
+        {step: 8, label: "Cont. Order / Billing", xmlid: "co_cafm.action_cafm_cpa_contract_orders", theme: "billing"},
+        {step: 9, label: "Invoice", xmlid: "co_cafm.action_cafm_cpa_amc_invoices", theme: "billing"},
         {step: 10, label: "Client SOA", xmlid: "co_cafm.action_cafm_client_soa_single_project", theme: "billing"},
     ];
 
     var VAR_STEPS = [
         {step: 1, label: "Create Quotation", xmlid: "sale.action_quotations_with_onboarding", theme: "contract"},
-        {step: 2, label: "Create Project", xmlid: "co_cafm.action_cpabooks_cafm_projects", theme: "contract"},
+        {step: 2, label: "Create Project", xmlid: "co_cafm.action_cafm_cpa_projects", theme: "contract"},
         {step: 3, label: "Stock Issue", xmlid: "co_cafm.action_cafm_stock_issue_var", theme: "materials"},
         {step: 4, label: "Direct Purchase", xmlid: "purchase.purchase_rfq", theme: "materials"},
         {step: 5, label: "Invoice", xmlid: "account.action_move_out_invoice_type", theme: "billing"},
@@ -27,7 +28,7 @@ odoo.define("co_cafm.CafmGuide", function (require) {
 
     function syncShell() {
         try {
-            require("co_cafm.shell").requestSyncSidebar(true);
+            cafm_cpa_shell.requestSyncSidebar(true);
         } catch (e) {
             // optional
         }
@@ -42,7 +43,7 @@ odoo.define("co_cafm.CafmGuide", function (require) {
         return String(tag).indexOf("var") !== -1 ? "var" : "amc";
     }
 
-    var CafmHowItWorks = AbstractAction.extend({
+    var CafmHowItWorks = legacyAction({
         contentTemplate: "CpabooksCafmHowItWorks",
         xmlDependencies: ["/co_cafm/static/src/xml/cafm_guide.xml"],
         events: {
@@ -126,15 +127,15 @@ odoo.define("co_cafm.CafmGuide", function (require) {
         },
     });
 
-    core.action_registry.add("cpabooks_cafm_how_amc", CafmHowItWorks);
-    core.action_registry.add("cpabooks_cafm_how_var", CafmHowItWorks);
+    registerLegacyAction("cafm_cpa_how_amc", CafmHowItWorks);
+    registerLegacyAction("cafm_cpa_how_var", CafmHowItWorks);
     // Legacy tags → AMC combined page
-    core.action_registry.add("cpabooks_cafm_organogram", CafmHowItWorks);
-    core.action_registry.add("cpabooks_cafm_process_cycle", CafmHowItWorks);
-    core.action_registry.add("cpabooks_cafm_amc_flowchart", CafmHowItWorks);
-    core.action_registry.add("cpabooks_cafm_amc_cycle", CafmHowItWorks);
-    core.action_registry.add("cpabooks_cafm_var_flowchart", CafmHowItWorks);
-    core.action_registry.add("cpabooks_cafm_var_cycle", CafmHowItWorks);
+    registerLegacyAction("cafm_cpa_organogram", CafmHowItWorks);
+    registerLegacyAction("cafm_cpa_process_cycle", CafmHowItWorks);
+    registerLegacyAction("cafm_cpa_amc_flowchart", CafmHowItWorks);
+    registerLegacyAction("cafm_cpa_amc_cycle", CafmHowItWorks);
+    registerLegacyAction("cafm_cpa_var_flowchart", CafmHowItWorks);
+    registerLegacyAction("cafm_cpa_var_cycle", CafmHowItWorks);
 
-    return {CafmHowItWorks: CafmHowItWorks};
-});
+    export { CafmHowItWorks };
+

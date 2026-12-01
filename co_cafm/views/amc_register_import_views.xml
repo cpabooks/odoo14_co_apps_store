@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <data>
-        <record id="view_cpabooks_cafm_amc_import_form" model="ir.ui.view">
+        <record id="view_cafm_cpa_amc_import_form" model="ir.ui.view">
             <field name="name">cpabooks.cafm.amc.import.form</field>
             <field name="model">cpabooks.cafm.amc.import</field>
             <field name="arch" type="xml">
@@ -48,17 +48,17 @@
             </field>
         </record>
 
-        <record id="action_cpabooks_cafm_amc_import" model="ir.actions.act_window">
+        <record id="action_cafm_cpa_amc_import" model="ir.actions.act_window">
             <field name="name">Import AMC Contracts</field>
             <field name="res_model">cpabooks.cafm.amc.import</field>
             <field name="view_mode">form</field>
             <field name="target">new</field>
         </record>
 
-        <menuitem id="menu_cpabooks_cafm_amc_import"
+        <menuitem id="menu_cafm_cpa_amc_import"
                   name="Import AMC Contracts"
-                  parent="menu_cpabooks_cafm_tools"
-                  action="action_cpabooks_cafm_amc_import"
+                  parent="menu_cafm_cpa_tools"
+                  action="action_cafm_cpa_amc_import"
                   sequence="2"/>
     </data>
 </odoo>

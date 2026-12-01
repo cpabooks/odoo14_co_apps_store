@@ -1,2 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<odoo/>
+<odoo>
+    <data>
+
+        <!-- Drop invalid subtask-hide view from failed upgrades (used @string xpath). -->
+        <function model="ir.ui.view" name="cpabooks_unlink_views_by_xmlid">
+            <value eval="['view_fsm_crn_hide_subtask_page']"/>
+        </function>
+
+        <!-- Activity-control hide view omitted: it inherited a custom module XML ID
+             that default Odoo / apps-store databases do not have. -->
+
+    </data>
+</odoo>

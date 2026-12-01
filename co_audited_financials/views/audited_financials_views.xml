@@ -4,14 +4,14 @@
         <field name="name">audited.financial.group.tree</field>
         <field name="model">audited.financial.group</field>
         <field name="arch" type="xml">
-            <tree string="Audited Financial Groups" js_class="afg_map_list">
+            <list string="Audited Financial Groups" js_class="afg_map_list">
                 <field name="sequence" widget="handle"/>
                 <field name="name"/>
                 <field name="code"/>
                 <field name="report_section"/>
                 <field name="sensitivity_category"/>
                 <field name="company_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -45,8 +45,8 @@
                             </div>
                             <field name="line_ids" nolabel="1"
                                      domain="[('company_id', 'in', allowed_company_ids)]"
-                                     context="{'default_group_id': active_id}">
-                                <tree editable="bottom" create="false">
+                                     context="{'default_group_id': id}">
+                                <list editable="bottom" create="false">
                                     <field name="ledger_caption"/>
                                     <field name="account_id" invisible="1"/>
                                     <field name="currency_id" invisible="1"/>
@@ -56,10 +56,10 @@
                                              string="Target / correct group"
                                              options="{'no_create': True, 'no_create_edit': True}"
                                              domain="[('id', '!=', parent.id), ('code', 'not in', ['AFG_UNGRP_PL', 'AFG_UNGRP_BS']), '|', ('company_id', '=', False), ('company_id', 'in', allowed_company_ids)]"
-                                             attrs="{'column_invisible': [('parent.code', 'not in', ['AFG_UNGRP_PL', 'AFG_UNGRP_BS'])]}"
+                                             column_invisible="parent.code not in ('AFG_UNGRP_PL', 'AFG_UNGRP_BS')"
                                              context="{'default_report_section': parent.report_section}"/>
                                     <field name="company_id" invisible="1"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                     </notebook>
@@ -84,8 +84,8 @@
                                 string="Add ledgers" class="btn-primary"/>
                     </div>
                     <field name="line_ids" nolabel="1"
-                             context="{'default_group_id': active_id, 'afg_skip_collapse': 1}">
-                        <tree editable="bottom" create="false" delete="1">
+                             context="{'default_group_id': id, 'afg_skip_collapse': 1}">
+                        <list editable="bottom" create="false" delete="1">
                             <field name="ledger_caption"/>
                             <field name="account_id" invisible="1"/>
                             <field name="currency_id" invisible="1"/>
@@ -93,7 +93,7 @@
                             <field name="company_id" invisible="1"/>
                             <button name="action_remove_from_afg_group" type="object"
                                     string="Remove" class="btn-link" icon="fa-times"/>
-                        </tree>
+                        </list>
                     </field>
                 </sheet>
                 <footer>
@@ -113,14 +113,14 @@
                         <field name="category"/>
                     </group>
                     <field name="account_ids" nolabel="1">
-                        <tree create="false" delete="false">
+                        <list create="false" delete="false">
                             <field name="name" string="Ledger"/>
                             <field name="code" string="Code"/>
                             <field name="user_type_id" string="Type"/>
                             <field name="ctf_category" string="CT Filing"/>
                             <button name="action_remove_from_ctf" type="object"
                                     string="Remove" class="btn-link"/>
-                        </tree>
+                        </list>
                     </field>
                 </sheet>
                 <footer>
@@ -163,7 +163,7 @@
                                 class="btn-secondary"/>
                     </div>
                     <field name="line_ids" nolabel="1">
-                        <tree editable="bottom" create="false" delete="false"
+                        <list editable="bottom" create="false" delete="false"
                               default_order="user_type_id, ledger_name"
                               default_group_by="user_type_id">
                             <field name="selected" widget="boolean_toggle" string="Select"/>
@@ -172,7 +172,7 @@
                             <field name="ledger_name" readonly="1"/>
                             <field name="user_type_id" readonly="1"/>
                             <field name="coa_group_id" readonly="1"/>
-                        </tree>
+                        </list>
                     </field>
                 </sheet>
                 <footer>
@@ -188,11 +188,11 @@
         <field name="model">account.account</field>
         <field name="priority">99</field>
         <field name="arch" type="xml">
-            <tree string="Ledgers">
+            <list string="Ledgers">
                 <field name="name" string="Ledger"/>
                 <field name="user_type_id" string="Type"/>
                 <field name="group_id" string="Group"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -204,10 +204,8 @@
             <search string="Ledgers">
                 <field name="name" string="Ledger"/>
                 <field name="user_type_id" string="Type"/>
-                <field name="group_id" string="Group"/>
-                <group expand="0" string="Group By">
+                <group>
                     <filter name="groupby_type" string="Type" context="{'group_by': 'user_type_id'}"/>
-                    <filter name="groupby_group" string="Group" context="{'group_by': 'group_id'}"/>
                 </group>
             </search>
         </field>
@@ -217,7 +215,7 @@
         <field name="name">audited.financial.group.line.reassign.tree</field>
         <field name="model">audited.financial.group.line</field>
         <field name="arch" type="xml">
-            <tree string="Reassign ungrouped ledgers" editable="bottom" create="false" delete="false">
+            <list string="Reassign ungrouped ledgers" editable="bottom" create="false" delete="false">
                 <field name="ledger_caption"/>
                 <field name="account_id" invisible="1"/>
                 <field name="amount"/>
@@ -227,7 +225,7 @@
                        options="{'no_create': True, 'no_create_edit': True}"
                        domain="[('code', 'not in', ['AFG_UNGRP_PL', 'AFG_UNGRP_BS']), '|', ('company_id', '=', False), ('company_id', 'in', allowed_company_ids)]"/>
                 <field name="company_id" invisible="1"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -241,13 +239,13 @@
                         <field name="account_group_id"/>
                     </group>
                     <field name="account_ids" nolabel="1">
-                        <tree create="false" delete="false">
+                        <list create="false" delete="false">
                             <field name="name" string="Ledger"/>
                             <field name="code" string="Code"/>
                             <field name="user_type_id" string="Type"/>
                             <button name="action_remove_from_coa_group" type="object"
                                     string="Remove" class="btn-link"/>
-                        </tree>
+                        </list>
                     </field>
                 </sheet>
                 <footer>
@@ -265,10 +263,10 @@
         <field name="priority">999</field>
         <field name="active" eval="False"/>
         <field name="arch" type="xml">
-            <tree string="Unused L1 CoA group-by">
+            <list string="Unused L1 CoA group-by">
                 <field name="code"/>
                 <field name="name"/>
-            </tree>
+            </list>
         </field>
     </record>
 
@@ -277,17 +275,17 @@
         <field name="model">account.group</field>
         <field name="priority">20</field>
         <field name="arch" type="xml">
-            <tree string="L3_COA Groups" js_class="afg_map_list">
+            <list string="L3_COA Groups" js_class="afg_map_list">
                 <field name="name"/>
                 <field name="parent_id"/>
-            </tree>
+            </list>
         </field>
     </record>
 
     <record id="action_audited_financial_group" model="ir.actions.act_window">
         <field name="name">L2_AFG Ledgers Group</field>
         <field name="res_model">audited.financial.group</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="context">{'afg_map_list': 1, 'afg_map_mode': 'afg'}</field>
     </record>
 
@@ -315,7 +313,7 @@
         <field name="name">audited.financial.ctf.group.tree</field>
         <field name="model">audited.financial.ctf.group</field>
         <field name="arch" type="xml">
-            <tree string="L1_CTF Ledgers Group" js_class="afg_map_list" class="o_afg_ctf_group_list"
+            <list string="L1_CTF Ledgers Group" js_class="afg_map_list" class="o_afg_ctf_group_list"
                   decoration-success="has_ledgers" decoration-muted="not has_ledgers">
                 <field name="has_ledgers" invisible="1"/>
                 <field name="sequence" widget="handle"/>
@@ -325,20 +323,20 @@
                 <field name="ctf_category"/>
                 <field name="allocate"/>
                 <field name="parent_id" invisible="1"/>
-            </tree>
+            </list>
         </field>
     </record>
 
     <record id="action_afg_l1_ctf_ledgers_group" model="ir.actions.act_window">
         <field name="name">L1_CTF Ledgers Group</field>
         <field name="res_model">audited.financial.ctf.group</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="view_id" ref="view_audited_financial_ctf_group_tree"/>
         <field name="search_view_id" eval="False"/>
         <field name="domain">[]</field>
         <field name="context">{'afg_map_list': 1, 'afg_map_mode': 'ctf'}</field>
         <field name="view_ids" eval="[(5, 0, 0),
-            (0, 0, {'view_mode': 'tree', 'view_id': ref('view_audited_financial_ctf_group_tree')}),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_audited_financial_ctf_group_tree')}),
             (0, 0, {'view_mode': 'form', 'view_id': ref('view_audited_financial_ctf_group_form')})]"/>
         <field name="help" type="html">
             <p class="o_view_nocontent_smiling_face">CT Filing groups — same lines as CTF P&amp;L / SOFP. Expand a line to see chart of accounts.</p>
@@ -348,7 +346,7 @@
     <record id="action_afg_l3_coa_groups" model="ir.actions.act_window">
         <field name="name">L3_COA Groups (Account Group)</field>
         <field name="res_model">account.group</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="view_id" ref="view_account_group_afg_map_tree"/>
         <field name="context">{'afg_map_list': 1, 'afg_map_mode': 'coa_group'}</field>
     </record>
@@ -358,21 +356,21 @@
         <field name="model">account.account</field>
         <field name="priority">21</field>
         <field name="arch" type="xml">
-            <tree string="L4_COA Ledgers" js_class="afg_map_list">
+            <list string="L4_COA Ledgers" js_class="afg_map_list">
                 <field name="code"/>
                 <field name="name"/>
                 <field name="user_type_id"/>
                 <field name="group_id"/>
                 <field name="afg_group_id"/>
                 <field name="ctf_category"/>
-            </tree>
+            </list>
         </field>
     </record>
 
     <record id="action_afg_chart_of_accounts" model="ir.actions.act_window">
         <field name="name">Chart of Accounts</field>
         <field name="res_model">account.account</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="search_view_id" ref="account.view_account_search"/>
         <field name="domain">[('company_id', 'in', allowed_company_ids)]</field>
         <field name="help" type="html">
@@ -383,10 +381,10 @@
     <record id="action_afg_l4_coa_ledgers" model="ir.actions.act_window">
         <field name="name">L4_COA Ledgers (chart of accounts)</field>
         <field name="res_model">account.account</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
         <field name="view_id" ref="view_account_tree_l4_coa_map"/>
         <field name="search_view_id" ref="account.view_account_search"/>
-        <field name="context">{'search_default_groupby_group': 1, 'group_by': ['group_id'], 'afg_map_list': 1, 'afg_map_mode': 'coa_group'}</field>
+        <field name="context">{'afg_map_list': 1, 'afg_map_mode': 'coa_group'}</field>
     </record>
 
     <record id="view_audited_financial_version_form" model="ir.ui.view">
@@ -419,7 +417,7 @@
                             <field name="report_column_company_ids" widget="many2many_tags"
                                    domain="[('id', 'in', company_ids)]"
                                    options="{'no_create': True}"
-                                   attrs="{'invisible': [('company_ids', '=', [])]}"/>
+                                   invisible="not company_ids"/>
                             <field name="currency_id"/>
                         </group>
                         <group>
@@ -435,36 +433,36 @@
                     </group>
                     <notebook>
                         <page string="Report lines" name="lines">
-                            <field name="line_ids" nolabel="1" context="{'default_version_id': active_id}">
-                                <tree editable="bottom" default_order="report_section,sequence,id">
+                            <field name="line_ids" nolabel="1" context="{'default_version_id': id}">
+                                <list editable="bottom" default_order="report_section,sequence,id">
                                     <field name="sequence" widget="handle"/>
                                     <field name="report_section"/>
                                     <field name="label"/>
                                     <field name="note"/>
-                                    <field name="amount_prior" attrs="{'readonly': [('parent.edit_mode', '=', False)]}"/>
-                                    <field name="amount_current" attrs="{'readonly': [('parent.edit_mode', '=', False)]}"/>
+                                    <field name="amount_prior" readonly="not parent.edit_mode"/>
+                                    <field name="amount_current" readonly="not parent.edit_mode"/>
                                     <field name="source_amount_prior"/>
                                     <field name="source_amount_current"/>
                                     <field name="group_id" optional="hide"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Financial notes" name="notes">
                             <field name="note_ids" nolabel="1">
-                                <tree editable="bottom">
+                                <list editable="bottom">
                                     <field name="sequence"/>
                                     <field name="title"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Alerts" name="alerts">
                             <field name="alert_ids" nolabel="1">
-                                <tree create="false" delete="false" edit="false">
+                                <list create="false" delete="false" edit="false">
                                     <field name="alert_type"/>
                                     <field name="severity"/>
                                     <field name="title"/>
                                     <field name="message"/>
-                                </tree>
+                                </list>
                             </field>
                         </page>
                         <page string="Internal notes" name="internal_notes">
@@ -480,21 +478,21 @@
         <field name="name">audited.financial.version.tree</field>
         <field name="model">audited.financial.version</field>
         <field name="arch" type="xml">
-            <tree string="Audited financial versions">
+            <list string="Audited financial versions">
                 <field name="name"/>
                 <field name="company_id"/>
                 <field name="year_current"/>
                 <field name="year_prior"/>
                 <field name="state"/>
                 <field name="write_date"/>
-            </tree>
+            </list>
         </field>
     </record>
 
     <record id="action_audited_financial_version" model="ir.actions.act_window">
         <field name="name">Audited Financial Versions</field>
         <field name="res_model">audited.financial.version</field>
-        <field name="view_mode">tree,form</field>
+        <field name="view_mode">list,form</field>
     </record>
 
     <record id="action_audited_financials_dashboard_client" model="ir.actions.client">
@@ -543,9 +541,9 @@
         <field name="context" eval="{'afg_section': 'review'}"/>
     </record>
 
-    <!-- Multico PL/BS client actions owned by project_dashboard_odoo (no duplicate eval refs). -->
+    <!-- Multico PL/BS client actions owned by audited_financials (no duplicate eval refs). -->
     <menuitem id="menu_audited_financials_root"
-              name="Audited Financial"
+              name="Audited Financials"
               action="action_audited_financials_dashboard_client"
               sequence="40"/>
     <menuitem id="menu_audited_financials_home"
@@ -557,9 +555,6 @@
               name="Configuration"
               parent="menu_audited_financials_root"
               sequence="5"/>
-    <delete model="ir.ui.menu" id="menu_audited_financials_setup"/>
-    <delete model="ir.ui.menu" id="menu_audited_financials_l3_coa_groups"/>
-    <delete model="ir.ui.menu" id="menu_audited_financials_l4_coa_ledgers"/>
     <menuitem id="menu_audited_financials_mapping"
               name="Chart of Accounts"
               parent="menu_audited_financials_configuration"
@@ -573,10 +568,22 @@
               name="Financial Reports"
               parent="menu_audited_financials_root"
               sequence="25"/>
-    <!-- Multico PL/BS menus wired in post_init_hook (project_dashboard_odoo may be stale on install). -->
+    <!-- Multico PL/BS menus wired in post_init_hook (audited_financials may be stale on install). -->
     <menuitem id="menu_audited_financials_versions"
               name="Saved versions"
               parent="menu_audited_financials_root"
               action="action_audited_financial_version"
               sequence="90"/>
+    <menuitem id="menu_afg_l1_ctf_ledgers_group"
+              name="L1_CTF Ledgers Group"
+              parent="account.menu_finance_configuration"
+              action="action_afg_l1_ctf_ledgers_group"
+              sequence="45"
+              groups="account.group_account_manager"/>
+    <menuitem id="menu_afg_l2_afg_ledgers_group"
+              name="L2_AFG Ledgers Group"
+              parent="account.menu_finance_configuration"
+              action="action_audited_financial_group"
+              sequence="46"
+              groups="account.group_account_manager"/>
 </odoo>

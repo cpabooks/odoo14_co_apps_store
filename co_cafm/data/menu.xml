@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <data>
-        <menuitem id="menu_cpabooks_cafm_root"
+        <menuitem id="menu_cafm_cpa_root"
                   name="CAFM"
                   sequence="20"
                   web_icon="co_cafm,static/description/icon.png"/>
 
-        <menuitem id="menu_cpabooks_cafm_operations"
+        <menuitem id="menu_cafm_cpa_operations"
                   name="Operations"
-                  parent="menu_cpabooks_cafm_root"
+                  parent="menu_cafm_cpa_root"
                   sequence="10"/>
 
-        <menuitem id="menu_cpabooks_cafm_configuration"
+        <menuitem id="menu_cafm_cpa_configuration"
                   name="Configuration"
-                  parent="menu_cpabooks_cafm_root"
+                  parent="menu_cafm_cpa_root"
                   sequence="20"/>
 
-        <menuitem id="menu_cpabooks_cafm_tools"
+        <menuitem id="menu_cafm_cpa_tools"
                   name="Tools"
-                  parent="menu_cpabooks_cafm_root"
+                  parent="menu_cafm_cpa_root"
                   sequence="30"/>
 
     </data>

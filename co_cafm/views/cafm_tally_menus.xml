@@ -1,24 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <menuitem id="menu_cafm_master_root" name="CAFM Master" parent="menu_cpabooks_cafm_root" sequence="15"/>
-    <menuitem id="menu_cafm_amc_call_root" name="AMC Call" parent="menu_cpabooks_cafm_root" sequence="16"/>
-    <menuitem id="menu_cafm_amc_invoices_root" name="AMC Invoices" parent="menu_cpabooks_cafm_root" sequence="17"/>
-    <menuitem id="menu_cafm_var_root" name="VAR / Work" parent="menu_cpabooks_cafm_root" sequence="18"/>
-    <menuitem id="menu_cafm_client_statement_root" name="Client Statement" parent="menu_cpabooks_cafm_root" sequence="19"/>
-    <menuitem id="menu_cafm_stock_root" name="Store / Stock" parent="menu_cpabooks_cafm_root" sequence="20"/>
-    <menuitem id="menu_cafm_mis_root" name="MIS Reports" parent="menu_cpabooks_cafm_root" sequence="21"/>
+    <menuitem id="menu_cafm_master_root" name="CAFM Master" parent="menu_cafm_cpa_root" sequence="15"/>
+    <menuitem id="menu_cafm_amc_call_root" name="AMC Call" parent="menu_cafm_cpa_root" sequence="16"/>
+    <menuitem id="menu_cafm_amc_invoices_root" name="AMC Invoices" parent="menu_cafm_cpa_root" sequence="17"/>
+    <menuitem id="menu_cafm_var_root" name="VAR / Work" parent="menu_cafm_cpa_root" sequence="18"/>
+    <menuitem id="menu_cafm_client_statement_root" name="Client Statement" parent="menu_cafm_cpa_root" sequence="19"/>
+    <menuitem id="menu_cafm_stock_root" name="Store / Stock" parent="menu_cafm_cpa_root" sequence="20"/>
+    <menuitem id="menu_cafm_mis_root" name="MIS Reports" parent="menu_cafm_cpa_root" sequence="21"/>
 
     <!-- CAFM Master -->
-    <menuitem id="menu_cafm_master_priority" name="Priority" parent="menu_cafm_master_root" action="action_cpabooks_cafm_priority" sequence="1"/>
-    <menuitem id="menu_cafm_master_job_type" name="Type of Job" parent="menu_cafm_master_root" action="action_cpabooks_cafm_job_type" sequence="2"/>
-    <menuitem id="menu_cafm_master_work_type" name="Type of Work" parent="menu_cafm_master_root" action="action_cpabooks_cafm_work_type" sequence="3"/>
-    <menuitem id="menu_cafm_master_problem" name="Problem Reported" parent="menu_cafm_master_root" action="action_cpabooks_cafm_problem_reported" sequence="4"/>
-    <menuitem id="menu_cafm_master_client" name="Client" parent="menu_cafm_master_root" action="action_cpabooks_cafm_clients" sequence="5"/>
-    <menuitem id="menu_cafm_master_client_managers" name="Client Managers" parent="menu_cafm_master_root" action="action_cpabooks_cafm_client_managers" sequence="6"/>
-    <menuitem id="menu_cafm_master_technicians" name="Technicians" parent="menu_cafm_master_root" action="action_cpabooks_cafm_technicians" sequence="7"/>
-    <menuitem id="menu_cafm_master_projects" name="Projects / L1 / L2" parent="menu_cafm_master_root" action="action_cpabooks_cafm_projects" sequence="8"/>
+    <menuitem id="menu_cafm_master_priority" name="Priority" parent="menu_cafm_master_root" action="action_cafm_cpa_priority" sequence="1"/>
+    <menuitem id="menu_cafm_master_job_type" name="Type of Job" parent="menu_cafm_master_root" action="action_cafm_cpa_job_type" sequence="2"/>
+    <menuitem id="menu_cafm_master_work_type" name="Type of Work" parent="menu_cafm_master_root" action="action_cafm_cpa_work_type" sequence="3"/>
+    <menuitem id="menu_cafm_master_problem" name="Problem Reported" parent="menu_cafm_master_root" action="action_cafm_cpa_problem_reported" sequence="4"/>
+    <menuitem id="menu_cafm_master_client" name="Client" parent="menu_cafm_master_root" action="action_cafm_cpa_clients" sequence="5"/>
+    <menuitem id="menu_cafm_master_client_managers" name="Client Managers" parent="menu_cafm_master_root" action="action_cafm_cpa_client_managers" sequence="6"/>
+    <menuitem id="menu_cafm_master_technicians" name="Technicians" parent="menu_cafm_master_root" action="action_cafm_cpa_technicians" sequence="7"/>
+    <menuitem id="menu_cafm_master_projects" name="Projects / L1 / L2" parent="menu_cafm_master_root" action="action_cafm_cpa_projects" sequence="8"/>
     <menuitem id="menu_cafm_master_settings" name="Settings" parent="menu_cafm_master_root" action="base_setup.action_general_configuration" sequence="9"/>
-    <menuitem id="menu_cafm_master_department" name="Department Security" parent="menu_cafm_master_root" action="action_cpabooks_cafm_departments" sequence="10"/>
+    <menuitem id="menu_cafm_master_department" name="Department Security" parent="menu_cafm_master_root" action="action_cafm_cpa_departments" sequence="10"/>
     <menuitem id="menu_cafm_invoice_track_status" name="Invoice Track Statuses" parent="menu_cafm_master_root" action="action_cafm_invoice_track_status" sequence="11"/>
 
     <!-- AMC Call -->

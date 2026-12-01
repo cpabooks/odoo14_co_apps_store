@@ -1,26 +1,27 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Restaurant Recipe Costing',
-    'summary': 'Restaurant recipe book, food costing, ingredient consumption and closing stock',
+    'summary': 'Restaurant recipe book and food cost: ingredient cost per dish, selling price and margin, theoretical consumption, actual vs theoretical variance and closing stock',
     'description': """
-Recipe Book for restaurants on Odoo 14.
+Recipe Book for restaurants on Odoo 19.
 
 * Link each menu item to a sales product and store ingredients per portion.
 * Compare budget food cost with the current recipe cost and margin.
 * Build theoretical ingredient consumption from confirmed sales.
 * Enter chef closing stock and see variance against theoretical use.
 * Load sample recipes, then clone them into live recipes.
-    """,
-    'version': '14.0.1.0.46',
+
+Keywords: recipe costing, food cost, restaurant, recipe book, menu costing, ingredients, kitchen, F&B, food and beverage, stock variance.
+""",
+    'version': '19.0.1.0.46',
     'category': 'Operations/Restaurant',
     'author': 'CPA Books',
     'website': 'https://www.cpabooks.co',
     'license': 'LGPL-3',
-    'price': 0.00,
+    'price': 0.0,
     'currency': 'USD',
-    'live_test_url': 'https://cpabooks.org/contactus?debug=1',
     'support': 'info@cpabooks.org',
-    'external_dependencies': {'python': ['openpyxl']},
+    'live_test_url': 'https://cpabooks.org/contactus?debug=1',
     'depends': [
         'base',
         'product',
@@ -39,11 +40,23 @@ Recipe Book for restaurants on Odoo 14.
         'wizard/demo_wizard_views.xml',
         'views/menu.xml',
     ],
-    'qweb': [
-        'static/src/xml/dashboard.xml',
-        'static/src/xml/key_results.xml',
+    'assets': {
+        'web.assets_backend': [
+            ('include', 'web._assets_jquery'),
+            'co_recipe_costing/static/src/css/recipe_list.css',
+            'co_recipe_costing/static/src/css/dashboard.css',
+            'co_recipe_costing/static/src/css/key_results.css',
+            'co_recipe_costing/static/src/js/legacy_compat.js',
+            'co_recipe_costing/static/src/js/nav_toggle.js',
+            'co_recipe_costing/static/src/js/dashboard.js',
+            'co_recipe_costing/static/src/js/key_results.js',
+            'co_recipe_costing/static/src/xml/dashboard.xml',
+            'co_recipe_costing/static/src/xml/key_results.xml',
+        ],
+    },
+    'images': [
+        'static/description/costing_banner.jpg',
     ],
-    'images': ['static/description/recipe_costing_banner_20261116.jpg'],
     'installable': True,
     'application': True,
     'auto_install': False,

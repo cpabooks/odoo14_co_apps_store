@@ -6,11 +6,11 @@
       <field name="name">co_document_sequences list</field>
       <field name="model">co_document_sequences.co_document_sequences</field>
       <field name="arch" type="xml">
-        <tree>
+        <list>
           <field name="name"/>
           <field name="value"/>
           <field name="value2"/>
-        </tree>
+        </list>
       </field>
     </record>
 -->
@@ -20,7 +20,7 @@
     <record model="ir.actions.act_window" id="co_document_sequences.action_window">
       <field name="name">co_document_sequences window</field>
       <field name="res_model">co_document_sequences.co_document_sequences</field>
-      <field name="view_mode">tree,form</field>
+      <field name="view_mode">list,form</field>
     </record>
 -->
 
@@ -28,12 +28,12 @@
 <!--
     <record model="ir.actions.server" id="co_document_sequences.action_server">
       <field name="name">co_document_sequences server</field>
-      <field name="model_id" ref="model_cpabooks_co_document_sequencesbooks_sequences"/>
+      <field name="model_id" ref="model_cpabooks_sequences_cpabooks_sequences"/>
       <field name="state">code</field>
       <field name="code">
         action = {
           "type": "ir.actions.act_window",
-          "view_mode": "tree,form",
+          "view_mode": "list,form",
           "res_model": model._name,
         }
       </field>

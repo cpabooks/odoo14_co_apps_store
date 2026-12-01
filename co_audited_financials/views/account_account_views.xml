@@ -6,15 +6,15 @@
         <field name="inherit_id" ref="account.view_account_form"/>
         <field name="priority">999</field>
         <field name="arch" type="xml">
-            <xpath expr="//group[@name='options_group']" position="before">
-                <group string="Audited Financials" name="afg_mapping_group" col="4">
-                    <field name="afg_group_id"
-                           string="AFG group"
-                           readonly="0"
-                           force_save="1"
-                           options="{'no_create': True, 'no_open': True}"/>
-                    <field name="ctf_category" string="CT Filing"/>
-                </group>
+            <xpath expr="//field[@name='account_type']" position="after">
+                <field name="company_id" invisible="1"/>
+                <field name="afg_sync_same_name" string="All companies"/>
+                <field name="afg_group_id"
+                       string="AFG group"
+                       options="{'no_create': True, 'no_open': True}"/>
+                <field name="ctf_category" string="CT Filing"/>
+                <field name="cpa_type_ctf_group_id" string="Set CTF" options="{'no_create': True, 'no_open': True}"/>
+                <field name="cpa_type_afg_group_id" string="Set AFG" options="{'no_create': True, 'no_open': True}"/>
             </xpath>
         </field>
     </record>
@@ -25,10 +25,9 @@
         <field name="inherit_id" ref="account.view_account_list"/>
         <field name="priority">999</field>
         <field name="arch" type="xml">
-            <xpath expr="//tree" position="inside">
+            <field name="active" position="before">
                 <field name="afg_group_id" string="AFG group" optional="show"/>
-                <field name="ctf_category" string="CT Filing" optional="show"/>
-            </xpath>
+            </field>
         </field>
     </record>
 
@@ -39,12 +38,55 @@
         <field name="arch" type="xml">
             <xpath expr="//field[@name='name']" position="after">
                 <field name="afg_group_id" string="AFG group"/>
-                <field name="ctf_category" string="CT Filing"/>
+                <field name="ctf_category" string="CTFG"/>
             </xpath>
             <xpath expr="//group" position="inside">
                 <filter name="groupby_afg" string="AFG group" context="{'group_by': 'afg_group_id'}"/>
-                <filter name="groupby_ctf" string="CT Filing" context="{'group_by': 'ctf_category'}"/>
+                <filter name="groupby_ctf" string="CTFG" context="{'group_by': 'ctf_category'}"/>
             </xpath>
         </field>
     </record>
+
+    <record id="view_account_group_form_afg_ctf" model="ir.ui.view">
+        <field name="name">account.group.form.afg.ctf</field>
+        <field name="model">account.group</field>
+        <field name="inherit_id" ref="account.view_account_group_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='company_id']" position="after">
+                <field name="cpabooks_all_companies" string="All companies"/>
+                <field name="afg_group_id" string="AFG" options="{'no_create': True, 'no_open': True}"/>
+                <field name="ctf_group_id" string="CTF" options="{'no_create': True, 'no_open': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_group_tree_all_companies" model="ir.ui.view">
+        <field name="name">account.group.tree.all.companies</field>
+        <field name="model">account.group</field>
+        <field name="inherit_id" ref="account.view_account_group_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="cpabooks_all_companies" string="All companies" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_type_ctf_popup" model="ir.ui.view">
+        <field name="name">account.account.type.ctf.popup</field>
+        <field name="model">account.account.type</field>
+        <field name="arch" type="xml">
+            <form string="Type">
+                <group>
+                    <field name="name" readonly="1"/>
+                    <field name="ctf_group_id" string="CTF" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="afg_group_id" string="AFG" options="{'no_create': True, 'no_open': True}"/>
+                </group>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                    <button string="Save" special="save" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
 </odoo>

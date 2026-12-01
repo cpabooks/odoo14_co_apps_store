@@ -150,7 +150,9 @@ def _cleanup_stale_account_account_fields(cr):
                 _logger.info('CPABooks CoA: removed stale field entry account.account.%s', field_name)
 
 
-def post_init_hook(cr, registry):
+def post_init_hook(env):
+    cr = env.cr
+    registry = env.registry
     from odoo import api, SUPERUSER_ID
 
     _ensure_account_account_cpabooks_columns(cr)

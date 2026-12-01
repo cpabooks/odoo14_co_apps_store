@@ -6,7 +6,7 @@ from collections import defaultdict
 
 from odoo import _, api, fields, models, tools
 from odoo.exceptions import UserError, ValidationError
-from odoo.modules.module import get_module_resource
+from odoo.tools.misc import file_path
 
 _logger = logging.getLogger(__name__)
 
@@ -26,6 +26,7 @@ PROPOSED_GROUP_BY_INTERNAL = {
     'income': 'Income',
     'expense': 'Expenses',
     'off_balance': 'Off-Balance Sheet',
+    'off': 'Off-Balance Sheet',
 }
 
 PROPOSED_GROUP_BY_TYPE = {
@@ -118,7 +119,7 @@ class CoaIfrsCoding(models.AbstractModel):
         it = account.internal_type
         utype_name = (account.user_type_id.name or '').lower() if account.user_type_id else ''
 
-        if ig == 'off_balance' or re.search(r'suspense|clearing', name):
+        if ig in ('off', 'off_balance') or re.search(r'suspense|clearing', name):
             return (900, 999, 'special', 900)
         if re.search(r'\btax\b|\bvat\b|withholding', name):
             return (900, 999, 'tax', 901)
@@ -207,9 +208,9 @@ class CoaIfrsCoding(models.AbstractModel):
             return seed_name
         proposed_group = self.proposed_group_name(account)
         company = account.company_id.display_name if account.company_id else ''
-        if account.internal_type == 'liquidity':
+        if account.account_type in ('asset_cash', 'liability_credit_card'):
             return _('%(group)s - %(company)s') % {'group': proposed_group, 'company': company}
-        if account.internal_type in ('receivable', 'payable'):
+        if account.account_type in ('asset_receivable', 'liability_payable'):
             if company and company.lower() not in current.lower():
                 return _('%(base)s - %(company)s') % {'base': proposed_group, 'company': company}
             return proposed_group
@@ -295,12 +296,7 @@ class CoaIfrsCoding(models.AbstractModel):
 
     @tools.ormcache('self.env.cr.dbname')
     def _seed_structure_rows(self):
-        path = get_module_resource(
-            'co_chart_of_accounts',
-            'data',
-            'coa_seed',
-            'account_group_type.csv',
-        )
+        path = file_path('co_chart_of_accounts/data/coa_seed/account_group_type.csv', check_exists=False)
         if not path:
             return []
         rows = []
@@ -546,7 +542,7 @@ class CoaIfrsCoding(models.AbstractModel):
         if not accounts:
             return 0
         accounts.with_context(**ctx).write({'group_id': group_to.id})
-        Account.flush(['group_id'])
+        Account.flush_model(['group_id'])
         return len(accounts)
 
     @api.model
@@ -686,13 +682,12 @@ class CoaIfrsCoding(models.AbstractModel):
             or not (acc.group_id.code_prefix_start or '').strip().isdigit()
         )
         if legacy_accounts:
-            self.with_context(cpabooks_ifrs_reassigning_legacy=True).sync_ifrs_groups_for_accounts(legacy_accounts)
+            self.sync_ifrs_groups_for_accounts(legacy_accounts)
 
     @api.model
     def _cleanup_orphan_non_ifrs_groups(self, company_ids, keep_group_ids=None):
         """Remove empty legacy groups that are not 2-digit IFRS groups."""
-        if not self.env.context.get('cpabooks_ifrs_reassigning_legacy'):
-            self._reassign_accounts_on_legacy_groups(company_ids)
+        self._reassign_accounts_on_legacy_groups(company_ids)
         Group = self.env['account.group'].sudo()
         keep_group_ids = set(keep_group_ids or [])
         domain = [('company_id', 'in', company_ids)] if company_ids else []

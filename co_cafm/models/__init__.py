@@ -43,3 +43,4 @@ from . import cafm_var_print_wizard
 from . import cafm_client_soa
 from . import cafm_amc_register_print
 
+from . import res_partner

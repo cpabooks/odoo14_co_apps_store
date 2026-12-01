@@ -151,14 +151,25 @@ _FSM_WORKFLOW_BANNER = {
 
 class ProjectTask(models.Model):
     _inherit = 'project.task'
+
+    @api.model
+    def crn_shell_existing_xmlids(self, xmlids):
+        """CRN sidebar: keep only entries whose action exists in this database."""
+        found = []
+        for xmlid in xmlids or []:
+            if isinstance(xmlid, str) and '.' in xmlid and self.env.ref(xmlid, raise_if_not_found=False):
+                found.append(xmlid)
+        return found
     _rec_name = 'task_seq'
     _order = 'write_date desc, create_date desc, id desc'
 
     project_id = fields.Many2one(required=False)
 
-    state = fields.Selection(
+    # Odoo 17+ owns project.task.state (In Progress / Done / ...): the CRN
+    # workflow state lives in its own field.
+    fsm_state = fields.Selection(
         STATE,
-        string='State',
+        string='CRN State',
         compute='_compute_state_from_stage',
         inverse='_inverse_state_from_fsm_selection',
         search='_search_state',
@@ -166,7 +177,7 @@ class ProjectTask(models.Model):
     )
     remarks = fields.Text('Remarks', tracking=True)
     date_start = fields.Date('Start Date', default=fields.Date.today)
-    date_end = fields.Date('End Date')
+    fsm_date_end = fields.Date('End Date')
     task_seq = fields.Char('CRN Number', copy=False, readonly=True, index=True, default='/')
     fsm_creator_uid = fields.Many2one(
         'res.users',
@@ -213,6 +224,13 @@ class ProjectTask(models.Model):
         'res.currency',
         related='company_id.currency_id',
         readonly=True,
+    )
+    # Odoo 15+ replaced project.task.user_id by user_ids; CRN logic works with
+    # one assignee, so keep a stored single-user field in sync with user_ids.
+    user_id = fields.Many2one(
+        'res.users', string='Assigned to', index=True,
+        compute='_compute_fsm_single_user', inverse='_inverse_fsm_single_user',
+        store=True, readonly=False,
     )
     analytic_account_id = fields.Many2one(
         'account.analytic.account',
@@ -513,10 +531,6 @@ class ProjectTask(models.Model):
             res.pop('project_id', None)
         if not res.get('name'):
             res['name'] = self._default_task_name_from_vals(res)
-        # cpabooks_project_extend defaulted state to 'todo'; our state uses FSM keys only
-        st = res.get('state')
-        if st is not None and st is not False and st not in _FSM_STATE_KEYS:
-            res.pop('state', None)
         return res
 
     @api.model
@@ -602,7 +616,7 @@ class ProjectTask(models.Model):
             if not task.partner_id and task.parent_id.partner_id:
                 task.partner_id = task.parent_id.partner_id
 
-    def message_subscribe(self, partner_ids=None, channel_ids=None, subtype_ids=None):
+    def message_subscribe(self, partner_ids=None, subtype_ids=None):
         """Avoid duplicate followers when the same partner is subscribed twice (e.g. duplicate form widgets)."""
         if partner_ids and self.ids:
             existing_partner_ids = set(self.env['mail.followers'].sudo().search([
@@ -611,11 +625,10 @@ class ProjectTask(models.Model):
                 ('partner_id', 'in', partner_ids),
             ]).mapped('partner_id').ids)
             partner_ids = [pid for pid in partner_ids if pid not in existing_partner_ids]
-            if not partner_ids and not channel_ids:
+            if not partner_ids:
                 return True
         return super().message_subscribe(
             partner_ids=partner_ids,
-            channel_ids=channel_ids,
             subtype_ids=subtype_ids,
         )
 
@@ -648,12 +661,7 @@ class ProjectTask(models.Model):
                 ('sequence_for', '=', 'fsm_crn'),
                 ('company_id', 'in', [company_id, False]),
             ], order='company_id desc', limit=1)
-        if 'sequence_for' not in sequence_model._fields:
-            prefix = 'CRN/CO%s/%s/' % (company_id, year)
-        elif seq and seq.prefix:
-            prefix = seq.prefix
-        else:
-            prefix = 'CRN/CO%s/%s/' % (company_id, year)
+        prefix = self._crn_resolved_prefix(seq, company_id, year)
         tasks = self.with_context(active_test=False).sudo().search([
             ('task_seq', '=like', prefix + '%'),
         ])
@@ -661,6 +669,28 @@ class ProjectTask(models.Model):
         for task in tasks:
             max_number = max(max_number, self._crn_number_from_task_seq(task.task_seq))
         return max_number
+
+    @api.model
+    def _crn_resolved_prefix(self, seq, company_id, year, sequence_date=None):
+        """CRN prefix with %(year)s / %(month)s / %(day)s filled in."""
+        if not (seq and seq.prefix):
+            return 'CRN/CO%s/%s/' % (company_id, year)
+        ref_date = sequence_date or fields.Date.context_today(self)
+        if isinstance(ref_date, str):
+            ref_date = fields.Date.to_date(ref_date)
+        elif isinstance(ref_date, datetime):
+            ref_date = ref_date.date()
+        if ref_date.year != year:
+            ref_date = ref_date.replace(year=year)
+        try:
+            from odoo.addons.co_document_sequences.models.sequence_format import replace_prefix_placeholders
+            digits = seq._cpabooks_year_digits() if hasattr(seq, '_cpabooks_year_digits') else '4'
+            return replace_prefix_placeholders(seq.prefix, ref_date, digits)
+        except ImportError:
+            return (seq.prefix
+                    .replace('%(year)s', str(ref_date.year))
+                    .replace('%(month)s', '%02d' % ref_date.month)
+                    .replace('%(day)s', '%02d' % ref_date.day))
 
     @api.model
     def _sync_fsm_crn_sequence_counter(self, company_id, year, next_number):
@@ -707,12 +737,7 @@ class ProjectTask(models.Model):
                 ('sequence_for', '=', 'fsm_crn'),
                 ('company_id', 'in', [company_id, False]),
             ], order='company_id desc', limit=1)
-            if 'sequence_for' not in sequence_model._fields:
-                prefix = 'CRN/CO%s/%s/' % (company_id, year)
-            elif seq and seq.prefix:
-                prefix = seq.prefix
-            else:
-                prefix = 'CRN/CO%s/%s/' % (company_id, year)
+            prefix = self._crn_resolved_prefix(seq, company_id, year, sequence_date)
             padding = seq.padding if seq else 5
             return '%s%s' % (prefix, str(max_existing + 1).zfill(padding))
         return self._strip_tid_prefix_from_crn(sequence) or '/'
@@ -843,9 +868,9 @@ class ProjectTask(models.Model):
     def _sanitize_fsm_compute_fields_in_vals(self, vals):
         """Drop legacy project.task.state values (todo/done/hold) after cpabooks_project_extend."""
         vals = dict(vals)
-        st = vals.get('state')
+        st = vals.get('fsm_state')
         if st is not None and st is not False and st not in _FSM_STATE_KEYS:
-            vals.pop('state', None)
+            vals.pop('fsm_state', None)
         sg = vals.get('stage')
         if sg is not None and sg is not False and sg not in _FSM_STAGE_KEYS:
             vals.pop('stage', None)
@@ -859,19 +884,6 @@ class ProjectTask(models.Model):
         if self._is_crn_create_vals(values) and self._cpabooks_should_leave_project_empty():
             res['project_id'] = False
         return res
-
-    def _register_hook(self):
-        """Drop cpabooks_project_extend's default 'todo' if registry state selection is FSM-only."""
-        super()._register_hook()
-        field = self._fields.get('state')
-        if not field or not field.default:
-            return
-        try:
-            valid = set(field.get_values(self.env))
-        except Exception:
-            return
-        if valid and 'todo' not in valid:
-            field.default = False
 
     def _search_fsm_stage_progress(self, operator, value):
         def _as_float(val):
@@ -915,7 +927,7 @@ class ProjectTask(models.Model):
         return [('id', 'in', matched_ids)]
 
     @api.depends(
-        'parent_id.project_id.subtask_project_id',
+        'parent_id.project_id',
         'invoice_id',
         'invoice_id.project_id',
         'qt_no',
@@ -1099,7 +1111,7 @@ class ProjectTask(models.Model):
             vals['name'] = complaint_title.display_name
         # Duplicate / hidden next_action widgets can send False on save while the header state stays
         # in_progress (FOC → WIP). Restore FOC so stage 4 (QTN approved) can move to 5 (WIP).
-        if vals.get('next_action') is False and vals.get('state') == 'in_progress':
+        if vals.get('next_action') is False and vals.get('fsm_state') == 'in_progress':
             if all(task.visited_by and task.visited_date for task in self):
                 vals['next_action'] = 'foc'
         old_next_actions = {task.id: task.next_action for task in self.filtered('is_fsm')}
@@ -1142,7 +1154,7 @@ class ProjectTask(models.Model):
         next_action = vals.get('next_action', self.next_action)
         if next_action:
             completed.add(next_action)
-        if vals.get('date_end') or self.date_end:
+        if vals.get('fsm_date_end') or self.fsm_date_end:
             completed.add('complete')
         if vals.get('select_invoice') or self.select_invoice:
             completed.add('invoice')
@@ -1220,7 +1232,7 @@ class ProjectTask(models.Model):
         if stage_key == 'qty_approved':
             return self._fsm_has_approved_quotation()
         if stage_key == 'in_progress':
-            return bool(self.date_end) or self._fsm_has_completed_invoice()
+            return bool(self.fsm_date_end) or self._fsm_has_completed_invoice()
         if stage_key == 'waiting_for_invoice':
             return self._fsm_has_completed_invoice()
         if stage_key == 'approved':
@@ -1343,7 +1355,7 @@ class ProjectTask(models.Model):
                     (self.assign_date, _('Assign Date')),
                 ])
         elif stage_index == 3:
-            checks = [(self.date_end, _('End Date'))]
+            checks = [(self.fsm_date_end, _('End Date'))]
         elif stage_index == 4:
             checks = []
             if self.next_action == 'issue':
@@ -1397,7 +1409,10 @@ class ProjectTask(models.Model):
 
     def _fsm_workflow_reload_form_action(self):
         self.ensure_one()
-        action = self.env.ref('industry_fsm.project_task_action_fsm').read()[0]
+        action_rec = self.env.ref('industry_fsm.project_task_action_fsm', raise_if_not_found=False)
+        if not action_rec:
+            action_rec = self.env.ref('project.action_view_task')
+        action = action_rec.read()[0]
         action['views'] = [(False, 'form')]
         action['res_id'] = self.id
         action['target'] = 'current'
@@ -1471,8 +1486,8 @@ class ProjectTask(models.Model):
             's3_sales_order': has_qtn_confirmed,
             's3_assign_tech': bool(self.fsm_assigned_employee_id),
             's3_assign_date': bool(self.assign_date),
-            's3_wip': self._get_fsm_workflow_stage_key() in ('in_progress', 'waiting_for_invoice', 'approved') or bool(self.date_end),
-            's3_job_complete': bool(self.date_end),
+            's3_wip': self._get_fsm_workflow_stage_key() in ('in_progress', 'waiting_for_invoice', 'approved') or bool(self.fsm_date_end),
+            's3_job_complete': bool(self.fsm_date_end),
             's3_invoice_created': bool(self.select_invoice) or bool(invoices),
             's3_admin_approval': approval_state in ('approved', 'pending') or bool(self.approved_by),
             's4_client_approved': has_qtn_confirmed,
@@ -1491,7 +1506,7 @@ class ProjectTask(models.Model):
             's5_wip': self._get_fsm_workflow_stage_key() in ('in_progress', 'waiting_for_invoice', 'approved'),
             's5_timesheet': bool(self.timesheet_ids),
             's5_material': bool(self.material_line_ids),
-            's5_end_date': bool(self.date_end),
+            's5_end_date': bool(self.fsm_date_end),
             's5_completion_remarks': bool(self.closing_remarks),
             's5_photos': self._fsm_workflow_has_attachments(),
             's5_service_details': bool(self.complaint_details or self.site_visit),
@@ -1697,7 +1712,7 @@ class ProjectTask(models.Model):
         'next_action',
         'user_id',
         'assign_date',
-        'date_end',
+        'fsm_date_end',
         'select_invoice',
         'approved_by',
         'closing_remarks',
@@ -1727,7 +1742,7 @@ class ProjectTask(models.Model):
         'next_action',
         'user_id',
         'assign_date',
-        'date_end',
+        'fsm_date_end',
         'select_invoice',
         'approved_by',
         'closing_remarks',
@@ -1759,7 +1774,7 @@ class ProjectTask(models.Model):
         'next_action',
         'user_id',
         'assign_date',
-        'date_end',
+        'fsm_date_end',
         'select_invoice',
         'approved_by',
         'closing_remarks',
@@ -1787,7 +1802,7 @@ class ProjectTask(models.Model):
         'next_action',
         'user_id',
         'assign_date',
-        'date_end',
+        'fsm_date_end',
         'select_invoice',
         'approved_by',
         'closing_remarks',
@@ -1840,10 +1855,16 @@ class ProjectTask(models.Model):
                 if task.analytic_account_id.name != account_name:
                     task.analytic_account_id.sudo().write({'name': account_name})
                 continue
+            plan = (
+                task.project_id.account_id.plan_id
+                or self.env['account.analytic.plan'].sudo().search([], limit=1)
+                or self.env['account.analytic.plan'].sudo().create({'name': 'Projects'})
+            )
             task.sudo().write({
                 'analytic_account_id': analytic_model.create({
                     'name': account_name,
                     'company_id': company.id,
+                    'plan_id': plan.id,
                 }).id,
             })
 
@@ -2188,7 +2209,7 @@ class ProjectTask(models.Model):
         'fsm_assigned_employee_id',
         'user_id',
         'assign_date',
-        'date_end',
+        'fsm_date_end',
         'select_invoice',
         'approved_by',
         'closing_remarks',
@@ -2198,7 +2219,7 @@ class ProjectTask(models.Model):
         'timesheet_ids',
         'material_cost_total',
         'stage',
-        'state',
+        'fsm_state',
         'is_fsm',
         'check_fsm',
         'message_ids',
@@ -2261,15 +2282,27 @@ class ProjectTask(models.Model):
     def _update_name(self):
         return True
 
-    def name_get(self):
+    @api.depends('user_ids')
+    def _compute_fsm_single_user(self):
+        for task in self:
+            task.user_id = task.user_ids[:1]
+
+    def _inverse_fsm_single_user(self):
+        for task in self:
+            if task.user_id and task.user_ids[:1] != task.user_id:
+                # Odoo 14 semantics: the CRN has one assignee
+                task.user_ids = [(6, 0, task.user_id.ids)]
+            elif not task.user_id and task.user_ids:
+                task.user_ids = [(5, 0, 0)]
+
+    @api.depends('task_seq', 'is_fsm', 'name')
+    @api.depends_context('show_task_seq', 'show_crn_number')
+    def _compute_display_name(self):
         show_crn_number = (
             self.env.context.get('show_task_seq')
             or self.env.context.get('show_crn_number')
         )
-        result = []
-        fallback_names = {}
         fallback_tasks = self.browse()
-
         for task in self:
             seq = task.task_seq if task.task_seq and task.task_seq != '/' else False
             seq_display = seq[len('TID-'):] if seq and seq.startswith('TID-') else seq
@@ -2277,23 +2310,15 @@ class ProjectTask(models.Model):
             # even when related is_fsm is False (empty project) or context is missing.
             is_crn_number = bool(seq and str(seq).startswith('CRN'))
             if show_crn_number or is_crn_number or (task.is_fsm and seq):
-                result.append((task.id, seq_display or _('CRN')))
+                task.display_name = seq_display or _('CRN')
             else:
                 fallback_tasks |= task
-
         if fallback_tasks:
-            fallback_names = dict(super(ProjectTask, fallback_tasks).name_get())
-
-        if fallback_names:
-            ordered_result = []
-            custom_names = dict(result)
-            for task in self:
-                ordered_result.append((task.id, custom_names.get(task.id) or fallback_names.get(task.id)))
-            return ordered_result
-        return result
+            super(ProjectTask, fallback_tasks)._compute_display_name()
 
     @api.model
-    def name_search(self, name='', args=None, operator='ilike', limit=100):
+    def name_search(self, name='', domain=None, operator='ilike', limit=100):
+        args = domain
         args = list(args or [])
         show_crn_number = (
             self.env.context.get('show_task_seq')
@@ -2307,12 +2332,12 @@ class ProjectTask(models.Model):
             for term in args
         )
         if not crn_scoped:
-            return super().name_search(name=name, args=args, operator=operator, limit=limit)
+            return super().name_search(name=name, domain=args, operator=operator, limit=limit)
         args = [('task_seq', '=like', 'CRN%')] + args
         if name:
             args = [('task_seq', operator, name)] + args
-        tasks = self.search(args, limit=limit)
-        return tasks.with_context(show_task_seq=True, show_crn_number=True).name_get()
+        tasks = self.search(args, limit=limit).with_context(show_task_seq=True, show_crn_number=True)
+        return [(task.id, task.display_name) for task in tasks]
 
     @api.onchange('complaint_title')
     def _onchange_complaint_title_set_name(self):
@@ -2323,7 +2348,7 @@ class ProjectTask(models.Model):
     @api.depends('stage')
     def _compute_state_from_stage(self):
         for rec in self:
-            rec.state = rec.stage or 'registered'
+            rec.fsm_state = rec.stage or 'registered'
 
     def _prepare_fsm_inverse_vals_for_fsm_key(self, key):
         """Map a statusbar / stage choice onto stored FSM fields so computed stage survives save."""
@@ -2334,13 +2359,13 @@ class ProjectTask(models.Model):
         if not visit_done:
             raise UserError(_('Fill Visited By and Visited Date before moving to WIP (5. WIP).'))
         vals = {'next_action': 'foc'}
-        if self.date_end:
-            vals['date_end'] = False
+        if self.fsm_date_end:
+            vals['fsm_date_end'] = False
         return vals
 
     def _inverse_state_from_fsm_selection(self):
         for rec in self:
-            vals = rec._prepare_fsm_inverse_vals_for_fsm_key(rec.state)
+            vals = rec._prepare_fsm_inverse_vals_for_fsm_key(rec.fsm_state)
             if vals:
                 rec.write(vals)
 
@@ -2373,7 +2398,7 @@ class ProjectTask(models.Model):
         'visited_date',
         'next_action',
         'assign_date',
-        'date_end',
+        'fsm_date_end',
         'select_invoice',
         'fsm_assigned_employee_id',
         'user_id',
@@ -2413,7 +2438,7 @@ class ProjectTask(models.Model):
         'fsm_assigned_employee_id',
         'user_id',
         'assign_date',
-        'date_end',
+        'fsm_date_end',
         'select_invoice',
         'approved_by',
         'closing_remarks',
@@ -2423,7 +2448,7 @@ class ProjectTask(models.Model):
         'timesheet_ids',
         'material_cost_total',
         'stage',
-        'state',
+        'fsm_state',
         'is_fsm',
         'check_fsm',
         'message_ids',
@@ -2452,16 +2477,16 @@ class ProjectTask(models.Model):
         'next_action',
         'user_id',
         'assign_date',
-        'date_end',
+        'fsm_date_end',
         'select_invoice',
         'approved_by',
         'material_line_ids',
         'timesheet_ids',
         'stage',
-        'state',
+        'fsm_state',
         'is_fsm',
         'check_fsm',
-        'planned_hours',
+        'allocated_hours',
         'effective_hours',
         'subtask_effective_hours',
     )
@@ -2501,9 +2526,9 @@ class ProjectTask(models.Model):
             return 'job_completed_invoiced'
         if self.next_action == 'closed':
             return 'job_completed'
-        if self.date_end and assigned_for_work and self.next_action == 'foc':
+        if self.fsm_date_end and assigned_for_work and self.next_action == 'foc':
             return 'job_completed'
-        if self.date_end:
+        if self.fsm_date_end:
             return 'waiting_for_invoice'
         if assigned_for_work:
             return 'in_progress'
@@ -2609,7 +2634,7 @@ class ProjectTask(models.Model):
         if list_views:
             action['views'] = list_views + other_views + form_views
         else:
-            action['views'] = [(False, 'tree')] + other_views + (form_views or [(False, 'form')])
+            action['views'] = [(False, 'list')] + other_views + (form_views or [(False, 'form')])
         action['views'] = [
             (
                 self._cpabooks_fsm_action_view_id(view),
@@ -2636,23 +2661,6 @@ class ProjectTask(models.Model):
         if isinstance(view, dict):
             return view.get('viewID') or view.get('view_id') or False
         return False
-
-    def action_fsm_create_quotation(self):
-        self.ensure_one()
-        return {
-            'type': 'ir.actions.act_window',
-            'name': _('Create Quotation'),
-            'res_model': 'sale.order',
-            'view_mode': 'form',
-            'context': dict(
-                self.env.context,
-                default_task_id=self.id,
-                default_partner_id=self.partner_id.id,
-                default_company_id=self.company_id.id,
-                default_project_id=self.project_id.id,
-                default_analytic_account_id=self.project_id.analytic_account_id.id,
-            ),
-        }
 
     def action_fsm_view_all_related_quotations(self):
         self.ensure_one()
@@ -2738,8 +2746,8 @@ class ProjectTask(models.Model):
                 rate = 0.0
                 if 'fsm_employee_timesheet_cost' in line._fields:
                     rate = line.fsm_employee_timesheet_cost or 0.0
-                if not rate and line.employee_id and 'timesheet_cost' in line.employee_id._fields:
-                    rate = line.employee_id.timesheet_cost or 0.0
+                if not rate and line.employee_id and 'hourly_cost' in line.employee_id._fields:
+                    rate = line.employee_id.hourly_cost or 0.0
                 hours = line.unit_amount or 0.0
                 lines.append((0, 0, {
                     'date': line.date,
@@ -2929,7 +2937,7 @@ class ProjectTask(models.Model):
             partner = invoice.partner_id or rec.partner_id
             if partner:
                 rec.partner_id = partner
-                rec.client_contact = partner.phone or partner.mobile or rec.client_contact
+                rec.client_contact = partner.phone or rec.client_contact
                 rec.client_email = partner.email or rec.client_email
 
             delivery_person = (
@@ -2942,7 +2950,7 @@ class ProjectTask(models.Model):
                     'contact.person',
                     delivery_person.display_name or delivery_person.name,
                 )
-                rec.client_contact = delivery_person.phone or delivery_person.mobile or rec.client_contact
+                rec.client_contact = delivery_person.phone or rec.client_contact
                 rec.client_email = delivery_person.email or rec.client_email
 
             site_name = False
@@ -3105,7 +3113,7 @@ class ProjectTask(models.Model):
             rec.partner_id = rec.qt_no.partner_id
             rec.project_id = rec.qt_no.project_id
             rec.client_email = rec.qt_no.partner_id.email
-            rec.client_contact = rec.qt_no.partner_id.phone or rec.qt_no.partner_id.mobile
+            rec.client_contact = rec.qt_no.partner_id.phone
         return {
             'domain': {
                 'qt_no': self._get_qt_no_form_domain(),
@@ -3137,14 +3145,14 @@ class ProjectTask(models.Model):
     @api.depends(
         'material_return_picking_ids',
         'material_return_picking_ids.state',
-        'material_return_picking_ids.move_ids_without_package',
-        'material_return_picking_ids.move_ids_without_package.state',
-        'material_return_picking_ids.move_ids_without_package.product_uom_qty',
-        'material_return_picking_ids.move_ids_without_package.quantity_done',
+        'material_return_picking_ids.move_ids',
+        'material_return_picking_ids.move_ids.state',
+        'material_return_picking_ids.move_ids.product_uom_qty',
+        'material_return_picking_ids.move_ids.quantity',
     )
     def _compute_material_return_move_ids(self):
         for task in self:
-            moves = task.material_return_picking_ids.mapped('move_ids_without_package').filtered(
+            moves = task.material_return_picking_ids.mapped('move_ids').filtered(
                 lambda mv: mv.state != 'cancel'
             )
             task.material_return_move_ids = moves
@@ -3162,12 +3170,12 @@ class ProjectTask(models.Model):
         for line in material_lines:
             if 'issue_move_id' in line._fields and line.issue_move_id:
                 move = line.issue_move_id
-                issued_qty = move.quantity_done if move.state != 'cancel' else 0.0
+                issued_qty = move.quantity if move.state != 'cancel' else 0.0
             else:
-                moves = pickings.move_ids_without_package.filtered(
+                moves = pickings.move_ids.filtered(
                     lambda move: move.product_id.id == line.product_id.id and move.state != 'cancel'
                 )
-                issued_qty = sum(moves.mapped('quantity_done'))
+                issued_qty = sum(moves.mapped('quantity'))
             if issued_qty < line.quantity:
                 return False
         return True
@@ -3185,7 +3193,7 @@ class ProjectTask(models.Model):
         return [('id', 'not in', done_tasks.ids)]
 
     def _update_issue_note_done(self):
-        self.invalidate_cache(['issue_note_done'])
+        self.invalidate_model(['issue_note_done'])
 
     def _fsm_cancel_tasks(self, include_related=False):
         tasks = self.sudo().with_context(active_test=False)
@@ -3196,7 +3204,7 @@ class ProjectTask(models.Model):
             tasks._fsm_cancel_related_documents()
 
         vals = {
-            'date_end': fields.Date.context_today(self),
+            'fsm_date_end': fields.Date.context_today(self),
             'closing_remarks': _('Cancelled'),
         }
         if 'active' in tasks._fields:
@@ -3217,7 +3225,7 @@ class ProjectTask(models.Model):
                 if picking.state not in ('done', 'cancel'):
                     picking.action_cancel()
                 elif picking.state == 'done':
-                    picking.move_ids_without_package.write({'state': 'cancel'})
+                    picking.move_ids.write({'state': 'cancel'})
                     picking.write({'state': 'cancel'})
             except Exception:
                 pass
@@ -3389,7 +3397,7 @@ class ProjectTask(models.Model):
         'timesheet_ids.fsm_employee_timesheet_cost',
         'timesheet_ids.unit_amount',
         'timesheet_ids.employee_id',
-        'timesheet_ids.employee_id.timesheet_cost',
+        'timesheet_ids.employee_id.hourly_cost',
     )
     def _compute_timesheet_cost_total(self):
         for rec in self:
@@ -3413,7 +3421,7 @@ class ProjectTask(models.Model):
                 + (rec.fsm_other_cost or 0.0)
             )
 
-    @api.depends('create_date', 'date_end')
+    @api.depends('create_date', 'fsm_date_end')
     def _compute_age_days(self):
         today = fields.Date.context_today(self)
         for rec in self:
@@ -3421,7 +3429,7 @@ class ProjectTask(models.Model):
                 rec.age_days = 0
                 continue
             start_date = fields.Date.to_date(rec.create_date)
-            end_date = fields.Date.to_date(rec.date_end) if rec.date_end else today
+            end_date = fields.Date.to_date(rec.fsm_date_end) if rec.fsm_date_end else today
             rec.age_days = (end_date - start_date).days
 
     def _jcr_print_row_count(self):
@@ -3441,7 +3449,7 @@ class ProjectTask(models.Model):
         stage_val = self._get_fsm_stage_value() if hasattr(self, '_get_fsm_stage_value') else getattr(self, 'stage', False)
         if stage_val == 'approved':
             return True
-        state_val = getattr(self, 'state', False)
+        state_val = getattr(self, 'fsm_state', False)
         if state_val == 'approved':
             return True
         return False
@@ -3613,5 +3621,5 @@ class ProjectTaskCustomerLabourLine(models.Model):
         for line in self:
             if line.employee_id and not line.description:
                 line.description = line.employee_id.name
-            if line.employee_id and 'timesheet_cost' in line.employee_id._fields:
-                line.rate = line.employee_id.timesheet_cost or 0.0
+            if line.employee_id and 'hourly_cost' in line.employee_id._fields:
+                line.rate = line.employee_id.hourly_cost or 0.0

@@ -12,7 +12,7 @@
                 <xpath expr="//field[@name='name']" position="attributes">
                     <attribute name="readonly">1</attribute>
                 </xpath>
-                <xpath expr="//field[@name='user_type_id']" position="attributes">
+                <xpath expr="//field[@name='account_type']" position="attributes">
                     <attribute name="readonly">1</attribute>
                 </xpath>
                 <xpath expr="//field[@name='reconcile']" position="attributes">
@@ -24,13 +24,10 @@
                 <xpath expr="//field[@name='tag_ids']" position="attributes">
                     <attribute name="readonly">1</attribute>
                 </xpath>
-                <xpath expr="//field[@name='allowed_journal_ids']" position="attributes">
-                    <attribute name="readonly">1</attribute>
-                </xpath>
                 <xpath expr="//field[@name='group_id']" position="attributes">
                     <attribute name="readonly">1</attribute>
                 </xpath>
-                <field name="company_id" position="after">
+                <field name="company_ids" position="after">
                     <field name="identity_code" string="Identity Code" optional="hide"/>
                 </field>
             </field>

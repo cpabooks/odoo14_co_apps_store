@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <data>
-        <record id="view_maintenance_request_tree_inherit_co_cafm" model="ir.ui.view">
+        <record id="view_maintenance_request_tree_inherit_cafm_cpa" model="ir.ui.view">
             <field name="name">maintenance.request.tree.cpabooks.cafm</field>
             <field name="model">maintenance.request</field>
             <field name="inherit_id" ref="maintenance.hr_equipment_request_view_tree"/>
@@ -14,12 +14,12 @@
             </field>
         </record>
 
-        <record id="view_maintenance_request_form_co_cafm" model="ir.ui.view">
+        <record id="view_maintenance_request_form_cafm_cpa" model="ir.ui.view">
             <field name="name">maintenance.request.form.cpabooks.cafm</field>
             <field name="model">maintenance.request</field>
             <field name="inherit_id" ref="maintenance.hr_equipment_request_view_form"/>
             <field name="arch" type="xml">
-                <xpath expr="//field[@name='employee_id']" position="before">
+                <xpath expr="//field[@name='equipment_id']" position="before">
                     <field name="ticket_no" readonly="1"/>
                     <field name="tenant_id"/>
                     <field name="partner_id"/>
@@ -51,16 +51,16 @@
             </field>
         </record>
 
-        <record id="action_cpabooks_cafm_tickets" model="ir.actions.act_window">
+        <record id="action_cafm_cpa_tickets" model="ir.actions.act_window">
             <field name="name">Service Calls</field>
             <field name="res_model">maintenance.request</field>
-            <field name="view_mode">tree,form</field>
+            <field name="view_mode">list,form</field>
         </record>
 
-        <menuitem id="menu_cpabooks_cafm_tickets"
+        <menuitem id="menu_cafm_cpa_tickets"
                   name="Service Calls"
-                  parent="menu_cpabooks_cafm_operations"
-                  action="action_cpabooks_cafm_tickets"
+                  parent="menu_cafm_cpa_operations"
+                  action="action_cafm_cpa_tickets"
                   sequence="5"/>
     </data>
 </odoo>

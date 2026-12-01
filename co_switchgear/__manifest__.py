@@ -1,21 +1,22 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Switchgear Production',
-    'summary': 'Switchgear flow from enquiry to delivery, quality, and payment',
+    'summary': 'Switchgear and electrical panel manufacturing: enquiry, job estimate, quotation, design, BoM, purchase requisition, quality check, delivery, invoice and payment',
     'sequence': -88,
     'description': """
 Switchgear processing cycle on standard Odoo:
 CRM, job estimate, quotation, design, BoM, manufacturing,
 purchase requisition, quality check, stock, invoice, and payment.
-    """,
+
+Keywords: switchgear, electrical panel, panel builder, LV panel, MDB, manufacturing, bill of materials, BoM, quality check, job estimate.
+""",
     'category': 'Manufacturing',
-    'version': '14.0.1.0.4',
+    'version': '19.0.1.0.4',
     'author': 'CPA Books',
     'website': 'https://www.cpabooks.co',
     'support': 'info@cpabooks.org',
-    'price': 0.00,
+    'price': 0.0,
     'currency': 'USD',
-    'live_test_url': 'https://cpabooks.org/contactus?debug=1',
     'depends': [
         'web',
         'crm',
@@ -50,7 +51,6 @@ purchase requisition, quality check, stock, invoice, and payment.
         'views/quality_views.xml',
         'views/project_views.xml',
         'views/flowchart_views.xml',
-        # Tutorial menuitem parents menu_flowchart_kanban_root (created above).
         'views/switchgear_tutorial_wizard_views.xml',
         'views/menu_groups.xml',
         'views/switchgear_menu_icon.xml',
@@ -61,17 +61,34 @@ purchase requisition, quality check, stock, invoice, and payment.
         'views/switchgear_odooapp_demo_menu.xml',
         'views/switchgear_hide_top_menus.xml',
         'views/cpabooks_progress_status_views.xml',
-        'views/switchgear_assets.xml',
         'report/mrp_report_bom_structure.xml',
         'report/mrp_production_templates.xml',
         'report/qc_label_templates.xml',
         'report/report_job_order.xml',
         'report/report_menu.xml',
     ],
-    'qweb': [
-        'static/src/xml/switchgear_dashboard.xml',
+    'assets': {
+        'web.assets_backend': [
+            ('include', 'web._assets_jquery'),
+            'co_switchgear/static/src/css/switchgear_app_shell.css',
+            'co_switchgear/static/src/css/switchgear_dashboard.css',
+            'co_switchgear/static/src/css/switchgear_processing_cycle.css',
+            'co_switchgear/static/src/css/switchgear_tutorial_wizard.css',
+            'co_switchgear/static/src/css/cpabooks_progress_status.css',
+            'co_switchgear/static/src/js/legacy_compat.js',
+            'co_switchgear/static/src/js/switchgear_app_shell.js',
+            'co_switchgear/static/src/js/switchgear_dashboard_action.js',
+            'co_switchgear/static/src/js/switchgear_processing_cycle_action.js',
+            'co_switchgear/static/src/js/switchgear_tutorial_progress_html.js',
+            'co_switchgear/static/src/xml/switchgear_shell.xml',
+            'co_switchgear/static/src/xml/switchgear_dashboard.xml',
+            'co_switchgear/static/src/xml/switchgear_processing_cycle.xml',
+        ],
+    },
+    'images': [
+        'static/description/switchgear_banner.jpg',
     ],
-    'images': ['static/description/switchgear_banner_20261116.jpg'],
+    'live_test_url': 'https://cpabooks.org/contactus?debug=1',
     'installable': True,
     'application': True,
     'auto_install': False,

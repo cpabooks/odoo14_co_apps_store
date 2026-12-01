@@ -20,6 +20,11 @@ class IrActionsReportAfg(models.Model):
         name = (self.report_name or self.report_file or "") or ""
         return any(frag in name for frag in _AFG_REPORT_FRAGMENTS)
 
+    def _afg_applies(self):
+        if self.env.context.get("afg_audit_pdf"):
+            return True
+        return len(self) == 1 and self._afg_is_audit_pdf_report()
+
     def _afg_paperformat(self):
         return self.env.ref(
             "co_audited_financials.paperformat_afg_audit",
@@ -52,7 +57,7 @@ class IrActionsReportAfg(models.Model):
             specific_paperformat_args=specific_paperformat_args,
             set_viewport_size=set_viewport_size,
         )
-        if not (len(self) == 1 and self._afg_is_audit_pdf_report()):
+        if not self._afg_applies():
             return command_args
 
         # Resolve intended mm from ICP / paperformat (default tight 5mm top)
@@ -128,21 +133,25 @@ class IrActionsReportAfg(models.Model):
     def _run_wkhtmltopdf(
             self,
             bodies,
+            report_ref=False,
             header=None,
             footer=None,
             landscape=False,
             specific_paperformat_args=None,
             set_viewport_size=False):
-        # AFG paints its own in-body header — empty wkhtmltopdf header + company
-        # header_spacing was leaving a huge blank band at the top of page 1.
-        if len(self) == 1 and self._afg_is_audit_pdf_report():
+        report = self._get_report(report_ref) if report_ref else self
+        if len(report) == 1 and report._afg_is_audit_pdf_report():
+            # AFG paints its own in-body header — empty wkhtmltopdf header + company
+            # header_spacing was leaving a huge blank band at the top of page 1.
             header = None
             footer = None
             if specific_paperformat_args is None:
                 specific_paperformat_args = {}
             specific_paperformat_args.setdefault("data-report-header-spacing", "0")
-        return super()._run_wkhtmltopdf(
+            self = self.with_context(afg_audit_pdf=True)
+        return super(IrActionsReportAfg, self)._run_wkhtmltopdf(
             bodies,
+            report_ref=report_ref,
             header=header,
             footer=footer,
             landscape=landscape,

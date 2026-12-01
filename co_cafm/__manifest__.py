@@ -1,21 +1,25 @@
 # -*- coding: utf-8 -*-
-# Apps screen module icon: Odoo only loads static/description/icon.png (not cafm_icon.png).
-# After adding or replacing that file: Apps > Update Apps List (developer mode).
 {
     'name': 'Facilities and AMC',
-    'version': '14.0.1.1.170',
+    'version': '19.0.1.1.169',
     'author': 'CPA Books',
-    'summary': 'Facility management, CAFM, AMC contracts, PPM and maintenance service calls',
+    'summary': 'Facility management (CAFM): AMC maintenance contracts, planned preventive maintenance (PPM), service requests, towers, floors, units and monthly billing',
     'sequence': -100,
-    'description': """CPABooks CAFM for UAE facilities management operations.""",
+    'description': """
+CPABooks CAFM for UAE facilities management operations.
+
+Keywords: facility management, CAFM, AMC, annual maintenance contract, PPM, preventive maintenance, service request, maintenance ticket, property maintenance, building maintenance.
+""",
     'category': 'Services/Facility Management',
     'website': 'https://www.cpabooks.co',
     'support': 'info@cpabooks.org',
     'license': 'LGPL-3',
-    'price': 0.00,
+    'price': 0.0,
     'currency': 'USD',
+    'images': [
+        'static/description/cafm_banner.jpg',
+    ],
     'live_test_url': 'https://cpabooks.org/contactus?debug=1',
-    'images': ['static/description/cafm_banner_20261116.jpg'],
     'depends': [
         'co_document_sequences',
         'maintenance',
@@ -24,6 +28,7 @@
         'account',
         'sale',
         'base_setup',
+        'base_import',
     ],
     'data': [
         'security/cafm_security.xml',
@@ -34,7 +39,6 @@
         'data/maintenance_request_sequence.xml',
         'data/cafm_amc_followup_users.xml',
         'data/cafm_invoice_track_status_data.xml',
-        'views/cafm_backend_assets.xml',
         'views/cafm_dashboard_views.xml',
         'views/cafm_guide_views.xml',
         'views/cafm_project_views.xml',
@@ -82,14 +86,40 @@
         'report/cafm_invoice_tally_report.xml',
     ],
     'demo': [],
-    'qweb': [
-        'static/src/xml/cafm_dashboard_main.xml',
-        'static/src/xml/cafm_guide.xml',
-        'static/src/xml/cafm_amc_x_view.xml',
-        'static/src/xml/cafm_amc_invoice_status_view.xml',
-    ],
+    'assets': {
+        'web.assets_backend': [
+            ('include', 'web._assets_jquery'),
+            'co_cafm/static/src/css/cafm_backend_shell.css',
+            'co_cafm/static/src/css/cafm_ui_theme_default.css',
+            'co_cafm/static/src/css/cafm_tally_theme.css',
+            'co_cafm/static/src/css/cafm_dashboard.css',
+            'co_cafm/static/src/css/cafm_guide.css',
+            'co_cafm/static/src/css/cafm_mbt_report.css',
+            'co_cafm/static/src/css/cafm_ppm_report.css',
+            'co_cafm/static/src/css/cafm_amc_x_view.css',
+            'co_cafm/static/src/css/cafm_amc_invoice_status_view.css',
+            'co_cafm/static/src/js/legacy_compat.js',
+            'co_cafm/static/src/js/cafm_ui_theme.js',
+            'co_cafm/static/src/js/cafm_shell_sidebar.js',
+            'co_cafm/static/src/js/cafm_amc_invoice_toolbar.js',
+            'co_cafm/static/src/js/cafm_dashboard.js',
+            'co_cafm/static/src/js/cafm_guide.js',
+            'co_cafm/static/src/js/cafm_readonly_html.js',
+            'co_cafm/static/src/js/cafm_mbt_report.js',
+            'co_cafm/static/src/js/cafm_amc_x_view.js',
+            'co_cafm/static/src/js/cafm_amc_invoice_status_view.js',
+            'co_cafm/static/src/js/cafm_list_views.js',
+            'co_cafm/static/src/xml/cafm_dashboard_main.xml',
+            'co_cafm/static/src/xml/cafm_guide.xml',
+            'co_cafm/static/src/xml/cafm_amc_x_view.xml',
+            'co_cafm/static/src/xml/cafm_amc_invoice_status_view.xml',
+            'co_cafm/static/src/xml/cafm_list_views.xml',
+        ],
+    },
     'external_dependencies': {
-        'python': ['openpyxl'],
+        'python': [
+            'openpyxl',
+        ],
     },
     'installable': True,
     'application': True,

@@ -5,11 +5,11 @@
         <field name="model">account.account</field>
         <field name="inherit_id" ref="account.view_account_form"/>
          <field name="arch" type="xml">
-             <field name="company_id" position="after">
+             <xpath expr="//sheet" position="inside">
 <!--                 <field name="from_file" invisible="1"/>-->
                  <field name="identity_id" invisible="1"/>
                  <field name="active" invisible="1"/>
-             </field>
+             </xpath>
          </field>
      </record>
 </odoo>

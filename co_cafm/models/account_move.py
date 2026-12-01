@@ -37,7 +37,7 @@ class AccountMove(models.Model):
         domain = list(self._cafm_default_amc_invoice_domain())
         return {
             'type': 'ir.actions.client',
-            'tag': 'cpabooks_cafm_amc_invoice_status',
+            'tag': 'cafm_cpa_amc_invoice_status',
             'name': _('AMC Invoice Status'),
             'target': 'current',
             'params': {'domain': domain},
@@ -61,7 +61,7 @@ class AccountMove(models.Model):
             ctx['group_by'] = ['invoice_date:year']
         else:
             ctx.pop('group_by', None)
-        action = self.env.ref('co_cafm.action_cpabooks_cafm_amc_invoices').read()[0]
+        action = self.env.ref('co_cafm.action_cafm_cpa_amc_invoices').read()[0]
         action['context'] = ctx
         action['domain'] = self._cafm_default_amc_invoice_domain()
         return action
@@ -75,7 +75,7 @@ class AccountMove(models.Model):
         })
         if ctx.get('cafm_yearly_view_on'):
             ctx['group_by'] = ['invoice_date:year']
-        action = self.env.ref('co_cafm.action_cpabooks_cafm_amc_invoices').read()[0]
+        action = self.env.ref('co_cafm.action_cafm_cpa_amc_invoices').read()[0]
         action['context'] = ctx
         action['domain'] = self._cafm_default_amc_invoice_domain()
         return action
@@ -85,10 +85,10 @@ class AccountMove(models.Model):
         today = fields.Date.context_today(self)
         last_end = today.replace(day=1) - relativedelta(days=1)
         last_start = last_end.replace(day=1)
-        action = self.env.ref('co_cafm.action_cpabooks_cafm_amc_invoices').read()[0]
+        action = self.env.ref('co_cafm.action_cafm_cpa_amc_invoices').read()[0]
         tree_id = self.env.ref('co_cafm.view_cafm_amc_customer_invoice_tree').id
-        action['view_mode'] = 'tree,form'
-        action['views'] = [(tree_id, 'tree'), (False, 'form')]
+        action['view_mode'] = 'list,form'
+        action['views'] = [(tree_id, 'list'), (False, 'form')]
         action['view_id'] = tree_id
         action['target'] = 'current'
         action['context'] = {

@@ -1,10 +1,10 @@
-odoo.define('co_field_service.crn_processing_cycle', function (require) {
-'use strict';
+/** @odoo-module **/
+import { _, core, legacyAction, LegacyDialog, registerLegacyAction } from "@co_field_service/js/legacy_compat";
+import { user } from "@web/core/user";
+import { legacyRpc as rpc, loadChartJs, chartV2ToV4 } from "@co_field_service/js/legacy_compat";
+import { AppShell } from "@co_field_service/js/crn_app_shell";
 
-var AbstractAction = require('web.AbstractAction');
-var core = require('web.core');
-var AppShell = require('co_field_service.crn_app_shell');
-
+const $ = window.jQuery;
 var _t = core._t;
 
 var CYCLE_STEPS = [
@@ -19,7 +19,7 @@ var CYCLE_STEPS = [
     {step: 9, label: '9. Approved', xmlid: 'co_field_service.action_fsm_task_analysis_monitor', theme: 'closed'},
 ];
 
-var CrnProcessingCycleAction = AbstractAction.extend({
+var CrnProcessingCycleAction = legacyAction({
     contentTemplate: 'CrnProcessingCycle',
     xmlDependencies: ['/co_field_service/static/src/xml/crn_processing_cycle.xml'],
 
@@ -117,7 +117,6 @@ var CrnProcessingCycleAction = AbstractAction.extend({
     },
 });
 
-core.action_registry.add('crn_processing_cycle', CrnProcessingCycleAction);
+registerLegacyAction('crn_processing_cycle', CrnProcessingCycleAction);
 
-return CrnProcessingCycleAction;
-});
+export default CrnProcessingCycleAction;

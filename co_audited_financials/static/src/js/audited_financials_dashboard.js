@@ -1,19 +1,65 @@
-odoo.define("co_audited_financials.AuditedFinancialsDashboard", function (require) {
-    "use strict";
+/** @odoo-module **/
+import { Component, onMounted, onWillUnmount, useRef } from "@odoo/owl";
+import { registry } from "@web/core/registry";
+import { useService } from "@web/core/utils/hooks";
+import { _t } from "@web/core/l10n/translation";
+import { session } from "@web/session";
+import { user } from "@web/core/user";
 
-    var AbstractAction = require("web.AbstractAction");
-    var core = require("web.core");
-    var rpc = require("web.rpc");
-    var session = require("web.session");
-    var _t = core._t;
+function $(selector, context) {
+    const jq = window.jQuery;
+    if (!jq) {
+        throw new Error("Audited Financials: jQuery did not load.");
+    }
+    return jq(selector, context);
+}
+Object.defineProperty($, "extend", {
+    get() {
+        return window.jQuery && window.jQuery.extend;
+    },
+});
+if (!Promise.prototype.guardedCatch) {
+    Promise.prototype.guardedCatch = function (handler) {
+        return this.catch(handler);
+    };
+}
 
-    var AuditedFinancialsDashboard = AbstractAction.extend({
-        // v134: Page setup row + header/footer margins + orphan sign fix
-        contentTemplate: "AuditedFinancialsDashboard.v136",
-        xmlDependencies: [
-            "/co_audited_financials/static/src/xml/audited_financials_dashboard.xml",
-        ],
+Object.defineProperty(session, "uid", {
+    configurable: true,
+    get() {
+        return user.userId;
+    },
+});
+Object.defineProperty(session, "user_context", {
+    configurable: true,
+    get() {
+        return user.context || {};
+    },
+});
 
+const rpc = {
+    query(spec) {
+        const orm = rpc._orm;
+        if (!orm) {
+            return Promise.reject(new Error("Audited Financials ORM is not ready"));
+        }
+        return orm.call(spec.model, spec.method, spec.args || [], spec.kwargs || {});
+    },
+};
+
+const HTML_ESCAPES = { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#x27;", "`": "&#x60;" };
+const _ = {
+    escape(value) {
+        return String(value === null || value === undefined ? "" : value).replace(/[&<>"'`]/g, (ch) => HTML_ESCAPES[ch]);
+    },
+};
+
+const core = {
+    _t,
+    qweb: { templates: { "AuditedFinancialsDashboard.v136": true } },
+};
+
+const dashboardMethods = {
         events: {
             "click .o_afg_nav a": "_onNavClick",
             "click .o_afg_btn_reload_periods": "_onReloadPeriods",
@@ -169,8 +215,18 @@ odoo.define("co_audited_financials.AuditedFinancialsDashboard", function (requir
             return this._afgNormalizeReportPack(lvl);
         },
 
+        /** Non-UAE (non-AED) companies only get L1 Official and L4 Working Papers. */
+        _afgTwoLevelOnly: function () {
+            var d = this.data || {};
+            return !!d.currency && d.currency !== "AED";
+        },
+
         _afgNormalizeReportPack: function (lvl) {
             var n = parseInt(lvl, 10);
+            if (this._afgTwoLevelOnly()) {
+                // Non-UAE: L1 Official only (L2 Working Papers removed from dropdown).
+                return 1;
+            }
             if (isNaN(n)) {
                 return 3;
             }
@@ -586,6 +642,27 @@ odoo.define("co_audited_financials.AuditedFinancialsDashboard", function (requir
                     "L1 — Official (FTA / Bank) — Arabic Version"
                 );
             }
+            // Non-UAE: keep L1 (official summary + schedules) only.
+            if (this._afgTwoLevelOnly()) {
+                this.$(".o_afg_export_level option").filter(function () {
+                    return String(this.value) !== "1";
+                }).remove();
+                this.$(".o_afg_export_level option[value='1']").text("L1 — Official (summary with schedules)");
+                var twoLvl = this._afgNormalizeDepth(this._viewMaxLevel);
+                if (twoLvl !== this._viewMaxLevel) {
+                    this._viewMaxLevel = twoLvl;
+                    this._afgSaveDepth(twoLvl);
+                    if (this.versionId) {
+                        rpc.query({
+                            model: "audited.financial.version",
+                            method: "afg_dashboard_set_print_max_level",
+                            args: [[this.versionId], twoLvl],
+                            kwargs: {context: this._getRpcContext()},
+                        });
+                    }
+                }
+                this.$(".o_afg_export_level").val(String(this._viewMaxLevel));
+            }
             this.$(".o_afg_btn_print_setup, .o_afg_page_setup, .o_afg_margin_header, .o_afg_margin_footer, .o_afg_btn_save_margins, .o_afg_btn_stop_empty_page").remove();
             this._loadSavedDpi();
             if ($toolbar.length && !this.$(".o_afg_btn_ct_master").length) {
@@ -601,6 +678,10 @@ odoo.define("co_audited_financials.AuditedFinancialsDashboard", function (requir
                 }
             } else {
                 this.$(".o_afg_btn_ct_master").text(_t("Export CT Master File"));
+            }
+            // Non-UAE: no UAE Corporate Tax master file export.
+            if (this._afgTwoLevelOnly()) {
+                this.$(".o_afg_btn_ct_master").remove();
             }
         },
 
@@ -708,7 +789,7 @@ odoo.define("co_audited_financials.AuditedFinancialsDashboard", function (requir
             }).guardedCatch(function (err) {
                 var msg = _t(
                     "Audited Financials module is not loaded. " +
-                    "Install or upgrade module co_audited_financials, then restart Odoo and hard-refresh (Ctrl+F5)."
+                    "Install or upgrade module audited_financials, then restart Odoo and hard-refresh (Ctrl+F5)."
                 );
                 if (err && err.data && err.data.message) {
                     msg += " (" + err.data.message + ")";
@@ -1162,6 +1243,8 @@ odoo.define("co_audited_financials.AuditedFinancialsDashboard", function (requir
             );
             this._syncYearOrderButton();
             this.$(".o_afg_curr").text(" — " + (d.currency || "AED"));
+            // Corporate Tax Filing (FTA) is UAE-only: hide it for non-AED companies.
+            this.$('.o_afg_nav li[data-section="fta"]').toggleClass("d-none", (d.currency || "AED") !== "AED");
             this.$(".o_afg_state").text(d.state || "draft");
             var ds = d.data_state || "";
             this.$(".o_afg_data_state").text(ds).toggleClass("d-none", !ds);
@@ -2095,7 +2178,7 @@ odoo.define("co_audited_financials.AuditedFinancialsDashboard", function (requir
                     tbody.append(
                         $("<tr class='o_afg_tb_empty'/>").append(
                             $("<td colspan='10' class='text-center text-warning py-4'/>").text(
-                                _t("Trial balance is out of date. Upgrade co_audited_financials and co_audited_financials, restart Odoo, then hard-refresh the browser.")
+                                _t("Trial balance is out of date. Upgrade audited_financials and audited_financials, restart Odoo, then hard-refresh the browser.")
                             )
                         )
                     );
@@ -4130,8 +4213,71 @@ odoo.define("co_audited_financials.AuditedFinancialsDashboard", function (requir
                 }
             });
         },
-    });
 
-    core.action_registry.add("audited_financials_dashboard", AuditedFinancialsDashboard);
-    return AuditedFinancialsDashboard;
-});
+};
+
+function bindDashboardEvents(host) {
+    const root = host.el;
+    if (!root || host._afgEventsBound) {
+        return;
+    }
+    host._afgEventsBound = true;
+    const specs = host.events || {};
+    Object.keys(specs).forEach((spec) => {
+        const space = spec.indexOf(" ");
+        const eventName = space === -1 ? spec : spec.slice(0, space);
+        const selector = space === -1 ? null : spec.slice(space + 1);
+        const method = specs[spec];
+        $(root).on(eventName, selector, function (ev) {
+            if (typeof host[method] === "function") {
+                return host[method](ev);
+            }
+        });
+    });
+}
+
+function createDashboardHost(component, action) {
+    const host = Object.assign({}, dashboardMethods);
+    host.el = component.rootRef.el;
+    host.$el = $(host.el);
+    host.$ = (selector) => (selector === undefined ? host.$el : host.$el.find(selector));
+    host.actionService = component.actionService;
+    host.do_action = (act, options) => component.actionService.doAction(act, options);
+    host.set = () => {};
+    host._super = () => Promise.resolve();
+    host._afgEventsBound = false;
+    const originalStart = host.start;
+    host.start = function () {
+        bindDashboardEvents(host);
+        return originalStart.apply(host, arguments);
+    };
+    host.init(component, action);
+    return host;
+}
+
+export class AuditedFinancialsDashboard extends Component {
+    static template = "co_audited_financials.Dashboard";
+    static props = ["*"];
+
+    setup() {
+        this.orm = useService("orm");
+        this.actionService = useService("action");
+        this.rootRef = useRef("root");
+        rpc._orm = this.orm;
+        onMounted(() => {
+            const action = this.props.action || this.props;
+            this.host = createDashboardHost(this, action);
+            const started = this.host.start();
+            if (started && typeof started.catch === "function") {
+                started.catch(() => {});
+            }
+        });
+        onWillUnmount(() => {
+            if (this.host && typeof this.host.destroy === "function") {
+                this.host.destroy();
+            }
+        });
+    }
+}
+
+registry.category("actions").add("audited_financials_dashboard", AuditedFinancialsDashboard);

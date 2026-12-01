@@ -1,10 +1,10 @@
-odoo.define("co_cafm.amc_x_view", function (require) {
-    "use strict";
+/** @odoo-module **/
+import { _, core, legacyAction, LegacyDialog, registerLegacyAction, legacyRpc as rpc, loadChartJs, chartV2ToV4, currentAppXmlid, onShellUpdate, openMenuByXmlid } from "@co_cafm/js/legacy_compat";
+import { user } from "@web/core/user";
+import * as cafm_cpa_shell from "@co_cafm/js/cafm_shell_sidebar";
 
-    var AbstractAction = require("web.AbstractAction");
-    var core = require("web.core");
-    var _t = core._t;
-
+const $ = window.jQuery;
+const _t = core._t;
     function formatAmount(value) {
         var n = parseFloat(value);
         if (isNaN(n)) {
@@ -56,7 +56,7 @@ odoo.define("co_cafm.amc_x_view", function (require) {
         return fallback;
     }
 
-    var AmcRegisterXView = AbstractAction.extend({
+    var AmcRegisterXView = legacyAction({
         contentTemplate: "CpabooksCafmAmcXView",
         xmlDependencies: ["/co_cafm/static/src/xml/cafm_amc_x_view.xml"],
 
@@ -90,7 +90,7 @@ odoo.define("co_cafm.amc_x_view", function (require) {
             }).then(function () {
                 self._render();
                 try {
-                    require("co_cafm.shell").requestSyncSidebar(true);
+                    cafm_cpa_shell.requestSyncSidebar(true);
                 } catch (e) { /* ignore */ }
             });
         },
@@ -214,10 +214,10 @@ odoo.define("co_cafm.amc_x_view", function (require) {
             $mount.html(html.join(""));
             $mount.find(".o_cafm_x_back_btn").on("click", function (ev) {
                 ev.preventDefault();
-                self.do_action("co_cafm.action_cpabooks_cafm_amc");
+                self.do_action("co_cafm.action_cafm_cpa_amc");
             });
         },
     });
 
-    core.action_registry.add("cpabooks_cafm_amc_x_view", AmcRegisterXView);
-});
+    registerLegacyAction("cafm_cpa_amc_x_view", AmcRegisterXView);
+

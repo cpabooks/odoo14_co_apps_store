@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <odoo>
     <data>
-        <record id="view_cpabooks_cafm_sample_loader_form" model="ir.ui.view">
+        <record id="view_cafm_cpa_sample_loader_form" model="ir.ui.view">
             <field name="name">cpabooks.cafm.sample.loader.form</field>
             <field name="model">cpabooks.cafm.sample.loader</field>
             <field name="arch" type="xml">
@@ -33,17 +33,17 @@
             </field>
         </record>
 
-        <record id="action_cpabooks_cafm_sample_loader" model="ir.actions.act_window">
+        <record id="action_cafm_cpa_sample_loader" model="ir.actions.act_window">
             <field name="name">Load Demo Data</field>
             <field name="res_model">cpabooks.cafm.sample.loader</field>
             <field name="view_mode">form</field>
             <field name="target">new</field>
         </record>
 
-        <menuitem id="menu_cpabooks_cafm_demo_data_config"
+        <menuitem id="menu_cafm_cpa_demo_data_config"
                   name="Load Demo Data"
-                  parent="menu_cpabooks_cafm_configuration"
-                  action="action_cpabooks_cafm_sample_loader"
+                  parent="menu_cafm_cpa_configuration"
+                  action="action_cafm_cpa_sample_loader"
                   sequence="99"/>
     </data>
 </odoo>

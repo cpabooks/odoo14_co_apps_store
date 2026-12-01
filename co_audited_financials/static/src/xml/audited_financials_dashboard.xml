@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<templates id="template" xml:space="preserve">
-    <t t-name="AuditedFinancialsDashboard.v136">
-        <div class="o_afg_root o_afg_dark container-fluid">
+<templates xml:space="preserve">
+    <t t-name="co_audited_financials.Dashboard">
+        <div class="o_afg_root o_afg_dark container-fluid" t-ref="root">
             <div class="o_afg_dashboard_body">
             <div class="o_afg_toolbar row align-items-center mb-2">
                 <div class="col-12">
@@ -77,7 +77,7 @@
             <div class="o_afg_empty alert alert-warning" style="display:none;" role="status"/>
             <div class="o_afg_header row">
                 <div class="col-md-8">
-                    <h2 class="o_afg_title">Audited Financials</h2>
+                    <h2 class="o_afg_title">Cpabooks Audited Financials</h2>
                     <div class="o_afg_meta text-muted">
                         <span class="o_afg_company d-none" aria-hidden="true"/>
                         <span class="o_afg_period"/>
@@ -172,27 +172,4 @@
             </div>
         </div>
     </t>
-    <!-- Aliases after primary template so QWeb can resolve t-call -->
-    <t t-name="AuditedFinancialsDashboard" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v135" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v115" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v116" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v117" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v118" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v119" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v120" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v121" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v122" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v123" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v124" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v125" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v126" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v127" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v128" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v129" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v130" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v131" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v132" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v133" t-call="AuditedFinancialsDashboard.v136"/>
-    <t t-name="AuditedFinancialsDashboard.v134" t-call="AuditedFinancialsDashboard.v136"/>
 </templates>

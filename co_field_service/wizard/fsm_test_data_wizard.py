@@ -30,16 +30,16 @@ class FsmTestDataWizard(models.TransientModel):
         scenarios = [
             ('Downtown Tower lobby AC no cooling', 'amc', 'registered', 0, 2.0, 0),
             ('Marina Heights pump room pressure drop', 'amc', 'site_visited', 1, 3.5, 1),
-            ('Jumeirah villa water heater leak', 'warranty_service', 'in_progress', 1, 5.0, 2),
+            ('Jumeirah villa water heater leak', 'warranty', 'in_progress', 1, 5.0, 2),
             ('Business Bay office CCTV outage', 'new_installation', 'qty_issued', 2, 4.0, 1),
-            ('Al Quoz warehouse roller shutter fault', 'warranty_service', 'qty_approved', 2, 6.5, 2),
+            ('Al Quoz warehouse roller shutter fault', 'warranty', 'qty_approved', 2, 6.5, 2),
             ('Dubai Silicon Oasis server room AC alarm', 'amc', 'waiting_for_invoice', 3, 7.0, 3),
             ('Mirdif apartment electrical tripping', 'site_visit', 'job_completed', 3, 2.5, 1),
             ('Deira retail shop signage power issue', 'new_inquiry', 'approved', 4, 4.5, 2),
             ('Sharjah office pantry drain blockage', 'amc', 'in_progress', 4, 3.0, 1),
             ('Ajman warehouse emergency lighting test', 'site_visit', 'site_visited', 5, 2.0, 0),
             ('DIP factory compressor service request', 'new_inquiry', 'waiting_for_invoice', 5, 8.0, 3),
-            ('Dubai Mall kiosk network rack overheating', 'warranty_service', 'approved', 6, 5.5, 2),
+            ('Dubai Mall kiosk network rack overheating', 'warranty', 'approved', 6, 5.5, 2),
             ('Palm Jumeirah villa irrigation controller fault', 'amc', 'job_completed', 6, 3.5, 1),
             ('Ras Al Khaimah staff camp booster pump vibration', 'site_visit', 'in_progress', 7, 6.0, 2),
             ('Abu Dhabi branch access control reader failure', 'new_installation', 'qty_approved', 7, 7.5, 3),
@@ -161,6 +161,11 @@ class FsmTestDataWizard(models.TransientModel):
         ], {
             'name': analytic_name,
             'company_id': company.id,
+            # Odoo 16+: analytic accounts belong to a plan
+            'plan_id': (
+                self.env['account.analytic.plan'].sudo().search([], limit=1)
+                or self.env['account.analytic.plan'].sudo().create({'name': 'Projects'})
+            ).id,
         })
         return self._get_or_create('project.project', [
             ('name', '=', analytic_name),
@@ -171,7 +176,7 @@ class FsmTestDataWizard(models.TransientModel):
             'allow_timesheets': True,
             'allow_quotations': True,
             'allow_worksheets': True,
-            'analytic_account_id': analytic.id,
+            'account_id': analytic.id,
             'company_id': company.id,
         })
 
@@ -194,7 +199,8 @@ class FsmTestDataWizard(models.TransientModel):
         for name, product_type, cost, price in specs:
             products |= self._get_or_create('product.product', [('name', '=', name)], {
                 'name': name,
-                'type': product_type,
+                'type': 'service' if product_type == 'service' else 'consu',
+                'is_storable': product_type == 'product',
                 'standard_price': cost,
                 'list_price': price,
             })
@@ -204,8 +210,8 @@ class FsmTestDataWizard(models.TransientModel):
         employees = self.env['hr.employee'].sudo()
         for name in ['Arun Mathew', 'Bilal Khan', 'Naveen George', 'Rashid Ali']:
             vals = {'name': 'FSM Test Data - %s' % name, 'company_id': self.env.company.id}
-            if 'timesheet_cost' in self.env['hr.employee']._fields:
-                vals['timesheet_cost'] = 85.0
+            if 'hourly_cost' in self.env['hr.employee']._fields:
+                vals['hourly_cost'] = 85.0
             employees |= self._get_or_create('hr.employee', [
                 ('name', '=', vals['name']),
                 ('company_id', 'in', [self.env.company.id, False]),
@@ -277,7 +283,7 @@ class FsmTestDataWizard(models.TransientModel):
             'user_id': self.env.user.id if stage_target in ('in_progress', 'waiting_for_invoice') else False,
             'assign_date': start_date if stage_target in ('in_progress', 'waiting_for_invoice') else False,
             'next_action': self._next_action_for_stage(stage_target),
-            'date_end': start_date + timedelta(days=2) if stage_target in (
+            'fsm_date_end': start_date + timedelta(days=2) if stage_target in (
                 'waiting_for_invoice', 'job_completed', 'approved') else False,
             'approved_by': self.env.user.id if stage_target == 'approved' else False,
         }))
@@ -295,7 +301,7 @@ class FsmTestDataWizard(models.TransientModel):
         return 'foc' if stage == 'in_progress' else False
 
     def _create_materials_and_issue(self, task, products, material_index):
-        material_products = products.filtered(lambda product: product.type == 'product')
+        material_products = products.filtered(lambda product: product.is_storable)
         selected = material_products[material_index % len(material_products)]
         quantity = 1.0 + (material_index % 3)
         issued_quantity = quantity if material_index % 4 else max(quantity - 1.0, 0.0)
@@ -330,8 +336,8 @@ class FsmTestDataWizard(models.TransientModel):
             'amount': -(hours * 85.0),
             'company_id': task.company_id.id,
         }
-        if 'account_id' in self.env['account.analytic.line']._fields and task.project_id.analytic_account_id:
-            vals['account_id'] = task.project_id.analytic_account_id.id
+        if 'account_id' in self.env['account.analytic.line']._fields and task.project_id.account_id:
+            vals['account_id'] = task.project_id.account_id.id
         self._track(self.env['account.analytic.line'].sudo().create(vals))
 
     def _create_sales_flow(self, task, service_product, stage_target, date):
@@ -348,7 +354,7 @@ class FsmTestDataWizard(models.TransientModel):
                     'product_id': service_product.id,
                     'name': 'Field service work for %s' % task.task_seq,
                     'product_uom_qty': 1.0,
-                    'product_uom': service_product.uom_id.id,
+                    'product_uom_id': service_product.uom_id.id,
                     'price_unit': 650.0,
                 })],
             }))

@@ -94,8 +94,8 @@ class CoaBulkActionsWizard(models.TransientModel):
     def _auto_init(self):
         res = super()._auto_init()
         from odoo.tools.sql import column_exists, create_column
-        if not column_exists(self._cr, self._table, 'limit_to_merge_ledgers'):
-            create_column(self._cr, self._table, 'limit_to_merge_ledgers', 'boolean')
+        if not column_exists(self.env.cr, self._table, 'limit_to_merge_ledgers'):
+            create_column(self.env.cr, self._table, 'limit_to_merge_ledgers', 'boolean')
         return res
 
     operation_mode = fields.Selection(
@@ -185,8 +185,16 @@ class CoaBulkActionsWizard(models.TransientModel):
             values['show_only_unused'] = self.env.context['default_show_only_unused']
         return values
 
-    @api.model
-    def create(self, vals):
+    @api.model_create_multi
+    def create(self, vals_list):
+        if isinstance(vals_list, dict):
+            vals_list = [vals_list]
+        records = self.browse()
+        for vals in vals_list:
+            records |= self._create_single_CoaBulkActionsWizard(vals)
+        return records
+
+    def _create_single_CoaBulkActionsWizard(self, vals):
         if vals.get('operation_mode') == 'delete_unused':
             vals.setdefault('show_only_unused', True)
         wizard = super().create(vals)
@@ -302,7 +310,7 @@ class CoaBulkActionsWizard(models.TransientModel):
     def _get_selected_lines(self):
         self.ensure_one()
         if self.line_ids:
-            self.line_ids.flush(['selected'])
+            self.line_ids.flush_model(['selected'])
         lines = self.line_ids.filtered('selected')
         if not lines:
             lines = self.env['coa.bulk.actions.wizard.line'].search([
@@ -325,8 +333,7 @@ class CoaBulkActionsWizard(models.TransientModel):
         base_domain = [
             ('company_id', '=', company.id),
             ('id', 'not in', exclude_ids),
-            ('deprecated', '=', False),
-        ]
+            ]
         user_types = source_accounts.mapped('user_type_id')
         if len(user_types) == 1:
             match = self.env['account.account'].search(
@@ -428,7 +435,7 @@ class CoaBulkActionsWizard(models.TransientModel):
         if any(account.company_id != self.company_id for account in accounts):
             raise UserError(_('Selected ledgers must belong to %s.') % self.company_id.display_name)
 
-        accounts.write({'deprecated': True})
+        accounts.write({'active': False})
         self.write({
             'message': _('Archived (deprecated): %s') % ', '.join(accounts.mapped('display_name')),
         })
@@ -490,7 +497,7 @@ class CoaBulkActionsWizard(models.TransientModel):
             except Exception as error:
                 try:
                     with self.env.cr.savepoint():
-                        account.write({'deprecated': True})
+                        account.write({'active': False})
                     archived_names.append(name)
                 except Exception as dep_error:
                     failed.append('%s (%s)' % (name, dep_error))
@@ -558,7 +565,7 @@ class CoaBulkActionsWizard(models.TransientModel):
             (target.id, source_ids),
         )
         updated = self.env.cr.rowcount
-        self.env['account.move.line'].invalidate_cache()
+        self.env['account.move.line'].invalidate_model()
         return updated
 
     def _cpabooks_reassign_bank_statement_lines(self, target, sources):
@@ -622,24 +629,9 @@ class CoaBulkActionsWizard(models.TransientModel):
         return self.env.cr.rowcount
 
     def _cpabooks_reassign_ir_properties(self, target, sources):
-        Property = self.env['ir.property'].sudo()
-        source_refs = ['account.account,%s' % account_id for account_id in sources.ids]
-        target_ref = 'account.account,%s' % target.id
-        for prop in Property.search([('value_reference', 'in', source_refs)]):
-            conflict = Property.search(
-                [
-                    ('fields_id', '=', prop.fields_id.id),
-                    ('company_id', '=', prop.company_id.id),
-                    ('res_id', '=', prop.res_id),
-                    ('id', '!=', prop.id),
-                    ('value_reference', '=', target_ref),
-                ],
-                limit=1,
-            )
-            if conflict:
-                prop.unlink()
-            else:
-                prop.write({'value_reference': target_ref})
+        """Odoo 18+: company-dependent account values are jsonb columns (no ir.property)."""
+        from .account_jsonb_property import reassign_company_dependent_accounts
+        reassign_company_dependent_accounts(self.env, sources.ids, target.id)
 
     def _cpabooks_merge_skip_models(self):
         return {
@@ -647,7 +639,6 @@ class CoaBulkActionsWizard(models.TransientModel):
             'account.move.line',
             'coa.bulk.actions.wizard',
             'coa.bulk.actions.wizard.line',
-            'ir.property',
             'audited.financial.group.line',
             'audited.financial.line',
             'account.aged.partner',
@@ -754,9 +745,9 @@ class CoaBulkActionsWizard(models.TransientModel):
         self._cpabooks_reassign_audited_financial_group_lines(target, sources)
         self._cpabooks_reassign_audited_financial_lines(target, sources)
         self._cpabooks_reassign_stored_many2one_refs(target, sources)
-        env['ir.property'].flush()
+        env.flush_all()
         if 'audited.financial.group.line' in env:
-            env['audited.financial.group.line'].flush()
+            env['audited.financial.group.line'].env.flush_all()
 
         deleted = []
         deprecated = []
@@ -772,7 +763,7 @@ class CoaBulkActionsWizard(models.TransientModel):
             except Exception as error:
                 try:
                     with env.cr.savepoint():
-                        source.write({'deprecated': True})
+                        source.write({'active': False})
                     deprecated.append('%s (%s)' % (name, error))
                 except Exception as dep_error:
                     deprecated.append(
@@ -890,8 +881,16 @@ class CoaBulkDeleteWizard(models.TransientModel):
                 wizard.account_ids, wizard.company_id,
             )
 
-    @api.model
-    def create(self, vals):
+    @api.model_create_multi
+    def create(self, vals_list):
+        if isinstance(vals_list, dict):
+            vals_list = [vals_list]
+        records = self.browse()
+        for vals in vals_list:
+            records |= self._create_single_CoaBulkDeleteWizard(vals)
+        return records
+
+    def _create_single_CoaBulkDeleteWizard(self, vals):
         wizard = super().create(vals)
         if wizard.account_ids and not vals.get('target_account_id'):
             suggestion = self.env['coa.bulk.actions.wizard']._suggest_move_target_account(
@@ -1176,7 +1175,7 @@ class AccountAccount(models.Model):
                         peers.with_context(afg_skip_same_name_sync=True).write(payload)
                         updated += len(peers)
         if "afg" in kinds and "afg_group_id" in Account._fields:
-            Account.invalidate_cache(fnames=["afg_group_id"])
+            Account.invalidate_model(["afg_group_id"])
         return updated
 
     def _cpa_selected_template_keys(self):
@@ -1293,7 +1292,7 @@ class AccountAccount(models.Model):
                     (group_id, account_id),
                 )
                 updated += 1
-        Account.invalidate_cache(fnames=["group_id", "cpabooks_group_code", "cpabooks_group_name"])
+        Account.invalidate_model(["group_id", "cpabooks_group_code", "cpabooks_group_name"])
         return updated
 
     def cpa_coa_menu_reset_groups(self):
@@ -1372,7 +1371,10 @@ class AccountAccount(models.Model):
             """
             SELECT a.id
               FROM account_account a
-             WHERE a.company_id = ANY(%s)
+             WHERE EXISTS (
+                    SELECT 1 FROM account_account_res_company_rel rel
+                     WHERE rel.account_account_id = a.id AND rel.res_company_id = ANY(%s)
+               )
                AND NOT EXISTS (
                     SELECT 1 FROM account_move_line l WHERE l.account_id = a.id
                )

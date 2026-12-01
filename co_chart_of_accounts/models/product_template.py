@@ -1,16 +1,10 @@
 from odoo import api, fields, models
-from odoo.addons.base.models.res_partner import WARNING_HELP, WARNING_MESSAGE
 
 
 class ProductTemplateInherit(models.Model):
     _inherit = 'product.template'
 
     coa_code = fields.Char(string='COA-Code', readonly=True)
-
-    purchase_line_warn = fields.Selection(
-        WARNING_MESSAGE, 'Purchase Order Line Warning',
-        required=False, help=WARNING_HELP, default='no-message',
-    )
 
     @api.model
     def _cpabooks_ensure_default_product_category(self):
@@ -30,30 +24,14 @@ class ProductTemplateInherit(models.Model):
             uom = Uom.search([('name', '=ilike', 'unit')], limit=1)
         if uom:
             return uom
-        # Prefer existing reference UoM in Unit category (never create a 2nd reference)
-        UomCateg = self.env['uom.category'].sudo()
-        category = UomCateg.search([('name', '=ilike', 'unit%')], limit=1)
-        if category:
-            uom = Uom.search([
-                ('category_id', '=', category.id),
-                ('uom_type', '=', 'reference'),
-            ], limit=1)
-            if uom:
-                return uom
-            uom = Uom.search([('category_id', '=', category.id)], limit=1)
-            if uom:
-                return uom
+        # Odoo 19 has no UoM categories: use the standard Units record.
+        uom = self.env.ref('uom.product_uom_unit', raise_if_not_found=False)
+        if uom:
+            return uom.sudo()
         uom = Uom.search([], limit=1, order='id asc')
         if uom:
             return uom
-        if not category:
-            category = UomCateg.create({'name': 'Unit'})
-        return Uom.create({
-            'name': 'Units',
-            'category_id': category.id,
-            'factor': 1.0,
-            'uom_type': 'reference',
-        })
+        return Uom.create({'name': 'Units'})
 
     @api.model
     def _cpabooks_storable_product_type(self):
@@ -72,7 +50,5 @@ class ProductTemplateInherit(models.Model):
             'purchase_ok': True,
             'categ_id': categ.id,
             'uom_id': uom.id,
-            'uom_po_id': uom.id,
-            'purchase_line_warn': 'no-message',
             'company_id': company.id,
         }

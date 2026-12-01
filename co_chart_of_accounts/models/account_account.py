@@ -1,7 +1,6 @@
 # -*- coding: utf-8 -*-
 import json
 import re
-import uuid
 from itertools import groupby as itertools_groupby
 
 from lxml import etree
@@ -24,67 +23,31 @@ class AccountAccount(models.Model):
         return super()._auto_init()
 
     @api.model
-    def _cpabooks_disable_legacy_coa_views(self):
-        """Drop the share=False domain that sh_pdc (if installed) puts on the PDC settings."""
-        self.env.cr.execute(
-            """
-            UPDATE ir_ui_view AS view
-               SET arch_db = REPLACE(
-                   REPLACE(
-                       view.arch_db,
-                       ' domain="[(''share'', ''='', False)]"',
-                       ''
-                   ),
-                   ' domain="[(''share'',''='',False)]"',
-                   ''
-               )
-              FROM ir_model_data AS data
-             WHERE data.module = 'sh_pdc'
-               AND data.name = 'sh_pdc_account_setting_inherit'
-               AND data.model = 'ir.ui.view'
-               AND data.res_id = view.id
-               AND view.arch_db LIKE '%domain=%share%False%'
-            """
-        )
-        patched_count = self.env.cr.rowcount
-        if patched_count:
-            self.env['ir.ui.view'].clear_caches()
-        return patched_count
+    def _get_view_cache_key(self, view_id=None, view_type='form', **options):
+        key = super()._get_view_cache_key(view_id, view_type, **options)
+        return key + (self.env.company.sudo().cpabooks_coa_code_digits,)
 
     @api.model
-    def fields_view_get(self, view_id=None, view_type='form', toolbar=False, submenu=False):
-        result = super().fields_view_get(
-            view_id=view_id,
-            view_type=view_type,
-            toolbar=toolbar,
-            submenu=submenu,
-        )
-        if view_type != 'tree' or not result.get('arch'):
-            return result
-
+    def _get_view(self, view_id=None, view_type='form', **options):
+        arch, view = super()._get_view(view_id, view_type, **options)
+        if view_type != 'list':
+            return arch, view
         company = self.env.company.sudo()._cpabooks_ensure_coa_code_digits()
         selected_name = 'action_set_coa_%s_digits' % company.cpabooks_coa_code_digits
-        arch = etree.fromstring(result['arch'].encode('utf-8'))
-        changed = False
         for button in arch.iter('button'):
             name = button.get('name')
             if name not in ('action_set_coa_4_digits', 'action_set_coa_6_digits'):
                 continue
-            is_selected = name == selected_name
-            label = 'COA %s Digits' % ('4' if name.endswith('4_digits') else '6')
-            modifiers = json.loads(button.get('modifiers') or '{}')
-            if is_selected:
+            digits = '4' if name.endswith('4_digits') else '6'
+            label = 'COA %s Digits' % digits
+            if name == selected_name:
                 button.set('string', '%s (Selected)' % label)
-                button.set('disabled', 'disabled')
                 button.set('class', 'btn-secondary disabled m-2')
-                button.set(
-                    'title',
-                    'Current company setting. Existing ledger codes are unchanged.',
-                )
-                modifiers['readonly'] = True
+                button.set('title', 'Current company setting. Existing ledger codes are unchanged.')
+                button.set('readonly', '1')
+                button.attrib.pop('confirm', None)
             else:
                 button.set('string', label)
-                button.attrib.pop('disabled', None)
                 button.set('class', 'oe_highlight m-2')
                 button.set(
                     'confirm',
@@ -92,15 +55,10 @@ class AccountAccount(models.Model):
                 )
                 button.set(
                     'title',
-                    'Reset this company to %s-digit ledger codes and matching groups.'
-                    % ('4' if name.endswith('4_digits') else '6'),
+                    'Reset this company to %s-digit ledger codes and matching groups.' % digits,
                 )
-                modifiers.pop('readonly', None)
-            button.set('modifiers', json.dumps(modifiers))
-            changed = True
-        if changed:
-            result['arch'] = etree.tostring(arch, encoding='unicode')
-        return result
+                button.attrib.pop('readonly', None)
+        return arch, view
 
     def _cpabooks_set_coa_code_digits(self, digits):
         if digits not in ('4', '6'):
@@ -242,18 +200,14 @@ class AccountAccount(models.Model):
             account.cpabooks_l1_type_label = engine.l1_type_label(account)
             account.cpabooks_bs_pl = engine.ledger_bs_pl(account)
 
-    def name_get(self):
+    @api.depends('code', 'name')
+    @api.depends_context('company')
+    def _compute_display_name(self):
         engine = self.env['coa.ifrs.coding']
-        result = []
         for account in self:
             code = engine.effective_ledger_code(account) or (account.code or '').strip()
             name = account.name or ''
-            if code:
-                display = '%s | %s' % (code, name)
-            else:
-                display = name
-            result.append((account.id, display))
-        return result
+            account.display_name = '%s | %s' % (code, name) if code else name
 
     @api.depends('company_id')
     def _compute_cpabooks_company_display(self):
@@ -269,18 +223,11 @@ class AccountAccount(models.Model):
     @api.model_create_multi
     def create(self, vals_list):
         # Keep user-entered codes; do not auto-rewrite to IFRS series on manual create.
-        vals_list = [dict(vals) for vals in vals_list]
-        if not self.env.context.get('cpabooks_skip_ifrs_auto_setup'):
-            for vals in vals_list:
-                if not (vals.get('code') or '').strip():
-                    # account.code is NOT NULL. Use a recognized temporary code
-                    # until the persisted account can be allocated its IFRS code.
-                    vals['code'] = '__ifrs_code_%s' % uuid.uuid4().hex
         accounts = super().create(vals_list)
+        accounts._cpabooks_schedule_ifrs_name_prompt()
         if not self.env.context.get('cpabooks_skip_ifrs_auto_setup'):
             # Only fill MISSING codes / sync groups — never force IFRS over a provided code.
             self.env['coa.ifrs.coding'].setup_ifrs_for_accounts(accounts, force_code=False)
-        accounts._cpabooks_schedule_ifrs_name_prompt()
         return accounts
 
     def _cpabooks_next_duplicate_code(self):
@@ -402,7 +349,7 @@ class AccountAccount(models.Model):
                     gvals["ctf_category"] = "current_assets"
                 if gvals:
                     group.with_context(cpa_skip_group_push=True, skip_prefix_constraint=True).write(gvals)
-        self.invalidate_cache()
+        self.invalidate_model()
 
     def write(self, vals):
         # Manual create/edit: never block on IFRS series. Duplicates allowed.
@@ -415,7 +362,7 @@ class AccountAccount(models.Model):
                     "UPDATE account_account SET group_id = %s WHERE id IN %s",
                     (chosen_group, tuple(self.ids)),
                 )
-                self.invalidate_cache(fnames=["group_id"])
+                self.invalidate_model(["group_id"])
             self._cpa_apply_bank_cash_defaults()
             return result
         old_names = {account.id: account.name for account in self}
@@ -435,7 +382,7 @@ class AccountAccount(models.Model):
                 "UPDATE account_account SET group_id = %s WHERE id IN %s",
                 (chosen_group, tuple(self.ids)),
             )
-            self.invalidate_cache(fnames=["group_id"])
+            self.invalidate_model(["group_id"])
         self._cpa_apply_bank_cash_defaults()
         return result
 
@@ -581,7 +528,7 @@ class AccountAccount(models.Model):
                     "UPDATE account_account SET group_id = %s WHERE id = %s",
                     (group_id, account_id),
                 )
-            self.browse(list(keep)).invalidate_cache(fnames=["group_id"])
+            self.browse(list(keep)).invalidate_model(["group_id"])
         return res
 
     def _compute_cpabooks_group_display(self):
@@ -713,16 +660,18 @@ class AccountAccount(models.Model):
 
     @api.model
     def _cpa_get_duplicate_code_records(self):
-        self.env.cr.execute("""
-            SELECT array_agg(id ORDER BY company_id, code, id)
-              FROM account_account
-             WHERE code IS NOT NULL AND code != '' AND company_id IS NOT NULL
-             GROUP BY company_id, code
-            HAVING count(*) > 1
-        """)
+        # Odoo 18+: code is company dependent (code_store jsonb), group in Python
+        seen = {}
+        accounts = self.sudo().with_context(active_test=False).search([])
+        for company in accounts.mapped('company_ids'):
+            for account in accounts.filtered(lambda a: company in a.company_ids).with_company(company):
+                code = (account.code or '').strip()
+                if code:
+                    seen.setdefault((company.id, code), []).append(account.id)
         duplicate_ids = []
-        for row in self.env.cr.fetchall():
-            duplicate_ids.extend(row[0] or [])
+        for ids in seen.values():
+            if len(ids) > 1:
+                duplicate_ids.extend(sorted(ids))
         return self.sudo().browse(duplicate_ids)
 
     @api.model
