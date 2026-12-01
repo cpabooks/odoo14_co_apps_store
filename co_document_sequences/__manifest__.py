@@ -2,27 +2,29 @@
 {
     'name': 'Document Number Control',
 
-    'summary': 'Invoice sequence, document numbering and journal sequence reset',
+    'summary': 'Invoice sequence and document numbering: custom prefix, journal sequence reset, yearly or monthly numbering and resequence for invoices, bills, payments and stock',
 
     'description': """
 CPA Books Re-Sequences
 ======================
 Manage and re-sequence document numbers across Accounting, Sales,
 Purchase, Inventory, Project and CRM in Odoo 14.
+
+Keywords: invoice sequence, journal sequence, document numbering, custom sequence, resequence, invoice number format, sequence reset, prefix and suffix, bill number, payment number.
     """,
 
     'author': 'CPA Books',
     'website': 'https://www.cpabooks.co',
 
     'category': 'Productivity',
-    'version': '14.0.1.68',
+    'version': '14.0.1.69',
     'license': 'LGPL-3',
     'price': 0.00,
     'currency': 'USD',
     'live_test_url': 'https://cpabooks.org/contactus?debug=1',
 
     'images': [
-        'static/description/document_sequences_banner_20261116.jpg',
+        'static/description/sequences_banner.jpg',
     ],
 
     'depends': [

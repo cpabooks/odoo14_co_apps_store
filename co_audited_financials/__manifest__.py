@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Financial Audit Reports',
-    'summary': 'Audited financial statements, trial balance, IFRS profit and loss, balance sheet and cash flow',
+    'summary': 'Audited financial statements from the trial balance: IFRS profit and loss, balance sheet, cash flow, changes in equity, PPE schedule, notes and year-end audit pack',
     'description': """
 CPABooks Audited Financials (AFG)
 =================================
 From trial balance to the full pack: Profit or Loss, Financial Position,
 Equity, Cash Flow, PPE schedule, notes and UAE Corporate Tax.
+
+Keywords: audited financial statements, IFRS financial reports, balance sheet, profit and loss, cash flow statement, statement of financial position, changes in equity, trial balance, year-end closing, audit report, UAE corporate tax.
     """,
-    'version': '14.0.1.1.1',
+    'version': '14.0.1.1.2',
     'category': 'Accounting',
     'author': 'CPA Books',
     'website': 'https://www.cpabooks.co',
@@ -18,7 +20,7 @@ Equity, Cash Flow, PPE schedule, notes and UAE Corporate Tax.
     'live_test_url': 'https://cpabooks.org/contactus?debug=1',
     'support': 'info@cpabooks.org',
     'images': [
-        'static/description/audited_financials_banner_20261116.jpg',
+        'static/description/financials_banner.jpg',
     ],
     'external_dependencies': {'python': ['openpyxl', 'xlsxwriter']},
     'depends': [

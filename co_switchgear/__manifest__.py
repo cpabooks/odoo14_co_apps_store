@@ -1,15 +1,17 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'Switchgear Production',
-    'summary': 'Switchgear flow from enquiry to delivery, quality, and payment',
+    'summary': 'Switchgear and electrical panel manufacturing: enquiry, job estimate, quotation, design, BoM, purchase requisition, quality check, delivery, invoice and payment',
     'sequence': -88,
     'description': """
 Switchgear processing cycle on standard Odoo:
 CRM, job estimate, quotation, design, BoM, manufacturing,
 purchase requisition, quality check, stock, invoice, and payment.
+
+Keywords: switchgear, electrical panel, panel builder, LV panel, MDB, manufacturing, bill of materials, BoM, quality check, job estimate.
     """,
     'category': 'Manufacturing',
-    'version': '14.0.1.0.4',
+    'version': '14.0.1.0.5',
     'author': 'CPA Books',
     'website': 'https://www.cpabooks.co',
     'support': 'info@cpabooks.org',
@@ -71,7 +73,7 @@ purchase requisition, quality check, stock, invoice, and payment.
     'qweb': [
         'static/src/xml/switchgear_dashboard.xml',
     ],
-    'images': ['static/description/switchgear_banner_20261116.jpg'],
+    'images': ['static/description/switchgear_banner.jpg'],
     'installable': True,
     'application': True,
     'auto_install': False,

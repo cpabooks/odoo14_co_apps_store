@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'IFRS Ledger Management',
-    'summary': 'IFRS chart of accounts, ledger coding, COA reset, merge and opening balance',
+    'summary': 'IFRS chart of accounts with type, group and ledger codes: automatic account code, COA reset, merge ledgers, delete unused accounts and opening balance',
     'description': """
 CPA Books Chart of Accounts
 ===========================
@@ -9,18 +9,20 @@ IFRS-structured chart of accounts for Odoo 14 Accounting:
 type / group / ledger coding, automatic ledger codes, COA reset and
 regenerate wizards, merge and delete of unused ledgers, opening balance
 entry, correspondent Dr/Cr ledgers and product COA codes.
+
+Keywords: chart of accounts, COA, account code, account group, IFRS, ledger, opening balance, merge accounts, accounting setup, general ledger.
     """,
     'author': 'CPA Books',
     'website': 'https://www.cpabooks.co',
     'support': 'info@cpabooks.org',
     'category': 'Accounting/Accounting',
-    'version': '14.0.1.0.2',
+    'version': '14.0.1.0.3',
     'license': 'LGPL-3',
     'price': 0.00,
     'currency': 'USD',
     'live_test_url': 'https://cpabooks.org/contactus?debug=1',
     'images': [
-        'static/description/chart_of_accounts_banner_20261116.jpg',
+        'static/description/accounts_banner.jpg',
     ],
     'depends': [
         'base',
