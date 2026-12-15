@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_task_overdue_report_view_form" model="ir.ui.view">
+        <field name="name">erp.service.task.overdue.report.form</field>
+        <field name="model">erp.service.task.overdue.report</field>
+        <field name="arch" type="xml">
+            <form string="Task Overdue" create="false" edit="false" delete="false">
+                <header>
+                    <button name="action_toggle_all_tasks"
+                            type="object"
+                            string="Expand Tasks"
+                            attrs="{'invisible': [('show_all_tasks', '=', True)]}"
+                            class="oe_highlight"/>
+                    <button name="action_toggle_all_tasks"
+                            type="object"
+                            string="Collapse Tasks"
+                            attrs="{'invisible': [('show_all_tasks', '=', False)]}"/>
+                    <button name="action_toggle_wrap_lines"
+                            type="object"
+                            string="Wrap Lines"
+                            attrs="{'invisible': [('wrap_lines', '=', True)]}"/>
+                    <button name="action_toggle_wrap_lines"
+                            type="object"
+                            string="No Wrap"
+                            attrs="{'invisible': [('wrap_lines', '=', False)]}"/>
+                    <button name="action_refresh_report" type="object" string="Refresh"/>
+                    <button name="action_open_overdue_tasks" type="object" string="Open Task List"/>
+                </header>
+                <sheet>
+                    <field name="show_all_tasks" invisible="1"/>
+                    <field name="wrap_lines" invisible="1"/>
+                    <field name="breakdown_html" nolabel="1" widget="erp_readonly_html"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_task_overdue_report_server_action" model="ir.actions.server">
+        <field name="name">Task Overdue</field>
+        <field name="model_id" ref="model_erp_service_task_overdue_report"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.task.overdue.report'].open_report_action()</field>
+    </record>
+</odoo>

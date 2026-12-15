@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_employee_form_daily_contact_hours" model="ir.ui.view">
+        <field name="name">hr.employee.form.daily.contact.hours</field>
+        <field name="model">hr.employee</field>
+        <field name="inherit_id" ref="hr.view_employee_form"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='accommodation']" position="after">
+                <field name="daily_contact_hours" widget="float_time"/>
+                <label for="shift_ids" string="Shifting"/>
+                <div class="o_erp_emp_shifts" style="max-width:360px;">
+                    <field name="shift_ids" nolabel="1" context="{'default_employee_id': id}">
+                        <tree editable="bottom" create="1" delete="1">
+                            <field name="sequence" widget="handle" optional="hide"/>
+                            <field name="name" string="Shift"/>
+                            <field name="time_from" widget="float_time"/>
+                            <field name="time_to" widget="float_time"/>
+                            <field name="hours" widget="float_time" sum="Total" readonly="1"/>
+                        </tree>
+                    </field>
+                </div>
+                <field name="shift_total_hours" widget="float_time" readonly="1"/>
+                <field name="work_pending_hours" widget="float_time" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_account_forecast_ledger_search" model="ir.ui.view">
+        <field name="name">account.account.forecast.ledger.search</field>
+        <field name="model">account.account</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <search string="Ledgers">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="forecast_group_l1_name"/>
+                <field name="forecast_group_l2_name"/>
+                <filter string="Income" name="income" domain="[('internal_group', '=', 'income')]"/>
+                <filter string="Expense" name="expense" domain="[('internal_group', '=', 'expense')]"/>
+                <filter string="L1 Group" name="group_l1" context="{'group_by': 'group_id'}"/>
+                <filter string="Account Type" name="group_type" context="{'group_by': 'user_type_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_account_forecast_ledger_tree" model="ir.ui.view">
+        <field name="name">account.account.forecast.ledger.tree</field>
+        <field name="model">account.account</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree string="Ledgers" default_order="group_id,code">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="forecast_group_l1_name" string="L1 Group"/>
+                <field name="forecast_group_l2_name" string="L2 Group"/>
+                <field name="user_type_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+</odoo>
+

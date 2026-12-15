@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_task_in_progress_tree_view" model="ir.ui.view">
+        <field name="name">project.task.erp.service.task.in.progress.tree</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <tree string="Task in Progress"
+                  class="o_cpabooks_task_in_progress_tree"
+                  create="false"
+                  default_order="create_date desc, id desc"
+                  decoration-danger="task_days_remaining &lt; 0"
+                  decoration-warning="task_days_remaining &gt;= 0 and task_days_remaining &lt;= 7">
+                <header>
+                    <button name="action_change_status" type="object" string="Change Status To" class="btn-secondary"/>
+                    <button name="action_change_scope" type="object" string="Change Scope" class="btn-secondary"/>
+                </header>
+                <field name="task_list_serial" string="Sr."/>
+                <field name="task_seq" string="TID" readonly="1"/>
+                <field name="task_list_name" string="Task"/>
+                <field name="contract_scope_id" string="Scope" optional="hide"/>
+                <field name="project_id" string="Project" optional="hide"/>
+                <field name="partner_id" string="Customer" optional="hide"/>
+                <field name="erp_task_status" string="Status" optional="show"/>
+                <field name="service_amount" string="Cont. Amount" sum="Total Cont."/>
+                <field name="date_deadline" string="Due Date"/>
+                <field name="task_progress_percent" string="Progress %" widget="progressbar" avg="Avg Progress"/>
+                <field name="task_book_score" string="Task Score %" optional="show"/>
+                <field name="task_activity_score" string="Activity Score %" optional="show"/>
+                <field name="task_score" string="Final Score %" optional="hide" avg="Avg Score"/>
+                <field name="task_earned_amount" string="Earned" sum="Total Earned" optional="show"/>
+                <field name="task_pending_amount" string="Pending" sum="Total Pending" optional="show"/>
+                <field name="task_remaining_label" string="Time Left" optional="show"/>
+                <field name="task_days_remaining" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="user_id" string="Assignee" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_task_in_progress_search_view" model="ir.ui.view">
+        <field name="name">project.task.erp.service.task.in.progress.search</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <search string="Task in Progress">
+                <field name="name" string="Search"
+                         filter_domain="['|','|','|','|',('name','ilike',self),('task_seq','ilike',self),('partner_id','ilike',self),('project_id','ilike',self),('contract_scope_id','ilike',self)]"/>
+                <field name="contract_scope_id" string="Scope"/>
+                <field name="project_id"/>
+                <field name="partner_id"/>
+                <field name="erp_task_status" string="Status"/>
+                <field name="user_id"/>
+                <filter name="filter_open_work" string="Open (To Do + In Progress + Hold + Follow Up)"
+                        domain="[('stage_id.name', 'in', ['To Do', 'In Progress', 'Hold', 'Follow Up'])]"/>
+                <filter name="filter_todo" string="To Do"
+                        domain="[('stage_id.name', '=', 'To Do')]"/>
+                <filter name="filter_in_progress" string="In Progress"
+                        domain="[('stage_id.name', '=', 'In Progress')]"/>
+                <filter name="filter_hold" string="Hold"
+                        domain="[('stage_id.name', '=', 'Hold')]"/>
+                <filter name="filter_overdue" string="Overdue"
+                        domain="[('date_deadline', '&lt;', context_today().strftime('%Y-%m-%d')), ('stage_id.name', 'not in', ['Done', 'Cancelled'])]"/>
+                <separator/>
+                <filter name="group_scope" string="Scope" context="{'group_by': 'contract_scope_id'}"/>
+                <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                <filter name="group_stage" string="Status" context="{'group_by': 'erp_task_status'}"/>
+                <filter name="group_deadline" string="Due Date" context="{'group_by': 'date_deadline'}"/>
+                <filter name="group_user" string="Assignee" context="{'group_by': 'user_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_task_in_progress_action" model="ir.actions.act_window">
+        <field name="name">Task in Progress</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="erp_service_task_in_progress_tree_view"/>
+        <field name="search_view_id" ref="erp_service_task_in_progress_search_view"/>
+        <field name="domain" eval="[('stage_id', 'in', [
+            ref('erp_service_stage_todo'),
+            ref('erp_service_stage_in_progress'),
+            ref('erp_service_stage_hold'),
+            ref('erp_service_stage_follow_up'),
+        ])]"/>
+        <field name="context">{
+            'search_default_filter_open_work': 1,
+            'search_default_group_scope': 1,
+        }</field>
+        <field name="views" eval="[
+            (ref('erp_service_task_in_progress_tree_view'), 'tree'),
+            (ref('co_erp_tally.view_project_task_form_cpabooks_unified_shell'), 'form'),
+        ]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                No tasks in progress.
+            </p>
+            <p>
+                Tasks in To Do / In Progress / Hold appear here with Cont. Amount, Due Date,
+                Progress % (from activity scores + 5-point Task Score Book), and billable earned/pending.
+            </p>
+        </field>
+    </record>
+
+    <record id="erp_service_task_in_progress_open_action" model="ir.actions.server">
+        <field name="name">Task in Progress</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_erp_task_in_progress()</field>
+    </record>
+
+    <!-- Task Score page on unified shell -->
+
+    <record id="view_project_task_form_task_score_page" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.task.score</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_form_cpabooks_unified_shell"/>
+        <field name="priority">45</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='cpabooks_task_activities_page']" position="before">
+                <page string="Task Score" name="cpabooks_task_score_page">
+                    <group>
+                        <group string="Progress">
+                            <field name="task_progress_percent" string="Final Progress %" widget="progressbar" readonly="1"/>
+                            <field name="task_book_score" string="Task Score %" readonly="1"/>
+                            <label for="task_activity_score" string="Activity Score %"/>
+                            <div class="o_row" name="task_activity_score_row">
+                                <field name="task_activity_score" nolabel="1" readonly="1" class="oe_inline"/>
+                                <field name="task_use_activity_score"
+                                         widget="boolean_toggle"
+                                         nolabel="1"
+                                         class="oe_inline"
+                                         title="Off: Final Progress = Task Score only. On: use Activity Score when higher than Task Score."/>
+                            </div>
+                            <field name="task_score" invisible="1"/>
+                        </group>
+                    <group string="Amount &amp; timing">
+                            <field name="erp_amc_has_scope" invisible="1"/>
+                            <field name="cpabooks_score_cont_amount" string="Cont. Amount" readonly="1"/>
+                            <field name="cpabooks_shell_contract_start" string="Cont. starting"
+                                   attrs="{'invisible': [('erp_amc_has_scope', '=', False)]}"/>
+                            <field name="cpabooks_shell_contract_expiry" string="Cont. ending"
+                                   attrs="{'invisible': [('erp_amc_has_scope', '=', False)]}"/>
+                            <field name="task_earned_amount" string="Earned Amount" readonly="1"/>
+                            <field name="task_pending_amount" string="Pending Amount" readonly="1"/>
+                            <field name="date_deadline" string="Due Date"/>
+                            <field name="task_remaining_label" string="Time Left" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="task_progress_graph_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="task_progress_motivation_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    </group>
+                    <separator string="Task Score (5 points × 20%)"
+                               attrs="{'invisible': [('erp_amc_has_scope', '=', True)]}"/>
+                    <separator string="Task Score (12 months from Cont. start–end)"
+                               attrs="{'invisible': [('erp_amc_has_scope', '=', False)]}"/>
+                    <field name="task_score_point_ids" nolabel="1" context="{'default_task_id': active_id}">
+                        <tree editable="bottom" string="Task Score">
+                            <field name="sequence" invisible="1" widget="handle"/>
+                            <field name="step_sr" string="Sr." readonly="1"/>
+                            <field name="name" string="Month / Point"/>
+                            <field name="month_start" string="From" optional="show"/>
+                            <field name="month_end" string="To" optional="show"/>
+                            <field name="weight_percent" string="Weight %"/>
+                            <field name="is_done" string="Done" widget="boolean_toggle"/>
+                            <field name="is_auto_month" invisible="1"/>
+                            <field name="is_manual" string="Manual" optional="hide"/>
+                            <field name="remarks" string="Status"/>
+                        </tree>
+                    </field>
+                    <separator string="Related activities"/>
+                    <field name="task_progress_activity_ids" nolabel="1" readonly="1">
+                        <tree create="false" edit="false" delete="false" default_order="date_deadline">
+                            <field name="summary"/>
+                            <field name="act_id" string="ACT ID"/>
+                            <field name="activity_type_id"/>
+                            <field name="date_deadline"/>
+                            <field name="vat_score" string="VAT Score %" optional="show"/>
+                            <field name="ct_score" string="CT Score %" optional="show"/>
+                            <field name="user_id"/>
+                            <field name="state"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Also expose on legacy notebook when visible -->
+    <record id="view_project_task_form_task_score_legacy" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.task.score.legacy</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_form_inherit_erp_service"/>
+        <field name="priority">460</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='erp_service_task_activities']" position="before">
+                <page string="Task Score" name="erp_service_task_score">
+                    <group>
+                        <group>
+                            <field name="task_progress_percent" string="Final Progress %" widget="progressbar" readonly="1"/>
+                            <field name="task_book_score" string="Task Score %" readonly="1"/>
+                            <label for="task_activity_score" string="Activity Score %"/>
+                            <div class="o_row" name="task_activity_score_row_legacy">
+                                <field name="task_activity_score" nolabel="1" readonly="1" class="oe_inline"/>
+                                <field name="task_use_activity_score"
+                                         widget="boolean_toggle"
+                                         nolabel="1"
+                                         class="oe_inline"
+                                         title="Off: Final Progress = Task Score only. On: use Activity Score when higher than Task Score."/>
+                            </div>
+                            <field name="task_earned_amount" readonly="1"/>
+                            <field name="task_pending_amount" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="date_deadline"/>
+                            <field name="task_remaining_label" readonly="1"/>
+                            <field name="cpabooks_score_cont_amount" string="Cont. Amount" readonly="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="task_progress_motivation_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    <field name="task_score_point_ids" nolabel="1" context="{'default_task_id': active_id}">
+                        <tree editable="bottom">
+                            <field name="sequence" invisible="1" widget="handle"/>
+                            <field name="step_sr" string="Sr." readonly="1"/>
+                            <field name="name"/>
+                            <field name="weight_percent"/>
+                            <field name="is_done" widget="boolean_toggle"/>
+                            <field name="is_manual"/>
+                            <field name="remarks"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Project form: show rolled-up progress -->
+    <record id="view_project_project_form_task_progress" model="ir.ui.view">
+        <field name="name">project.project.form.erp.service.task.progress</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <group string="Task Progress Rollup" name="erp_project_task_progress_rollup">
+                    <group>
+                        <field name="erp_project_progress_percent" widget="progressbar" readonly="1"/>
+                        <field name="erp_project_cont_amount" readonly="1"/>
+                        <field name="erp_project_earned_amount" readonly="1"/>
+                        <field name="erp_project_pending_amount" readonly="1"/>
+                        <field name="currency_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="erp_project_progress_graph_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+    <!-- Activity Duplicate: Action menu + form header button -->
+    <record id="erp_service_activity_duplicate_action" model="ir.actions.server">
+        <field name="name">Duplicate</field>
+        <field name="model_id" ref="mail.model_mail_activity"/>
+        <field name="binding_model_id" ref="mail.model_mail_activity"/>
+        <field name="binding_view_types">form,list</field>
+        <field name="state">code</field>
+        <field name="code">
+action = False
+if records:
+    action = records[:1].action_duplicate_activity()
+        </field>
+    </record>
+
+    <record id="mail_activity_view_form_erp_duplicate_button" model="ir.ui.view">
+        <field name="name">mail.activity.form.erp.duplicate.button</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.mail_activity_view_form"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_duplicate_activity']" position="attributes">
+                <attribute name="class">btn-primary</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mail_activity_view_form_cpabooks_shell_duplicate" model="ir.ui.view">
+        <field name="name">mail.activity.form.cpabooks.shell.duplicate</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.mail_activity_view_form_cpabooks_shell"/>
+        <field name="priority">56</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_cpabooks_unified_titles')]" position="inside">
+                <div class="o_row mb-2 mt-2" attrs="{'invisible': [('id', '=', False)]}">
+                    <button name="action_duplicate_activity"
+                            type="object"
+                            string="Duplicate"
+                            class="btn-primary"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

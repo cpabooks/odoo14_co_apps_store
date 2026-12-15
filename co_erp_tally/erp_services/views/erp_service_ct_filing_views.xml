@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_ct_filing_tree_view" model="ir.ui.view">
+        <field name="name">project.task.erp.service.ct.filing.tree</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <tree string="CT Filing"
+                  expand="0"
+                  create="false"
+                  default_order="date_deadline,id desc"
+                  decoration-info="erp_ct_serv_freq == 'yearly'"
+                  decoration-warning="erp_ct_serv_freq == 'quarterly'"
+                  decoration-muted="erp_ct_serv_freq == 'monthly'">
+                <field name="name" string="Summary"/>
+                <field name="erp_l4_cpt_cont_label" string="L4 CPT Cont."/>
+                <field name="ct_score" string="Score %"/>
+                <field name="date_deadline" string="Due Date"/>
+                <field name="erp_ct_serv_freq" string="Serv Freq / Stagger"/>
+                <field name="erp_ct_filing_year" string="Filing Year"/>
+                <field name="erp_ct_year_label" string="Year Bucket" optional="hide"/>
+                <field name="stage_name" string="Status"/>
+                <field name="ct_return_remarks" string="Remarks Update"/>
+                <field name="project_id" string="Project Name" optional="hide"/>
+                <field name="erp_ct_scope_name" string="Scope" optional="show"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_ct_filing_search_view" model="ir.ui.view">
+        <field name="name">project.task.erp.service.ct.filing.search</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <search string="CT Filing">
+                <field name="name" string="Summary"/>
+                <field name="project_id"/>
+                <field name="erp_ct_serv_freq" string="Serv Freq / Stagger"/>
+                <field name="erp_ct_filing_year" string="Filing Year"/>
+                <field name="erp_ct_scope_name" string="Scope"/>
+                <field name="stage_name" string="Status"/>
+                <filter name="ct_filing" string="CT Filing" domain="[('erp_ct_is_filing', '=', True)]"/>
+                <filter name="serv_freq_yearly" string="Yearly" domain="[('erp_ct_serv_freq', '=', 'yearly')]"/>
+                <filter name="current_year" string="Current Year" domain="[('erp_ct_filing_year', '=', context_today().year)]"/>
+                <filter name="next_year" string="Next Year" domain="[('erp_ct_filing_year', '=', context_today().year + 1)]"/>
+                <separator/>
+                <filter name="group_by_due_year" string="Due Date: Year" context="{'group_by': 'date_deadline:year'}"/>
+                <filter name="group_by_status" string="Status" context="{'group_by': 'stage_name'}"/>
+                <filter name="group_by_serv_freq" string="Serv Freq / Stagger" context="{'group_by': 'erp_ct_serv_freq'}"/>
+                <filter name="group_by_scope" string="Scope" context="{'group_by': 'erp_ct_scope_name'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_ct_filing_action" model="ir.actions.act_window">
+        <field name="name">CT Filing</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="erp_service_ct_filing_tree_view"/>
+        <field name="search_view_id" ref="erp_service_ct_filing_search_view"/>
+        <field name="domain">[('erp_ct_is_filing', '=', True)]</field>
+        <field name="context">{'search_default_ct_filing': 1, 'search_default_group_by_due_year': 1}</field>
+    </record>
+
+    <record id="erp_service_ct_filing_open_action" model="ir.actions.server">
+        <field name="name">CT Filing</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_erp_ct_filing()</field>
+    </record>
+
+    <record id="erp_service_ct_task_form_inherit" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.ct.filing</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <field name="erp_ct_is_filing" invisible="1"/>
+                <page string="CT Filing Score" name="erp_service_ct_filing_score" attrs="{'invisible': [('erp_ct_is_filing', '=', False)]}">
+                    <group>
+                        <group>
+                            <field name="ct_score" string="Score %" readonly="1"/>
+                            <field name="ct_progress_percent" string="Progress %" widget="progressbar" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="erp_ct_serv_freq" readonly="1"/>
+                            <field name="erp_ct_scope_name" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="ct_progress_graph_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    </group>
+                    <field name="ct_checklist_line_ids" nolabel="1" context="{'default_task_id': active_id}">
+                        <tree editable="bottom" string="CT Filing Score">
+                            <field name="sequence" invisible="1" widget="handle"/>
+                            <field name="step_sr" string="Sr." readonly="1"/>
+                            <field name="name" string="Step"/>
+                            <field name="time_minutes" string="Est. (mins)"/>
+                            <field name="is_done" string="Done" widget="boolean_toggle"/>
+                            <field name="remarks" string="Remarks"/>
+                        </tree>
+                        <form string="CT Filing Score">
+                            <group>
+                                <group>
+                                    <field name="step_sr" string="Sr." readonly="1"/>
+                                    <field name="sequence" string="Order"/>
+                                    <field name="name" string="Step"/>
+                                    <field name="time_minutes" string="Est. (mins)"/>
+                                </group>
+                                <group>
+                                    <field name="is_done" string="Done" widget="boolean_toggle"/>
+                                    <field name="remarks" string="Remarks"/>
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page string="CT Filing Info" name="erp_service_ct_filing_info" attrs="{'invisible': [('erp_ct_is_filing', '=', False)]}">
+                    <field name="erp_ct_info_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    <group>
+                        <group>
+                            <field name="erp_ct_serv_freq" string="CT Serv Freq" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="erp_ct_filing_year" string="Filing Year" readonly="1"/>
+                            <field name="erp_ct_scope_name" string="Scope" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="ct_return_remarks" string="CT Remarks"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

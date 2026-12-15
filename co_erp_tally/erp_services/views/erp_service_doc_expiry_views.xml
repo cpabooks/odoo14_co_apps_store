@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard > Documents Expiry: VAT Filing projects, Trade Licence / EID / Passport expiry (Abdus 2026-12-04) -->
+    <record id="erp_service_doc_expiry_tree" model="ir.ui.view">
+        <field name="name">erp.service.doc.expiry.line.tree</field>
+        <field name="model">erp.service.doc.expiry.line</field>
+        <field name="arch" type="xml">
+            <tree string="Documents Expiry" create="false" edit="false" delete="false"
+                  action="action_open_customer_documents" type="object">
+                <field name="serial"/>
+                <field name="partner_id" invisible="1"/>
+                <field name="customer_short" string="Customer"/>
+                <button name="action_open_customer_documents" type="object" icon="fa-folder-open"
+                        title="Open this customer's documents (Documents app)" class="btn-link"/>
+                <button name="action_add_document" type="object" icon="fa-upload"
+                        title="Add a document for this customer" class="btn-link"/>
+                <field name="project_id"/>
+                <field name="trade_license_expiry" decoration-danger="trade_license_expiry and trade_license_expiry &lt; current_date"/>
+                <field name="eid_expiry" decoration-danger="eid_expiry and eid_expiry &lt; current_date"/>
+                <field name="passport_expiry" decoration-danger="passport_expiry and passport_expiry &lt; current_date"/>
+                <field name="trn_expiry" decoration-danger="trn_expiry and trn_expiry &lt; current_date"/>
+                <field name="tax_certificate_expiry" decoration-danger="tax_certificate_expiry and tax_certificate_expiry &lt; current_date"/>
+                <field name="chamber_expiry" decoration-danger="chamber_expiry and chamber_expiry &lt; current_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_doc_expiry_search" model="ir.ui.view">
+        <field name="name">erp.service.doc.expiry.line.search</field>
+        <field name="model">erp.service.doc.expiry.line</field>
+        <field name="arch" type="xml">
+            <search string="Documents Expiry">
+                <field name="partner_id"/>
+                <field name="project_id"/>
+                <filter name="missing_doc" string="Missing a document"
+                        domain="['|', '|', ('trade_license_expiry', '=', False), ('eid_expiry', '=', False), ('passport_expiry', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_doc_expiry_action" model="ir.actions.act_window">
+        <field name="name">Documents Expiry</field>
+        <field name="res_model">erp.service.doc.expiry.line</field>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="erp_service_doc_expiry_tree"/>
+        <field name="search_view_id" ref="erp_service_doc_expiry_search"/>
+    </record>
+
+    <record id="erp_service_doc_expiry_open_action" model="ir.actions.server">
+        <field name="name">Documents Expiry</field>
+        <field name="model_id" ref="co_erp_tally.model_erp_service_doc_expiry_line"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_doc_expiry()</field>
+    </record>
+
+    <menuitem id="erp_service_doc_expiry_menu" name="Documents Expiry"
+              parent="co_erp_tally.erp_service_dashboard_group_menu"
+              action="erp_service_doc_expiry_open_action" sequence="6"/>
+</odoo>

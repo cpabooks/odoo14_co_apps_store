@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_cpabooks_erp_create" model="ir.ui.view">
+        <field name="name">sale.order.form.cpabooks.erp.create</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="45"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_cpabooks_erp_create_crm"
+                        type="object"
+                        string="L1 Create CRM"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('state', 'in', ('cancel',))]}"/>
+                <button name="action_cpabooks_erp_create_project"
+                        type="object"
+                        string="Create Project"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('state', 'in', ('cancel',))]}"/>
+                <button name="action_cpabooks_erp_create_task"
+                        type="object"
+                        string="L2 Create Task"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('state', 'in', ('cancel',))]}"/>
+                <button name="action_cpabooks_erp_create_cpt_register"
+                        type="object"
+                        string="L3 Create Contract"
+                        class="btn-secondary"
+                        attrs="{'invisible': [('state', 'in', ('cancel',))]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_form_inherit_cpabooks_sale_order_link" model="ir.ui.view">
+        <field name="name">project.project.form.cpabooks.sale.order.link</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="cpabooks_sale_order_id" readonly="1"
+                       attrs="{'invisible': [('cpabooks_sale_order_id', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_form_inherit_cpabooks_sale_order_link" model="ir.ui.view">
+        <field name="name">project.task.form.cpabooks.sale.order.link</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_form_inherit_erp_service"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="after">
+                <field name="cpabooks_sale_order_id" readonly="1"
+                       attrs="{'invisible': [('cpabooks_sale_order_id', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_form_inherit_cpabooks_sale_order_link" model="ir.ui.view">
+        <field name="name">crm.lead.form.cpabooks.sale.order.link</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="co_erp_tally.crm_lead_view_form_inherit_erp_service_cpt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='erp_service_scope_id']" position="after">
+                <field name="cpabooks_sale_order_id" readonly="1"
+                       attrs="{'invisible': [('cpabooks_sale_order_id', '=', False)]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_contract_form_inherit_cpabooks_sale_order_link" model="ir.ui.view">
+        <field name="name">erp.service.contract.form.cpabooks.sale.order.link</field>
+        <field name="model">erp.service.contract</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_form_view"/>
+        <field name="priority" eval="5"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="cpabooks_sale_order_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

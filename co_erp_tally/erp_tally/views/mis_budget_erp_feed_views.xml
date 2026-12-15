@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_tally_mis_budget_form_view_erp_feed" model="ir.ui.view">
+        <field name="name">mis.budget.form.erp.feed</field>
+        <field name="model">mis.budget</field>
+        <field name="inherit_id" ref="co_erp_tally.mis_budget_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='expense_actual_cy_line_ids']//field[@name='partner_id']" position="attributes">
+                <attribute name="string">Pay To</attribute>
+            </xpath>
+            <xpath expr="//field[@name='expense_actual_ly_line_ids']//field[@name='partner_id']" position="attributes">
+                <attribute name="string">Pay To</attribute>
+            </xpath>
+            <xpath expr="//field[@name='expense_payment_cyp_line_ids']//field[@name='partner_id']" position="attributes">
+                <attribute name="string">Pay To</attribute>
+            </xpath>
+            <xpath expr="//field[@name='expense_budget_cy_line_ids']//field[@name='partner_id']" position="attributes">
+                <attribute name="string">Pay To</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

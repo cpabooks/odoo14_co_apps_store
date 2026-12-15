@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_project_status_report_action" model="ir.actions.report">
+        <field name="name">Project Status Customer Report</field>
+        <field name="model">erp.service.planning</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">co_erp_tally.erp_service_project_status_report_template</field>
+        <field name="print_report_name">'Project Status - %s' % (object.project_filter_id.display_name or object.name)</field>
+    </record>
+
+    <template id="erp_service_project_status_report_template">
+        <t t-call="web.external_layout">
+            <main>
+                <t t-foreach="docs" t-as="object">
+                    <t t-set="data" t-value="object._get_project_status_report_data()"/>
+                    <t t-set="project_data_table" t-value="object._get_project_data_table_report_data()"/>
+                    <t t-set="activity_days" t-value="object._get_activity_today_tomorrow_status_data()"/>
+                    <t t-set="project" t-value="data.get('project')"/>
+                    <div class="page">
+                        <style>
+                            table.project-status-report th,
+                            table.project-status-report td {
+                                padding: 4px 6px;
+                                font-size: 11px;
+                            }
+                            table.project-data-table th,
+                            table.project-data-table td {
+                                padding: 4px 5px;
+                                font-size: 9px;
+                                vertical-align: top;
+                            }
+                            .text-right { text-align: right; }
+                            .status-row {
+                                background: #17324d;
+                                color: #ffffff;
+                                font-weight: bold;
+                            }
+                            .scope-row {
+                                color: #ffffff;
+                                font-weight: bold;
+                            }
+                            .scope-row.scope-even {
+                                background: #2f5d7e;
+                            }
+                            .scope-row.scope-odd {
+                                background: #5b4a7d;
+                            }
+                            .project-data-table tbody tr.row-even {
+                                background: #eef5fb;
+                            }
+                            .project-data-table tbody tr.row-odd {
+                                background: #f7f1fb;
+                            }
+                            .project-data-table .project-col {
+                                background: #e4edf6;
+                            }
+                            .project-data-table .task-col {
+                                background: #fbfdff;
+                            }
+                        </style>
+                        <h2 style="text-align:center; margin-bottom:8px;">Activity Status - Today and Tomorrow</h2>
+                        <table class="table table-sm table-bordered project-status-report" style="margin-bottom:18px;">
+                            <thead>
+                                <tr>
+                                    <th>Due Date</th>
+                                    <th>Activity</th>
+                                    <th>Status</th>
+                                    <th>Task</th>
+                                    <th>Project</th>
+                                    <th>Assigned User</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="activity_days" t-as="day">
+                                    <tr class="status-row">
+                                        <td colspan="6">
+                                            <span t-esc="day.get('label')"/>
+                                            -
+                                            <span t-esc="day.get('count')"/>
+                                            activity(s)
+                                        </td>
+                                    </tr>
+                                    <t t-foreach="day.get('activities', [])" t-as="item">
+                                        <tr>
+                                            <td><span t-esc="day.get('label')"/></td>
+                                            <td><span t-esc="item.get('activity').summary or item.get('activity').display_name or ''"/></td>
+                                            <td><span t-esc="item.get('status')"/></td>
+                                            <td><span t-esc="item.get('task').name if item.get('task') else ''"/></td>
+                                            <td><span t-esc="item.get('task').project_id.display_name if item.get('task') and item.get('task').project_id else ''"/></td>
+                                            <td><span t-esc="item.get('activity').user_id.display_name or ''"/></td>
+                                        </tr>
+                                    </t>
+                                    <tr t-if="not day.get('activities')">
+                                        <td colspan="6">No activities.</td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                        <div style="page-break-after: always;"></div>
+                        <h2 style="text-align:center; margin-bottom:8px;">Project Status Customer Report</h2>
+                        <div style="margin-bottom:14px;">
+                            <strong>Project:</strong>
+                            <span t-esc="project.display_name if project else ''"/>
+                            <br/>
+                            <strong>Customer:</strong>
+                            <span t-esc="project.partner_id.display_name if project and project.partner_id else ''"/>
+                            <br/>
+                            <strong>Total Tasks:</strong>
+                            <span t-esc="data.get('totals', {}).get('count', 0)"/>
+                            <span style="margin-left:16px;"><strong>Due Amount:</strong></span>
+                            <span t-esc="object._format_number(data.get('totals', {}).get('due_amount', 0.0))"/>
+                            <span style="margin-left:16px;"><strong>Print Status:</strong></span>
+                            <span t-esc="object._get_print_status_filter_label()"/>
+                        </div>
+                        <table class="table table-sm table-bordered project-status-report">
+                            <thead>
+                                <tr>
+                                    <th>Sr.</th>
+                                    <th>Task</th>
+                                    <th>Status</th>
+                                    <th class="text-right">Cont. Amount</th>
+                                    <th class="text-right">Paid Amount</th>
+                                    <th class="text-right">Due Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-set="serial" t-value="0"/>
+                                <t t-foreach="data.get('statuses', [])" t-as="status">
+                                    <tr class="status-row">
+                                        <td colspan="6">
+                                            <span t-esc="status.get('name')"/>
+                                            -
+                                            <span t-esc="status.get('count')"/>
+                                            task(s),
+                                            <span t-esc="status.get('activity_count', 0)"/>
+                                            activity(s),
+                                            Cont.
+                                            <span t-esc="object._format_number(status.get('cont_amount'))"/>
+                                            ,
+                                            Due
+                                            <span t-esc="object._format_number(status.get('due_amount'))"/>
+                                        </td>
+                                    </tr>
+                                    <t t-foreach="status.get('tasks', [])" t-as="task">
+                                        <t t-set="serial" t-value="serial + 1"/>
+                                        <tr>
+                                            <td><span t-esc="serial"/></td>
+                                            <td><span t-esc="task.name or ''"/></td>
+                                            <td><span t-esc="object._get_task_status_label(task)"/></td>
+                                            <td class="text-right"><span t-esc="object._format_number(task.amount or task.service_amount or 0.0)"/></td>
+                                    <td class="text-right"><span t-esc="object._format_number(object._get_task_paid_amount(task, task.amount or task.service_amount or 0.0))"/></td>
+                                            <td class="text-right"><span t-esc="object._format_number(task.service_amount_due or task.amount_due or 0.0)"/></td>
+                                        </tr>
+                                    </t>
+                                    <t t-foreach="status.get('activities', [])" t-as="item">
+                                        <t t-set="serial" t-value="serial + 1"/>
+                                        <tr>
+                                            <td><span t-esc="serial"/></td>
+                                            <td>
+                                                Activity:
+                                                <span t-esc="item.get('activity').summary or item.get('activity').display_name or ''"/>
+                                            </td>
+                                            <td><span t-esc="item.get('status')"/></td>
+                                            <td class="text-right"><span t-esc="object._format_number(item.get('activity').amount or 0.0)"/></td>
+                                            <td class="text-right"><span t-esc="object._format_number(item.get('activity').amount_paid or 0.0)"/></td>
+                                            <td class="text-right"><span t-esc="object._format_number(object._get_activity_due_amount(item.get('activity')))"/></td>
+                                        </tr>
+                                    </t>
+                                </t>
+                                <tr t-if="not data.get('statuses')">
+                                    <td colspan="6">No tasks for selected project.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div style="margin-top:16px;">
+                            <h2 style="text-align:center; margin-bottom:8px;">Project Data Table</h2>
+                            <t t-foreach="project_data_table.get('scope_tables', [])" t-as="scope_table">
+                                <table class="table table-sm table-bordered project-data-table" style="margin-bottom:16px;">
+                                    <thead>
+                                        <tr t-att-class="'scope-row %s' % scope_table.get('row_class')">
+                                            <th colspan="18">
+                                                <span t-esc="scope_table.get('name')"/>
+                                                -
+                                                <span t-esc="scope_table.get('totals', {}).get('count', 0)"/>
+                                                task(s),
+                                                Cont.
+                                                <span t-esc="object._format_number(scope_table.get('totals', {}).get('cont_amount', 0.0))"/>,
+                                                Paid
+                                                <span t-esc="object._format_number(scope_table.get('totals', {}).get('paid_amount', 0.0))"/>,
+                                                Due
+                                                <span t-esc="object._format_number(scope_table.get('totals', {}).get('due_amount', 0.0))"/>
+                                            </th>
+                                        </tr>
+                                        <tr>
+                                            <th>Sr.</th>
+                                            <th>Project</th>
+                                            <th>Customer</th>
+                                            <th>Category</th>
+                                            <th>Project Status</th>
+                                            <th>Contract</th>
+                                            <th>Profile</th>
+                                            <th>Location</th>
+                                            <th>Task</th>
+                                            <th>Task Status</th>
+                                            <th>Per</th>
+                                            <th>Due Date</th>
+                                            <th>Assigned User</th>
+                                            <th class="text-right">Cont. Amount</th>
+                                            <th class="text-right">Paid Amount</th>
+                                            <th class="text-right">Due Amount</th>
+                                            <th class="text-right">Planned Hrs</th>
+                                            <th class="text-right">Actual Hrs</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <t t-foreach="scope_table.get('rows', [])" t-as="row">
+                                            <tr t-att-class="'row-even' if row.get('serial', 0) % 2 == 0 else 'row-odd'">
+                                                <td><span t-esc="row.get('serial')"/></td>
+                                                <td class="project-col"><span t-esc="row.get('project_name')"/></td>
+                                                <td class="project-col"><span t-esc="row.get('customer')"/></td>
+                                                <td class="project-col"><span t-esc="row.get('project_category')"/></td>
+                                                <td class="project-col"><span t-esc="row.get('project_status')"/></td>
+                                                <td class="project-col"><span t-esc="row.get('contract')"/></td>
+                                                <td class="project-col"><span t-esc="row.get('profile')"/></td>
+                                                <td class="project-col"><span t-esc="row.get('location')"/></td>
+                                                <td class="task-col"><span t-esc="row.get('task_name')"/></td>
+                                                <td class="task-col"><span t-esc="row.get('task_status')"/></td>
+                                                <td class="task-col"><span t-esc="row.get('period')"/></td>
+                                                <td class="task-col"><span t-esc="row.get('task_due_date') or ''"/></td>
+                                                <td class="task-col"><span t-esc="row.get('assigned_user')"/></td>
+                                                <td class="text-right task-col"><span t-esc="object._format_number(row.get('cont_amount', 0.0))"/></td>
+                                                <td class="text-right task-col"><span t-esc="object._format_number(row.get('paid_amount', 0.0))"/></td>
+                                                <td class="text-right task-col"><span t-esc="object._format_number(row.get('due_amount', 0.0))"/></td>
+                                                <td class="text-right task-col"><span t-esc="object._format_number(row.get('planned_hours', 0.0))"/></td>
+                                                <td class="text-right task-col"><span t-esc="object._format_number(row.get('actual_hours', 0.0))"/></td>
+                                            </tr>
+                                        </t>
+                                        <tr t-if="not scope_table.get('rows')">
+                                            <td colspan="18">No task rows.</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                            <table t-if="not project_data_table.get('scope_tables')" class="table table-sm table-bordered project-data-table">
+                                <tbody>
+                                    <tr>
+                                        <td>No project data rows for selected project.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </main>
+        </t>
+    </template>
+</odoo>

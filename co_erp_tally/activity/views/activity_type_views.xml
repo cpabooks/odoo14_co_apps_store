@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="mail_activity_type_view_tree_inherit_schedule" model="ir.ui.view">
+        <field name="name">mail.activity.type.tree.schedule.extend</field>
+        <field name="model">mail.activity.type</field>
+        <field name="inherit_id" ref="mail.mail_activity_type_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree/field[@name='delay_label']" position="after">
+                <field name="default_completion_days"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mail_activity_type_view_form_inherit_schedule" model="ir.ui.view">
+        <field name="name">mail.activity.type.form.schedule.extend</field>
+        <field name="model">mail.activity.type</field>
+        <field name="inherit_id" ref="mail.mail_activity_type_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='delay_count']" position="after">
+                <field name="default_completion_days"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="action_activity_type_configuration" model="ir.actions.act_window">
+        <field name="name">Activity Types</field>
+        <field name="res_model">mail.activity.type</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+</odoo>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="erp_invoicing_monthly_tables_menu"
+              name="Reports - Monthly Tables"
+              parent="erp_service_workspace_menu"
+              sequence="55"/>
+
+    <menuitem id="erp_invoicing_monthly_crm_menu"
+              name="L1 Monthly CRM Target Sheet"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_crm_monthly_target_open_action"
+              sequence="10"
+              active="False"/>
+
+    <menuitem id="erp_invoicing_monthly_task_menu"
+              name="L2 Monthly Task Tables"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_task_open_action"
+              sequence="20"
+              active="False"/>
+
+    <menuitem id="erp_invoicing_monthly_cpt_register_menu"
+              name="L3 Monthly CPT Cont. Register"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_cpt_register_open_action"
+              sequence="30"
+              active="False"/>
+
+    <menuitem id="erp_invoicing_monthly_cont_order_menu"
+              name="L4 Monthly Cont. Order"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_cont_order_sheet_open_action"
+              sequence="40"
+              active="False"/>
+
+    <menuitem id="erp_invoicing_monthly_sales_quotation_menu"
+              name="L4 Monthly Sales Quotation"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_sales_quotation_sheet_open_action"
+              sequence="45"
+              active="False"/>
+
+
+    <menuitem id="erp_invoicing_monthly_unpaid_vendor_menu"
+              name="L5 Monthly Unpaid Vendor Table"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_unpaid_vendor_open_action"
+              sequence="10"
+              active="False"/>
+
+    <menuitem id="erp_invoicing_monthly_payment_pending_menu"
+              name="L6 Monthly Unpaid Invoices Table"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_unpaid_open_action"
+              sequence="60"
+              active="False"/>
+
+    <menuitem id="erp_invoicing_monthly_master_menu"
+              name="L1 Monthly Master Table"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_master_open_action"
+              sequence="10"/>
+
+    <menuitem id="erp_invoicing_monthly_expenses_menu"
+              name="L2 Monthly Expenses Table"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_expenses_open_action"
+              sequence="20"/>
+
+    <menuitem id="erp_invoicing_monthly_allocations_menu"
+              name="L3 Monthly Allocations"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_allocations_open_action"
+              sequence="30"/>
+
+    <menuitem id="erp_invoicing_monthly_contract_menu"
+              name="Monthly Contract Table"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_contract_open_action"
+              sequence="80"
+              active="False"/>
+
+    <menuitem id="erp_service_reports_monthly_tables_menu"
+              name="Reports - Monthly Table"
+              parent="erp_service_reports_menu"
+              sequence="1"
+              active="False"/>
+
+    <menuitem id="erp_service_report_monthly_crm_menu"
+              name="L1 Monthly CRM Target Sheet"
+              parent="erp_service_reports_monthly_tables_menu"
+              action="co_erp_tally.erp_service_crm_monthly_target_open_action"
+              sequence="10"
+              active="False"/>
+
+    <menuitem id="erp_service_report_monthly_task_menu"
+              name="L2 Monthly Task Tables"
+              parent="erp_service_reports_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_task_open_action"
+              sequence="20"
+              active="False"/>
+
+    <menuitem id="erp_service_report_monthly_cpt_register_menu"
+              name="L3 Monthly CPT Cont. Register"
+              parent="erp_service_reports_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_cpt_register_open_action"
+              sequence="30"
+              active="False"/>
+
+    <menuitem id="erp_service_report_monthly_cont_order_menu"
+              name="L4 Monthly Cont. Order"
+              parent="erp_service_reports_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_cont_order_sheet_open_action"
+              sequence="40"
+              active="False"/>
+
+    <menuitem id="erp_service_report_monthly_sales_quotation_menu"
+              name="L4 Monthly Sales Quotation"
+              parent="erp_service_reports_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_sales_quotation_sheet_open_action"
+              sequence="45"
+              active="False"/>
+
+
+    <menuitem id="erp_service_report_monthly_unpaid_vendor_menu"
+              name="L5 Monthly Unpaid Vendor Table"
+              parent="erp_service_reports_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_unpaid_vendor_open_action"
+              sequence="50"
+              active="False"/>
+
+    <menuitem id="erp_service_report_monthly_pending_full_menu"
+              name="L6 Monthly Unpaid Invoices Table"
+              parent="erp_service_reports_monthly_tables_menu"
+              action="co_erp_tally.erp_service_monthly_unpaid_open_action"
+              sequence="60"
+              active="False"/>
+
+    <!-- Upgrade-safe: legacy menu xmlids may be absent in some DBs. -->
+
+    <!-- Keep upgrade-safe: old DBs may already have this xmlid removed. -->
+</odoo>

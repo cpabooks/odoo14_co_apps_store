@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Cont.Task tab: contract dates + amount snapshot on activity forms. -->
+    <record id="mail_activity_view_form_cpabooks_cont_task" model="ir.ui.view">
+        <field name="name">mail.activity.form.cpabooks.cont.task</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.mail_activity_view_form"/>
+        <field name="priority">45</field>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='cont_details']" position="before">
+                <page string="Cont.Task" name="cpabooks_cont_task">
+                    <field name="erp_task_id" invisible="1"/>
+                    <field name="project_id" invisible="1"/>
+                    <field name="task_id" invisible="1"/>
+                    <div class="o_cpabooks_unified_cards row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_dates">
+                                <div class="o_cpabooks_ucard_head">Contract dates</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="cpabooks_shell_invoice_frequency" string="Inv. Frequency"/>
+                                    <field name="cpabooks_shell_contract_initiated" string="Cont. initiated"/>
+                                    <field name="cpabooks_shell_contract_start" string="Cont. starting"/>
+                                    <field name="cpabooks_shell_contract_expiry" string="Cont. ending"/>
+                                    <field name="cpabooks_shell_contract_renewal" string="Cont. renewal"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_money">
+                                <div class="o_cpabooks_ucard_head">Amount details</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="cpabooks_cont_task_service_amount" string="Contract amount"/>
+                                    <field name="cpabooks_cont_task_invoice_value" string="Invoice value"/>
+                                    <field name="cpabooks_cont_task_amount_paid" string="Total paid"/>
+                                    <field name="cpabooks_cont_task_amount_due" string="Total due"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="done_mail_activity_view_form_cpabooks_cont_task" model="ir.ui.view">
+        <field name="name">done.mail.activity.form.cpabooks.cont.task</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.done_mail_activity_view_form"/>
+        <field name="priority">45</field>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook/page[@name='timesheets']" position="after">
+                <page string="Cont.Task" name="cpabooks_cont_task">
+                    <field name="erp_task_id" invisible="1"/>
+                    <field name="project_id" invisible="1"/>
+                    <field name="task_id" invisible="1"/>
+                    <div class="o_cpabooks_unified_cards row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_dates">
+                                <div class="o_cpabooks_ucard_head">Contract dates</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="cpabooks_shell_invoice_frequency" string="Inv. Frequency"/>
+                                    <field name="cpabooks_shell_contract_initiated" string="Cont. initiated"/>
+                                    <field name="cpabooks_shell_contract_start" string="Cont. starting"/>
+                                    <field name="cpabooks_shell_contract_expiry" string="Cont. ending"/>
+                                    <field name="cpabooks_shell_contract_renewal" string="Cont. renewal"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_money">
+                                <div class="o_cpabooks_ucard_head">Amount details</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="cpabooks_cont_task_service_amount" string="Contract amount"/>
+                                    <field name="cpabooks_cont_task_invoice_value" string="Invoice value"/>
+                                    <field name="cpabooks_cont_task_amount_paid" string="Total paid"/>
+                                    <field name="cpabooks_cont_task_amount_due" string="Total due"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mail_activity_view_form_popup_cpabooks_cont_task" model="ir.ui.view">
+        <field name="name">mail.activity.form.popup.cpabooks.cont.task</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+        <field name="priority">45</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='note']" position="after">
+                <field name="erp_task_id" invisible="1"/>
+                <field name="project_id" invisible="1"/>
+                <field name="task_id" invisible="1"/>
+                <notebook>
+                    <page string="Cont.Task" name="cpabooks_cont_task">
+                        <div class="o_cpabooks_unified_cards row">
+                            <div class="col-lg-6 col-md-6">
+                                <div class="o_cpabooks_ucard o_cpabooks_ucard_dates">
+                                    <div class="o_cpabooks_ucard_head">Contract dates</div>
+                                    <group col="1" class="o_cpabooks_ucard_body">
+                                        <field name="cpabooks_shell_invoice_frequency" string="Inv. Frequency"/>
+                                        <field name="cpabooks_shell_contract_initiated" string="Cont. initiated"/>
+                                        <field name="cpabooks_shell_contract_start" string="Cont. starting"/>
+                                        <field name="cpabooks_shell_contract_expiry" string="Cont. ending"/>
+                                        <field name="cpabooks_shell_contract_renewal" string="Cont. renewal"/>
+                                    </group>
+                                </div>
+                            </div>
+                            <div class="col-lg-6 col-md-6">
+                                <div class="o_cpabooks_ucard o_cpabooks_ucard_money">
+                                    <div class="o_cpabooks_ucard_head">Amount details</div>
+                                    <group col="1" class="o_cpabooks_ucard_body">
+                                        <field name="cpabooks_cont_task_service_amount" string="Contract amount"/>
+                                        <field name="cpabooks_cont_task_invoice_value" string="Invoice value"/>
+                                        <field name="cpabooks_cont_task_amount_paid" string="Total paid"/>
+                                        <field name="cpabooks_cont_task_amount_due" string="Total due"/>
+                                    </group>
+                                </div>
+                            </div>
+                        </div>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Unified shell already shows contract/amount cards; hide duplicate Cont.Task tab. -->
+    <record id="mail_activity_hide_cpabooks_cont_task_page" model="ir.ui.view">
+        <field name="name">mail.activity.form.hide.cont.task.page</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.mail_activity_view_form_cpabooks_cont_task"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='cpabooks_cont_task']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="done_mail_activity_hide_cpabooks_cont_task_page" model="ir.ui.view">
+        <field name="name">done.mail.activity.form.hide.cont.task.page</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.done_mail_activity_view_form_cpabooks_cont_task"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='cpabooks_cont_task']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

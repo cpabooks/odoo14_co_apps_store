@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form_inherit_erp_service_cpt" model="ir.ui.view">
+        <field name="name">crm.lead.form.erp.service.cpt</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_return_erp_monthly_master"
+                        string="L1 Monthly Master Table"
+                        type="object"
+                        class="btn-secondary"
+                        icon="fa-table"
+                        attrs="{'invisible': [('erp_service_show_master_nav', '=', False)]}"/>
+                <button name="action_erp_service_mark_lost"
+                        string="Lost"
+                        type="object"
+                        class="btn-danger"
+                        confirm="Mark this opportunity as Lost? It will be removed from the CPABooks ERP monthly report."
+                        attrs="{'invisible': ['|', ('active', '=', False), ('erp_service_exclude_monthly_report', '=', True)]}"/>
+                <button name="action_erp_service_mark_closed"
+                        string="Close"
+                        type="object"
+                        class="btn-success"
+                        confirm="Mark this opportunity as Closed (Won)? It will be removed from the CPABooks ERP monthly report."
+                        attrs="{'invisible': [('erp_service_exclude_monthly_report', '=', True)]}"/>
+                <button name="action_create_cpt_all"
+                        string="CPT - Create All"
+                        type="object"
+                        class="oe_highlight"
+                        title="Creates: Customer (if needed), Project, Task; for yearly/recurring contracts also L4 CPT Cont. Register, profile link, and Cont. Order / billing lines. One-time jobs skip CPT and Cont. Order."
+                        attrs="{'invisible': [('active', '=', False)]}"/>
+                <button name="action_create_cpt_bundle"
+                        string="CPT - Create Project"
+                        type="object"
+                        class="btn-secondary"
+                        title="Creates only the Project (and customer if needed). Does not create Task or CPT Register."
+                        attrs="{'invisible': [('active', '=', False)]}"/>
+                <button name="action_cpabooks_cancel_all_archive"
+                        string="Cancel All &amp; Archive"
+                        type="object"
+                        class="btn-danger"/>
+                <button name="action_cpabooks_cancel_all_delete"
+                        string="Cancel All &amp; Delete"
+                        type="object"
+                        class="btn-danger"
+                        confirm="Are you sure you want to cancel and delete this record and all downstream projects, tasks, contracts, and activities?"/>
+            </xpath>
+            <xpath expr="//sheet" position="before">
+                <field name="erp_service_show_master_nav" invisible="1"/>
+                <field name="erp_service_master_wizard_id" invisible="1"/>
+                <field name="erp_service_exclude_monthly_report" invisible="1"/>
+                <field name="erp_service_marked_lost" invisible="1"/>
+                <field name="erp_service_marked_closed" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='date_deadline']" position="after">
+                <field name="erp_service_scope_ids" widget="many2many_tags" string="Scope Tags"/>
+                <field name="erp_service_scope_id" invisible="1"/>
+                <field name="cpabooks_contract_start_date"/>
+                <field name="cpabooks_contract_end_date"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_tree_task_wizard" model="ir.ui.view">
+        <field name="name">crm.lead.tree.task.wizard</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <header>
+                    <button name="%(co_erp_tally.erp_service_task_wizard_action)d"
+                            type="action" string="Task Wizard" class="oe_highlight"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_form_cpabooks_unified_shell" model="ir.ui.view">
+        <field name="name">crm.lead.form.cpabooks.unified.shell</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="priority">42</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[@name='button_box']" position="before">
+                <div class="o_cpabooks_unified_shell o_cpabooks_unified_level_l1 o_cpabooks_unified_compact o_cpabooks_form_mock">
+                    <field name="company_currency" invisible="1"/>
+                    <field name="type" invisible="1"/>
+                    <div class="o_cpabooks_unified_titles">
+                        <h1 class="o_cpabooks_unified_h1">CRM FORM</h1>
+                        <div class="o_cpabooks_form_theme_toggle" role="group" aria-label="Form theme"/>
+                    </div>
+                    <div class="o_cpabooks_unified_level_nav o_cpabooks_unified_smart_nav o_cpabooks_process_rail">
+                        <button name="action_cpabooks_shell_open_l1_crm" type="object" class="o_cpabooks_lvl NAV1">
+                            <field name="cpabooks_shell_lvl_nav_l1" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_l3_project" type="object" class="o_cpabooks_lvl NAV2">
+                            <field name="cpabooks_shell_lvl_nav_l2" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_l4_task" type="object" class="o_cpabooks_lvl NAV3">
+                            <field name="cpabooks_shell_lvl_nav_l3" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_l2_register" type="object" class="o_cpabooks_lvl NAV4">
+                            <field name="cpabooks_shell_lvl_nav_l4" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_cont_orders" type="object" class="o_cpabooks_lvl NAV5">
+                            <field name="cpabooks_shell_lvl_nav_l5" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_l5_activity" type="object" class="o_cpabooks_lvl NAV6">
+                            <field name="cpabooks_shell_lvl_nav_l6" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                    </div>
+                    <div class="o_cpabooks_unified_cards row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_crm">
+                                <div class="o_cpabooks_ucard_head">Customer Information</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="name" string="Name"/>
+                                    <field name="partner_id" string="Customer" options="{'no_create': True}"/>
+                                    <field name="contact_name" string="Contact Person"/>
+                                    <field name="stage_id" string="Lead Status"/>
+                                    <field name="user_id" string="Salesperson" widget="many2one_avatar_user"/>
+                                    <field name="priority" string="Priority" widget="priority"/>
+                                    <field name="erp_service_scope_ids" string="Scope Tags" widget="many2many_tags"
+                                           options="{'no_create_edit': False}"/>
+                                    <field name="erp_service_scope_id" invisible="1"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_money">
+                                <div class="o_cpabooks_ucard_head">Quick Summary</div>
+                                <div class="o_cpabooks_stat_grid">
+                                    <div class="o_cpabooks_stat_box">
+                                        <span class="o_cpabooks_stat_label">Projects</span>
+                                        <field name="erp_service_project_count" nolabel="1" readonly="1"/>
+                                    </div>
+                                    <div class="o_cpabooks_stat_box">
+                                        <span class="o_cpabooks_stat_label">Tasks</span>
+                                        <field name="erp_service_task_count" nolabel="1" readonly="1"/>
+                                    </div>
+                                    <div class="o_cpabooks_stat_box">
+                                        <span class="o_cpabooks_stat_label">Registers</span>
+                                        <field name="erp_service_contract_count" nolabel="1" readonly="1"/>
+                                    </div>
+                                    <div class="o_cpabooks_stat_box">
+                                        <span class="o_cpabooks_stat_label">Orders</span>
+                                        <field name="cpabooks_shell_cont_order_count" nolabel="1" readonly="1"/>
+                                    </div>
+                                    <div class="o_cpabooks_stat_box">
+                                        <span class="o_cpabooks_stat_label">Activities</span>
+                                        <field name="cpabooks_shell_activity_count" nolabel="1" readonly="1"/>
+                                    </div>
+                                    <div class="o_cpabooks_stat_box">
+                                        <span class="o_cpabooks_stat_label">Win %</span>
+                                        <field name="probability" nolabel="1"/>
+                                    </div>
+                                </div>
+                                <group col="1" class="o_cpabooks_ucard_body o_cpabooks_potential_amount">
+                                    <field name="expected_revenue" string="Potential Amount"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_cpabooks_shell_pages">
+                        <notebook>
+                            <page string="Overview" name="cpabooks_crm_overview_page">
+                                <div class="o_cpabooks_unified_cards row">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="o_cpabooks_ucard">
+                                            <div class="o_cpabooks_ucard_head">Key Dates</div>
+                                            <group col="1" class="o_cpabooks_ucard_body">
+                                                <field name="date_deadline" string="Expected Closing"/>
+                                                <field name="cpabooks_contract_start_date" string="Contract Start"/>
+                                                <field name="cpabooks_contract_end_date" string="Contract End"/>
+                                                <field name="create_date" string="Created On" readonly="1"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="o_cpabooks_ucard">
+                                            <div class="o_cpabooks_ucard_head">Contact</div>
+                                            <group col="1" class="o_cpabooks_ucard_body">
+                                                <field name="email_from" string="Email" widget="email"/>
+                                                <field name="phone" string="Phone" widget="phone"/>
+                                                <field name="mobile" string="Mobile" widget="phone"/>
+                                                <field name="tag_ids" string="Tags" widget="many2many_tags"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </div>
+                            </page>
+                        </notebook>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_form_cpabooks_unified_shell_hide_legacy" model="ir.ui.view">
+        <field name="name">crm.lead.form.cpabooks.unified.shell.hide.legacy</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="priority">2900</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[@name='button_box']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/div[contains(@class, 'oe_title')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group[not(ancestor::div[contains(@class, 'o_cpabooks_unified_shell')])][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

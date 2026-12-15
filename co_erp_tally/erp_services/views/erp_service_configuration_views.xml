@@ -1,0 +1,392 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_contract_scope_view_tree" model="ir.ui.view">
+        <field name="name">erp.service.contract.scope.tree</field>
+        <field name="model">erp.service.contract.scope</field>
+        <field name="arch" type="xml">
+            <tree string="Scope Policy" editable="bottom" class="cpa_scope_policy_tree" default_order="sequence, name, id">
+                <field name="sr_no" string="Sr." readonly="1"/>
+                <field name="sequence" invisible="1"/>
+                <field name="name" string="Scope Name"/>
+                <field name="est_hours_freq" string="Est Hrs (Freq)"/>
+                <field name="code" optional="hide"/>
+                <field name="default_invoice_frequency" string="Inv. Frequency"/>
+                <field name="default_task_period" invisible="1"/>
+                <field name="contract_term_unit"/>
+                <field name="contract_term_value"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_scope_view_form" model="ir.ui.view">
+        <field name="name">erp.service.contract.scope.form</field>
+        <field name="model">erp.service.contract.scope</field>
+        <field name="arch" type="xml">
+            <form string="Scope Policy">
+                <sheet>
+                    <group col="2">
+                        <group>
+                            <field name="name" string="Scope Name"/>
+                            <field name="est_hours_freq" string="Est Hrs (Freq)"/>
+                            <field name="code"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Default CPT Rules">
+                            <field name="default_invoice_frequency" string="Inv. Frequency"/>
+                            <field name="default_task_period" invisible="1"/>
+                            <field name="contract_term_unit"/>
+                            <field name="contract_term_value"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_scope_action" model="ir.actions.act_window">
+        <field name="name">Scope Policy</field>
+        <field name="res_model">erp.service.contract.scope</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="erp_service_contract_scope_view_tree"/>
+        <field name="context">{'scope_policy_editable': 1}</field>
+        <field name="target">current</field>
+    </record>
+
+    <record id="erp_service_project_category_view_tree" model="ir.ui.view">
+        <field name="name">erp.service.project.category.tree</field>
+        <field name="model">erp.service.project.category</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_project_category_action" model="ir.actions.act_window">
+        <field name="name">Project Category</field>
+        <field name="res_model">erp.service.project.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="erp_service_project_state_view_tree" model="ir.ui.view">
+        <field name="name">erp.service.project.state.tree</field>
+        <field name="model">erp.service.project.state</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_project_state_action" model="ir.actions.act_window">
+        <field name="name">Project State</field>
+        <field name="res_model">erp.service.project.state</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="erp_service_tag_view_tree" model="ir.ui.view">
+        <field name="name">erp.service.tag.tree</field>
+        <field name="model">erp.service.tag</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="color"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_tag_action" model="ir.actions.act_window">
+        <field name="name">Service Tags</field>
+        <field name="res_model">erp.service.tag</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="erp_service_location_view_tree" model="ir.ui.view">
+        <field name="name">erp.service.location.tree</field>
+        <field name="model">erp.service.location</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="name"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_location_action" model="ir.actions.act_window">
+        <field name="name">Locations</field>
+        <field name="res_model">erp.service.location</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="erp_service_ui_table_setting_view_tree" model="ir.ui.view">
+        <field name="name">erp.service.ui.table.setting.tree</field>
+        <field name="model">erp.service.ui.table.setting</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" string="Table Settings">
+                <field name="sequence" widget="handle"/>
+                <field name="table_name"/>
+                <field name="model_name"/>
+                <field name="view_type"/>
+                <field name="header_text"/>
+                <field name="header_theme"/>
+                <field name="text_wrap"/>
+                <field name="show_action_column"/>
+                <field name="default_limit"/>
+                <field name="default_sort"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="is_visible"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_ui_table_setting_view_form" model="ir.ui.view">
+        <field name="name">erp.service.ui.table.setting.form</field>
+        <field name="model">erp.service.ui.table.setting</field>
+        <field name="arch" type="xml">
+            <form string="Table Setting">
+                <sheet>
+                    <group col="2">
+                        <group>
+                            <field name="table_name"/>
+                            <field name="model_name"/>
+                            <field name="view_type"/>
+                            <field name="sequence"/>
+                            <field name="is_visible"/>
+                        </group>
+                        <group>
+                            <field name="header_text"/>
+                            <field name="header_theme"/>
+                            <field name="text_wrap"/>
+                            <field name="show_action_column"/>
+                            <field name="default_limit"/>
+                            <field name="default_sort"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_ui_configuration_view_form" model="ir.ui.view">
+        <field name="name">erp.service.ui.configuration.form</field>
+        <field name="model">erp.service.ui.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Settings" create="false" duplicate="false" delete="false">
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <notebook>
+                        <page string="Sidebar Menus">
+                            <field name="sidebar_menu_ids" context="{'default_config_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="main_menu_key"/>
+                                    <field name="main_menu_label"/>
+                                    <field name="submenu_id"/>
+                                    <field name="original_submenu_name" readonly="1"/>
+                                    <field name="submenu_label"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                    <field name="is_visible"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Table Settings">
+                            <field name="table_setting_ids" context="{'default_config_id': active_id}">
+                                <tree editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="table_name"/>
+                                    <field name="model_name"/>
+                                    <field name="view_type"/>
+                                    <field name="header_text"/>
+                                    <field name="header_theme"/>
+                                    <field name="text_wrap"/>
+                                    <field name="show_action_column"/>
+                                    <field name="default_limit"/>
+                                    <field name="default_sort"/>
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                    <field name="is_visible"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Dashboard Settings">
+                            <group col="2">
+                                <group string="Dashboard">
+                                    <field name="dashboard_type"/>
+                                    <field name="dashboard_header_text"/>
+                                </group>
+                                <group string="Sections">
+                                    <field name="show_dashboard_kpis"/>
+                                    <field name="show_dashboard_tables"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Theme Settings">
+                            <group col="2">
+                                <group string="Theme">
+                                    <field name="dark_mode" invisible="1"/>
+                                    <field name="header_theme"/>
+                                    <field name="accent_theme"/>
+                                </group>
+                                <group string="Company">
+                                    <field name="company_id" groups="base.group_multi_company"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Tools">
+                            <group string="Project Customer Name" col="2">
+                                <group>
+                                    <field name="use_project_name_as_customer"/>
+                                    <div class="text-muted" style="white-space:normal;">
+                                        When enabled, any project without a customer uses the project name as the customer name
+                                        (creates a customer contact if needed). Tasks on that project without a customer are updated too.
+                                    </div>
+                                </group>
+                                <group>
+                                    <button name="action_convert_project_as_customer_name"
+                                            type="object"
+                                            string="Convert Project as Customer Name"
+                                            class="btn-primary"
+                                            groups="base.group_system"
+                                            confirm="Fill blank customers on all projects using each project name, and enable auto-fill for new projects?"/>
+                                    <field name="last_project_customer_convert_at" readonly="1"/>
+                                    <field name="last_project_customer_convert_count" readonly="1"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_ui_configuration_action" model="ir.actions.server">
+        <field name="name">Settings</field>
+        <field name="model_id" ref="model_erp_service_ui_configuration"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.ui.configuration'].open_ui_configuration()</field>
+    </record>
+
+    <record id="erp_service_approval_matrix_view_form" model="ir.ui.view">
+        <field name="name">erp.service.approval.matrix.form</field>
+        <field name="model">erp.service.ui.configuration</field>
+        <field name="arch" type="xml">
+            <form string="Approval Matrix" create="false" duplicate="false" delete="false">
+                <header>
+                    <button name="action_reset_all_tasks_process_by" type="object"
+                            string="Reset all tasks" class="oe_highlight"
+                            confirm="Set Process by as the worker on every task? Checked by and Approved by names are stored on the tasks. The processor sends the task on when the work is finished."/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1>Approval Matrix</h1>
+                    </div>
+                    <group string="Steps">
+                        <group>
+                            <field name="process_by_user_id" string="Process by" options="{'no_create': True}"/>
+                            <field name="checked_by_user_id" string="Checked by" options="{'no_create': True}"/>
+                            <field name="approved_by_user_id" string="Approved by" options="{'no_create': True}"/>
+                        </group>
+                        <group>
+                            <div class="text-muted" style="white-space:normal;">
+                                Step 1 is Process by, the first worker.
+                                When that work is finished, the task is sent for check, then for approval.
+                                Reset all tasks puts the Process by name on every task.
+                            </div>
+                            <field name="last_approval_reset_at"/>
+                            <field name="last_approval_reset_count"/>
+                        </group>
+                    </group>
+                    <separator string="Matrix"/>
+                    <field name="approval_matrix_chart_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_approval_matrix_action" model="ir.actions.server">
+        <field name="name">Approval Matrix</field>
+        <field name="model_id" ref="model_erp_service_ui_configuration"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.ui.configuration'].open_approval_matrix()</field>
+    </record>
+
+    <record id="erp_service_sidebar_menu_view_tree" model="ir.ui.view">
+        <field name="name">erp.service.sidebar.menu.tree</field>
+        <field name="model">erp.service.sidebar.menu</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" string="Re-arrange Sidebar Menus">
+                <header>
+                    <button name="action_reset_default_menus" type="object" string="Reset Default Menus" class="btn-secondary" groups="base.group_system"/>
+                </header>
+                <field name="sequence" widget="handle"/>
+                <field name="main_menu_key"/>
+                <field name="main_menu_label"/>
+                <field name="submenu_id"/>
+                <field name="original_submenu_name" readonly="1"/>
+                <field name="submenu_label"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="is_visible"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_sidebar_menu_view_search" model="ir.ui.view">
+        <field name="name">erp.service.sidebar.menu.search</field>
+        <field name="model">erp.service.sidebar.menu</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="main_menu_key"/>
+                <field name="submenu_id"/>
+                <filter name="visible" string="Visible" domain="[('is_visible', '=', True)]"/>
+                <filter name="hidden" string="Hidden" domain="[('is_visible', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_main_menu" string="Main Menu" context="{'group_by': 'main_menu_key'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}" groups="base.group_multi_company"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_sidebar_menu_view_form" model="ir.ui.view">
+        <field name="name">erp.service.sidebar.menu.form</field>
+        <field name="model">erp.service.sidebar.menu</field>
+        <field name="arch" type="xml">
+            <form string="Sidebar Menu">
+                <header>
+                    <button name="action_reset_default_menus" type="object" string="Reset Default Menus" class="btn-secondary" groups="base.group_system"/>
+                </header>
+                <sheet>
+                    <group col="2">
+                        <group>
+                            <field name="main_menu_key"/>
+                            <field name="main_menu_label"/>
+                            <field name="sequence"/>
+                            <field name="is_visible"/>
+                        </group>
+                        <group>
+                            <field name="submenu_id"/>
+                            <field name="original_submenu_name" readonly="1"/>
+                            <field name="submenu_label"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_sidebar_menu_config_action" model="ir.actions.act_window">
+        <field name="name">Re-arrange Sidebar Menus</field>
+        <field name="res_model">erp.service.sidebar.menu</field>
+        <field name="view_mode">tree,form</field>
+        <field name="search_view_id" ref="erp_service_sidebar_menu_view_search"/>
+        <field name="context">{'search_default_visible': 1}</field>
+    </record>
+</odoo>

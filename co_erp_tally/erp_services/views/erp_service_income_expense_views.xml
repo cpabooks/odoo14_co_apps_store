@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_cpt_invoice_tree_view" model="ir.ui.view">
+        <field name="name">account.move.cpt.invoice.tree</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <tree string="L3 CPT Invoice" decoration-muted="state == 'cancel'"
+                  decoration-success="payment_state == 'paid'"
+                  decoration-warning="payment_state in ('partial', 'in_payment')"
+                  default_order="invoice_date asc, id asc">
+                <field name="name" string="Invoice" optional="hide"/>
+                <field name="service_contract_id" string="CPT Register" optional="hide"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="invoice_date" string="Service Date"/>
+                <field name="invoice_date_due" string="Due Date"/>
+                <field name="amount_total" string="Amount" sum="Total"/>
+                <field name="amount_residual" string="Due" sum="Due"/>
+                <field name="payment_state" string="Payment" optional="hide"/>
+                <field name="state" string="State"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_bill_tree_view" model="ir.ui.view">
+        <field name="name">account.move.spt.bill.tree</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <tree string="L3 SPT Bills" decoration-muted="state == 'cancel'"
+                  decoration-success="payment_state == 'paid'"
+                  decoration-warning="payment_state in ('partial', 'in_payment')"
+                  default_order="invoice_date asc, id asc">
+                <field name="name" string="Bill" optional="hide"/>
+                <field name="service_spt_id" string="SPT Register" optional="hide"/>
+                <field name="service_spt_line_id" string="SPT Cont. Order" optional="hide"/>
+                <field name="partner_id" string="Vendor"/>
+                <field name="invoice_date" string="Service Date"/>
+                <field name="invoice_date_due" string="Due Date"/>
+                <field name="amount_total" string="Amount" sum="Total"/>
+                <field name="amount_residual" string="Due" sum="Due"/>
+                <field name="payment_state" string="Payment" optional="hide"/>
+                <field name="state" string="State"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_move_list_search_view" model="ir.ui.view">
+        <field name="name">account.move.erp.service.list.search</field>
+        <field name="model">account.move</field>
+        <field name="arch" type="xml">
+            <search string="Documents">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="invoice_date"/>
+                <filter string="Since Last Month" name="since_last_month" domain="[('invoice_date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Posted" name="posted" domain="[('state', '=', 'posted')]"/>
+                <filter string="Unpaid" name="unpaid" domain="[('payment_state', 'in', ('not_paid', 'partial'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_invoice_year" string="Date: Year" context="{'group_by': 'invoice_date:year'}"/>
+                    <filter name="group_invoice_month" string="Date: Month" context="{'group_by': 'invoice_date:month'}"/>
+                    <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_cpt_receipt_tree_view" model="ir.ui.view">
+        <field name="name">account.payment.cpt.receipt.tree</field>
+        <field name="model">account.payment</field>
+        <field name="arch" type="xml">
+            <tree string="L4 CPT Receipt" decoration-muted="state == 'cancelled'"
+                  decoration-success="state == 'posted'"
+                  default_order="date asc, id asc">
+                <field name="name" string="Receipt" optional="hide"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="date" string="Service Date"/>
+                <field name="amount" string="Amount" sum="Total"/>
+                <field name="state" string="State"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_payment_tree_view" model="ir.ui.view">
+        <field name="name">account.payment.spt.payment.tree</field>
+        <field name="model">account.payment</field>
+        <field name="arch" type="xml">
+            <tree string="L4 SPT Payments" decoration-muted="state == 'cancelled'"
+                  decoration-success="state == 'posted'"
+                  default_order="date asc, id asc">
+                <field name="name" string="Payment" optional="hide"/>
+                <field name="partner_id" string="Vendor"/>
+                <field name="date" string="Service Date"/>
+                <field name="amount" string="Amount" sum="Total"/>
+                <field name="state" string="State"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_payment_list_search_view" model="ir.ui.view">
+        <field name="name">account.payment.erp.service.list.search</field>
+        <field name="model">account.payment</field>
+        <field name="arch" type="xml">
+            <search string="Payments">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="date"/>
+                <filter string="Since Last Month" name="since_last_month" domain="[('date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Posted" name="posted" domain="[('state', '=', 'posted')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_date_year" string="Date: Year" context="{'group_by': 'date:year'}"/>
+                    <filter name="group_date_month" string="Date: Month" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_cpt_invoices_open_action" model="ir.actions.server">
+        <field name="name">L6 CPT Invoice</field>
+        <field name="model_id" ref="model_erp_service_contract"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_cpt_invoices_menu()</field>
+    </record>
+
+    <record id="erp_service_cpt_receipts_open_action" model="ir.actions.server">
+        <field name="name">L7 CPT Receipt</field>
+        <field name="model_id" ref="model_erp_service_contract"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_cpt_receipts_menu()</field>
+    </record>
+
+    <record id="erp_service_spt_bills_open_action" model="ir.actions.server">
+        <field name="name">L3 SPT Bills</field>
+        <field name="model_id" ref="model_erp_service_spt"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_spt_bills_menu()</field>
+    </record>
+
+    <record id="erp_service_spt_payments_open_action" model="ir.actions.server">
+        <field name="name">L4 SPT Payments</field>
+        <field name="model_id" ref="model_erp_service_spt"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_spt_payments_menu()</field>
+    </record>
+</odoo>

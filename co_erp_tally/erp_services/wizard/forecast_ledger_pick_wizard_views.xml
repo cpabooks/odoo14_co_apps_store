@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_forecast_ledger_pick_line_search" model="ir.ui.view">
+        <field name="name">forecast.ledger.pick.line.search</field>
+        <field name="model">forecast.ledger.pick.line</field>
+        <field name="arch" type="xml">
+            <search string="Search Ledgers">
+                <field name="account_code"/>
+                <field name="account_name"/>
+                <field name="group_l1_name"/>
+                <field name="group_l2_name"/>
+                <filter string="L1 Group" name="group_l1" context="{'group_by': 'group_l1_name'}"/>
+                <filter string="L2 Group" name="group_l2" context="{'group_by': 'group_l2_name'}"/>
+                <filter string="Selected" name="selected_only" domain="[('selected', '=', True)]"/>
+                <filter string="Not Yet on Forecast" name="not_added" domain="[('already_on_forecast', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_forecast_ledger_pick_line_tree" model="ir.ui.view">
+        <field name="name">forecast.ledger.pick.line.tree</field>
+        <field name="model">forecast.ledger.pick.line</field>
+        <field name="arch" type="xml">
+            <tree string="Income / Expense Ledgers" editable="bottom" create="0" delete="0"
+                  default_order="group_l1_name,group_l2_name,account_code">
+                <field name="selected" attrs="{'readonly': [('already_on_forecast', '=', True)]}"/>
+                <field name="group_l1_name" string="L1 Group"/>
+                <field name="group_l2_name" string="L2 Group"/>
+                <field name="account_code" string="Code"/>
+                <field name="account_name" string="Ledger"/>
+                <field name="already_on_forecast" readonly="1"/>
+                <field name="account_id" invisible="1"/>
+                <field name="group_l1_id" invisible="1"/>
+                <field name="group_l2_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_forecast_ledger_pick_wizard_form" model="ir.ui.view">
+        <field name="name">forecast.ledger.pick.wizard.form</field>
+        <field name="model">forecast.ledger.pick.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Select Ledgers (Income / Expense from Chart of Accounts)">
+                <group>
+                    <field name="mis_id" invisible="1"/>
+                    <field name="ledger_kind" readonly="1"/>
+                    <field name="search_text" placeholder="Search code, name, L1 or L2 group..."/>
+                    <field name="line_count" readonly="1"/>
+                </group>
+                <group col="4">
+                    <button name="action_select_all_visible" type="object" string="Select All Listed" class="btn-secondary"/>
+                    <button name="action_clear_selection" type="object" string="Clear Selection" class="btn-secondary"/>
+                </group>
+                <field name="line_ids" nolabel="1">
+                    <tree editable="bottom" create="0" delete="0">
+                        <field name="selected" attrs="{'readonly': [('already_on_forecast', '=', True)]}"/>
+                        <field name="group_l1_name" string="L1 Group"/>
+                        <field name="group_l2_name" string="L2 Group"/>
+                        <field name="account_code" string="Code"/>
+                        <field name="account_name" string="Ledger"/>
+                        <field name="already_on_forecast" readonly="1"/>
+                        <field name="account_id" invisible="1"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_apply" type="object" string="Add Selected Lines" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
+

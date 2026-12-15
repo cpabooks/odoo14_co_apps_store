@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_spt_cont_order_form_processflow" model="ir.ui.view">
+        <field name="name">erp.service.spt.line.cont.order.form.processflow</field>
+        <field name="model">erp.service.spt.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_cont_order_form_view"/>
+        <field name="priority" eval="55"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='spt_cont_order_payment_plan']" position="after">
+                <page string="Process Flow Table - SPT" name="spt_processflow">
+                    <group>
+                        <button name="action_spt_revise_steps"
+                                type="object"
+                                string="Revise SPT Steps"
+                                class="oe_highlight"/>
+                        <button name="action_spt_generate_all_steps"
+                                type="object"
+                                string="Regenerate FULL SPT"
+                                class="btn-secondary"/>
+                    </group>
+                    <field name="spt_processflow_html" widget="erp_readonly_html" colspan="2" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_erp_service_spt_processflow_wizard_form" model="ir.ui.view">
+        <field name="name">erp.service.spt.processflow.wizard.form</field>
+        <field name="model">erp.service.spt.processflow.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Revise SPT Steps">
+                <div style="width:100%;text-align:left;margin:0 0 12px 0;display:flex;align-items:center;gap:10px;justify-content:flex-start;">
+                    <button name="action_step_back" type="object" string="← Step back" class="btn-secondary"/>
+                    <field name="step_title" readonly="1" nolabel="1"
+                           style="font-weight:700;font-size:16px;"/>
+                    <field name="step_hint" readonly="1" class="text-muted" nolabel="1"/>
+                </div>
+                <field name="step_key" invisible="1"/>
+                <field name="spt_line_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="is_last_step" invisible="1"/>
+                <field name="is_paid" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="register_name"
+                               attrs="{'invisible': [('step_key', '!=', 'register')]}"/>
+                        <field name="partner_id"
+                               attrs="{'invisible': [('step_key', '!=', 'register')]}"/>
+                        <field name="order_name"
+                               attrs="{'invisible': [('step_key', '!=', 'order')]}"/>
+                        <field name="amount" string="Amount (AED)"
+                               attrs="{'invisible': [('step_key', 'not in', ['order', 'bill', 'payment'])]}"/>
+                        <field name="due_date" string="Date"
+                               attrs="{'invisible': [('step_key', 'not in', ['order', 'bill', 'payment'])]}"/>
+                        <field name="payment_plan_amount" string="Payment Plan"
+                               attrs="{'invisible': ['|', ('is_paid', '=', True), ('step_key', '=', 'register')]}"/>
+                        <field name="ref_name"
+                               attrs="{'invisible': [('step_key', 'not in', ['bill', 'payment'])]}"/>
+                    </group>
+                </group>
+                <separator string="Process Flow Table - SPT"/>
+                <div style="max-height:260px;overflow:auto;margin-bottom:8px;">
+                    <field name="step_summary_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </div>
+                <field name="last_message" readonly="1" nolabel="1"/>
+                <footer>
+                    <button name="action_step_back" type="object" string="← Back" class="btn-secondary"/>
+                    <button name="action_save_and_next" type="object" string="Save &amp; Next" class="btn-primary"
+                            attrs="{'invisible': [('is_last_step', '=', True)]}"/>
+                    <button name="action_save_and_close" type="object" string="Save &amp; Close" class="btn-primary"
+                            attrs="{'invisible': [('is_last_step', '=', False)]}"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

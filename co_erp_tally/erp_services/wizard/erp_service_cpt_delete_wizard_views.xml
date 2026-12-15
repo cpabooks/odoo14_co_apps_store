@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_erp_service_cpt_delete_wizard_form" model="ir.ui.view">
+        <field name="name">erp.service.cpt.delete.wizard.form</field>
+        <field name="model">erp.service.cpt.delete.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Delete CPT">
+                <field name="forecast_id" invisible="1"/>
+                <group>
+                    <field name="contract_ids" widget="many2many_tags" readonly="1"/>
+                    <field name="task_count" string="Related tasks" readonly="1"/>
+                </group>
+                <p>Delete the selected CPT register(s) from L4 CPT Cont. Regi? Also delete related tasks?</p>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                    <button name="action_delete_cpt_only" type="object" string="CPT only" class="btn-secondary"/>
+                    <button name="action_delete_cpt_and_tasks" type="object" string="CPT and tasks" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_erp_service_cpt_delete_wizard" model="ir.actions.act_window">
+        <field name="name">Delete CPT</field>
+        <field name="res_model">erp.service.cpt.delete.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_erp_service_cpt_delete_wizard_form"/>
+    </record>
+</odoo>

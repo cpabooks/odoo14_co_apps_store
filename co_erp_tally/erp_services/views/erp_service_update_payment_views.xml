@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_erp_service_update_payment_wizard_form" model="ir.ui.view">
+        <field name="name">erp.service.update.payment.wizard.form</field>
+        <field name="model">erp.service.update.payment.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Update payment">
+                <group>
+                    <field name="document_side" invisible="1"/>
+                    <field name="scope_title" readonly="1" string=" "/>
+                    <field name="partner_scope"/>
+                    <field name="partner_id"
+                           attrs="{'invisible': [('partner_scope', '!=', 'partner')], 'required': [('partner_scope', '=', 'partner')]}"/>
+                    <field name="date_from"/>
+                    <field name="date_to"/>
+                </group>
+                <group>
+                    <field name="summary_note" nolabel="1" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_update_payments" type="object" string="Update payment" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_line_tree_update_payment" model="ir.ui.view">
+        <field name="name">erp.service.spt.line.tree.update.payment</field>
+        <field name="model">erp.service.spt.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_line_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_update_payment_wizard" type="object" string="Update payment" class="oe_highlight"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_tree_update_payment" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.tree.update.payment</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_line_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <header>
+                    <button name="action_open_update_payment_wizard" type="object" string="Update payment" class="oe_highlight"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_cont_order_tree_update_payment" model="ir.ui.view">
+        <field name="name">erp.service.spt.line.cont.order.tree.update.payment</field>
+        <field name="model">erp.service.spt.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_cont_order_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <header>
+                    <button name="action_open_update_payment_wizard" type="object" string="Update payment" class="oe_highlight"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_billing_review_tree_update_payment" model="ir.ui.view">
+        <field name="name">erp.service.billing.review.tree.update.payment</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_billing_review_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_open_update_payment_wizard" type="object" string="Update payment" class="oe_highlight"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

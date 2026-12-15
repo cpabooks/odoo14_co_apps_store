@@ -1,0 +1,746 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- project.project: full unified shell (L4) -->
+    <record id="view_project_project_form_cpabooks_unified_shell" model="ir.ui.view">
+        <field name="name">project.project.form.cpabooks.unified.shell</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="priority">42</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[@name='button_box']" position="before">
+                <div class="o_cpabooks_unified_shell o_cpabooks_unified_level_l2 o_cpabooks_unified_compact o_cpabooks_form_mock">
+                    <field name="cpabooks_shell_nav_contract_id" invisible="1"/>
+                    <field name="cpabooks_shell_main_task_id" invisible="1"/>
+                    <field name="crm_id" invisible="1"/>
+                    <div class="o_cpabooks_unified_titles">
+                        <h1 class="o_cpabooks_unified_h1">PROJECT FORM</h1>
+                        <button name="action_open_project_overview" type="object" string="Project Overview"
+                                icon="fa-bar-chart" class="btn-primary o_cpabooks_project_overview_btn"
+                                attrs="{'invisible': [('id', '=', False)]}"/>
+                        <div class="o_cpabooks_form_theme_toggle" role="group" aria-label="Form theme"/>
+                        <div class="o_cpabooks_unified_sub">L2 / Project Level</div>
+                    </div>
+                    <div class="o_cpabooks_unified_level_nav o_cpabooks_unified_smart_nav o_cpabooks_process_rail d-none">
+                        <button name="action_cpabooks_shell_open_l1_crm" type="object" class="o_cpabooks_lvl NAV1">
+                            <field name="cpabooks_shell_lvl_nav_l1" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_l3_project" type="object" class="o_cpabooks_lvl NAV2 o_cpabooks_lvl_current">
+                            <field name="cpabooks_shell_lvl_nav_l2" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_l4_task" type="object" class="o_cpabooks_lvl NAV3">
+                            <field name="cpabooks_shell_lvl_nav_l3" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_l2_register" type="object" class="o_cpabooks_lvl NAV4">
+                            <field name="cpabooks_shell_lvl_nav_l4" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_cont_orders" type="object" class="o_cpabooks_lvl NAV5">
+                            <field name="cpabooks_shell_lvl_nav_l5" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_l5_activity" type="object" class="o_cpabooks_lvl NAV6">
+                            <field name="cpabooks_shell_lvl_nav_l6" readonly="1" nolabel="1" class="o_cpabooks_lvl_nav_caption"/>
+                        </button>
+                    </div>
+                    <div class="o_cpabooks_unified_cards row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_crm">
+                                <div class="o_cpabooks_ucard_head">Project Information</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="name" string="Project Name"/>
+                                    <field name="erp_project_type" invisible="1"/>
+                                    <field name="erp_is_expense_project" invisible="1"/>
+                                    <field name="erp_customer_partner_id" string="Customer Partner"
+                                           attrs="{'invisible': [('erp_is_expense_project', '=', True)]}"/>
+                                    <field name="erp_vendor_partner_id" string="Vendor Partner"
+                                           attrs="{'invisible': [('erp_is_expense_project', '=', False)]}"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_money">
+                                <div class="o_cpabooks_ucard_head">Financial Summary</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="cpabooks_shell_amount_sum" string="Cont. Sum" readonly="1"/>
+                                    <field name="cpabooks_shell_invoice_sum" string="Invoice Sum" readonly="1"/>
+                                    <field name="cpabooks_shell_paid_sum" string="Total Paid" readonly="1"/>
+                                    <field name="cpabooks_shell_balance" string="Due balance" readonly="1"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="o_cpabooks_shell_pages">
+                        <notebook name="cpabooks_project_shell_notebook">
+                            <page string="Messages" name="cpabooks_project_messages_page">
+                                <div class="oe_chatter">
+                                    <field name="message_follower_ids" widget="mail_followers"/>
+                                    <field name="message_ids" widget="mail_thread"/>
+                                </div>
+                            </page>
+                            <page string="Payment Plan" name="cpabooks_project_payment_plan_page">
+                                <field name="payment_plan_line_ids" nolabel="1"
+                                       context="{'default_project_id': id}"
+                                       form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                                    <tree string="Payment Plan" editable="bottom">
+                                        <field name="sequence" string="Sr." widget="handle"/>
+                                        <field name="esd_payment_date" string="ESD Date"/>
+                                        <field name="esd_amount" string="ESD Amount"/>
+                                        <field name="esd_paid_amount" string="Paid"/>
+                                        <field name="notes" string="Remarks"/>
+                                        <field name="currency_id" invisible="1"/>
+                                    </tree>
+                                </field>
+                                <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                            </page>
+                            <page string="Other Information" name="cpabooks_project_other_info_page">
+                                <group col="1">
+                                    <field name="cpabooks_shell_project_initiated" string="Project initiated" readonly="1"/>
+                                    <field name="cpabooks_shell_project_start" string="Project Starting" readonly="1"/>
+                                </group>
+                                <group col="3">
+                                    <group col="1">
+                                        <field name="cpabooks_shell_status" string="Project IA"/>
+                                        <field name="user_id" string="Project Manager" widget="many2one_avatar_user"/>
+                                        <field name="project_pid" string="PID"/>
+                                        <field name="is_group"/>
+                                        <field name="project_group_id" attrs="{'invisible': [('is_group', '=', True)]}"/>
+                                        <field name="label_tasks" string="L5 Task label"/>
+                                        <field name="erp_service_project_category_id" string="Project category"/>
+                                        <field name="date_start" string="Project start"/>
+                                        <field name="date" string="Project end"/>
+                                    </group>
+                                    <group col="1">
+                                        <field name="partner_phone" widget="phone" attrs="{'invisible': [('partner_id', '=', False)]}"/>
+                                        <field name="partner_email" widget="email" attrs="{'invisible': [('partner_id', '=', False)]}"/>
+                                        <field name="service_contract_id" string="Profile / primary CPT"/>
+                                    </group>
+                                    <group col="1">
+                                        <field name="activity_close_until_date"/>
+                                    </group>
+                                </group>
+                            </page>
+                        </notebook>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- project.task: full unified shell (L3 Task) — mockup card layout -->
+    <record id="view_project_task_form_cpabooks_unified_shell" model="ir.ui.view">
+        <field name="name">project.task.form.cpabooks.unified.shell</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">38</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[@name='button_box']" position="before">
+                <div class="o_cpabooks_unified_shell o_cpabooks_unified_level_l3 o_cpabooks_unified_compact o_cpabooks_task_form_mock o_cpabooks_form_mock">
+                    <field name="cpabooks_shell_nav_contract_id" invisible="1"/>
+                    <field name="crm_id" invisible="1"/>
+                    <field name="stage_id" invisible="1"/>
+                    <field name="erp_scope_is_vat_filing" invisible="1"/>
+                    <field name="erp_ct_is_filing" invisible="1"/>
+                    <field name="is_closed" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+
+                    <div class="o_cpabooks_unified_titles o_cpabooks_task_form_title">
+                        <h1 class="o_cpabooks_unified_h1">TASK FORM</h1>
+                        <!-- Send to processor / checker / approver removed: WhatsApp + Email buttons
+                             (same as DT-Log) are added here by cpabooks_dt_erp_link. -->
+                        <div class="o_cpabooks_task_with_bar"/>
+                        <div class="o_cpabooks_form_theme_toggle" role="group" aria-label="Form theme"/>
+                    </div>
+
+                    <!-- L1–L6 smart boxes live in the View dropdown, not on the form. -->
+
+                    <div class="o_cpabooks_unified_cards row">
+                        <!-- TASK INFORMATION -->
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_task_info">
+                                <div class="o_cpabooks_ucard_head">Task Information</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="name" string="Task Name" required="1" placeholder="Task name"/>
+                                    <field name="project_id" string="Project" required="1" force_save="1"
+                                           options="{'no_create': True}"/>
+                                    <field name="erp_customer_partner_id" string="Customer name"
+                                           options="{'no_create': True}"
+                                           attrs="{'invisible': [('erp_is_expense_task', '=', True)]}"/>
+                                    <field name="erp_partners_partner_id" string="Partner's Partner"
+                                           options="{'no_create': False, 'no_create_edit': False}"
+                                           attrs="{'invisible': [('erp_is_expense_task', '=', True)]}"/>
+                                    <field name="erp_task_type" invisible="1"/>
+                                    <field name="erp_is_expense_task" invisible="1"/>
+                                    <field name="erp_vendor_partner_id" string="Vendor Partner"
+                                           options="{'no_create': True}"
+                                           attrs="{'invisible': [('erp_is_expense_task', '=', False)]}"/>
+                                    <field name="contract_scope_id" string="Scope"
+                                           options="{'no_create_edit': False}"
+                                           attrs="{'invisible': [('erp_is_expense_task', '=', True)]}"/>
+                                    <field name="cpabooks_shell_invoice_frequency" string="Inv. Frequency"
+                                           force_save="1"
+                                           attrs="{'invisible': [('erp_is_expense_task', '=', True)]}"/>
+                                    <field name="erp_stagger_repeat" string="Repeat stagger"
+                                           attrs="{'invisible': ['|', ('erp_is_expense_task', '=', True), ('cpabooks_shell_invoice_frequency', 'not in', ['stagger_1', 'stagger_2', 'stagger_3'])]}"/>
+                                    <field name="erp_is_vat_stagger" invisible="1"/>
+                                    <field name="erp_task_expense_type" string="Expenses Type"
+                                           attrs="{'invisible': [('erp_is_expense_task', '=', False)]}"/>
+                                    <field name="user_id" string="Assigned to" widget="many2one_avatar_user"/>
+                                    <field name="priority" string="Priority" widget="priority"/>
+                                    <field name="stage_id" string="Stage" invisible="1"
+                                           domain="[('name','in',['1. To Do','In Progress','Done','Cancelled'])]"
+                                           context="{'default_project_ids': [(4, project_id)]}"
+                                           options="{'no_create': True, 'no_open': True}"/>
+                                    <field name="erp_simple_status" string="Status"/>
+                                    <field name="erp_done_needs_time" invisible="1"/>
+                                    <field name="erp_done_hours" string="Time Spent" widget="float_time"
+                                           attrs="{'invisible': [('erp_done_needs_time', '=', False)], 'required': [('erp_done_needs_time', '=', True)]}"/>
+                                </group>
+                            </div>
+                        </div>
+
+                        <!-- SCHEDULE -->
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_dates o_cpabooks_ucard_schedule">
+                                <div class="o_cpabooks_ucard_head o_cpabooks_ucard_head_split">
+                                    <span>Schedule</span>
+                                    <div class="o_cpabooks_ucard_head_actions">
+                                        <button name="action_reset_contract_dates_today" type="object"
+                                                string="Reset today" class="btn-secondary btn-sm"/>
+                                        <button name="action_reset_contract_dates_cy" type="object"
+                                                string="This year" class="btn-secondary btn-sm"/>
+                                        <button name="action_reset_contract_dates_ly" type="object"
+                                                string="LY" class="btn-secondary btn-sm"/>
+                                        <button name="action_reset_contract_dates_next" type="object"
+                                                string="Next year" class="btn-secondary btn-sm"/>
+                                    </div>
+                                </div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="date_start" string="Start Date" class="o_cpabooks_ucard_date_field"/>
+                                    <field name="erp_schedule_end_date" string="End Date"
+                                             class="o_cpabooks_ucard_date_field" force_save="1"/>
+                                    <field name="date_deadline" string="Due Date" class="o_cpabooks_ucard_date_field"
+                                           attrs="{'invisible': [('is_closed', '=', True)]}"/>
+                                    <field name="task_progress_percent" string="Completion" widget="progressbar"/>
+                                    <field name="last_action" string="Last Action"/>
+                                    <field name="next_action" string="Next Action"/>
+                                </group>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="o_cpabooks_shell_pages">
+                        <notebook name="cpabooks_task_shell_notebook">
+                            <page string="Timesheets" name="cpabooks_task_timesheets_page">
+                                <group>
+                                    <group>
+                                        <field name="planned_hours" string="Estimated Hours" widget="float_time"/>
+                                    </group>
+                                </group>
+                                <field name="timesheet_ids" nolabel="1"
+                                       context="{'default_project_id': project_id, 'default_task_id': id}">
+                                    <tree editable="bottom" string="Timesheets" default_order="date">
+                                        <field name="date"/>
+                                        <field name="employee_id" required="1" widget="many2one_avatar_employee"/>
+                                        <field name="project_id" string="Project Name" optional="hide"/>
+                                        <field name="task_id" string="Task" optional="hide"/>
+                                        <field name="name" string="Description"/>
+                                        <field name="unit_amount" string="Actual Hrs" widget="float_time"
+                                               decoration-danger="unit_amount &gt; 24"/>
+                                        <field name="user_id" invisible="1"/>
+                                        <field name="company_id" invisible="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Doc Status" name="cpabooks_task_doc_status_page"
+                                  attrs="{'invisible': [('erp_ct_is_filing', '=', False), ('erp_amc_is_schedule', '=', False)]}">
+                                <field name="erp_ct_is_filing" invisible="1"/>
+                                <field name="erp_amc_is_schedule" invisible="1"/>
+                                <field name="is_registration_scope" invisible="1"/>
+                                <!-- Reuse CT Filing Score table -->
+                                <group attrs="{'invisible': [('erp_ct_is_filing', '=', False)]}">
+                                    <group>
+                                        <field name="ct_score" string="Score %" readonly="1"/>
+                                        <field name="ct_progress_percent" string="Progress %" widget="progressbar" readonly="1"/>
+                                    </group>
+                                </group>
+                                <field name="ct_checklist_line_ids" nolabel="1"
+                                       attrs="{'invisible': [('erp_ct_is_filing', '=', False)]}"
+                                       context="{'default_task_id': active_id}">
+                                    <tree editable="bottom" string="CT Filing Score">
+                                        <field name="sequence" invisible="1" widget="handle"/>
+                                        <field name="step_sr" string="Sr." readonly="1"/>
+                                        <field name="name" string="Step"/>
+                                        <field name="time_minutes" string="Est. (mins)"/>
+                                        <field name="is_done" string="Done" widget="boolean_toggle"/>
+                                        <field name="remarks" string="Remarks"/>
+                                    </tree>
+                                </field>
+                                <!-- Reuse AMC Schedule Score table -->
+                                <group attrs="{'invisible': [('erp_amc_is_schedule', '=', False)]}">
+                                    <group>
+                                        <field name="amc_score" string="Score %" readonly="1"/>
+                                        <field name="amc_progress_percent" string="Progress %" widget="progressbar" readonly="1"/>
+                                    </group>
+                                </group>
+                                <field name="amc_checklist_line_ids" nolabel="1"
+                                       attrs="{'invisible': [('erp_amc_is_schedule', '=', False)]}"
+                                       context="{'default_task_id': active_id}">
+                                    <tree editable="bottom" string="AMC Score">
+                                        <field name="sequence" invisible="1" widget="handle"/>
+                                        <field name="step_sr" string="Sr." readonly="1"/>
+                                        <field name="name" string="Step"/>
+                                        <field name="time_minutes" string="Est. (mins)"/>
+                                        <field name="is_done" string="Done" widget="boolean_toggle"/>
+                                        <field name="remarks" string="Remarks"/>
+                                    </tree>
+                                </field>
+                                <!-- Registration checklist moved to its own FTA Checklist tab (Abdus 2026-12-03) -->
+                            </page>
+                            <page string="Document Received" name="cpabooks_task_document_received_page"
+                                  attrs="{'invisible': [('vat_document_received_visible', '=', False)]}">
+                                <field name="vat_document_received_visible" invisible="1"/>
+                                <field name="vat_document_received_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                                <group>
+                                    <field name="vat_registration_label" string="Linked VAT / DT" readonly="1"/>
+                                </group>
+                                <div class="o_cpabooks_ucard_toolbar">
+                                    <button name="action_open_vat_registration_docs" type="object"
+                                            string="Open VAT Regi details" class="btn-primary btn-sm"/>
+                                    <button name="action_open_vat_source_dt" type="object"
+                                            string="Open Source DT-Log" class="btn-secondary btn-sm"/>
+                                </div>
+                                <div class="text-muted">
+                                    Same documents as VAT Regi Attachments (received and pending).
+                                    Open VAT Regi for upload, Gen Text, and full detail.
+                                </div>
+                            </page>
+                            <page string="Financial Information" name="cpabooks_task_financial_information">
+                                <group col="2" class="o_cpabooks_task_amounts">
+                                    <field name="invoice_value" string="Invoice Value" readonly="1"/>
+                                    <field name="cpabooks_shell_invoice_frequency" string="Invoice Frequency" force_save="1"/>
+                                    <field name="service_amount" string="Cont. Amount" force_save="1"/>
+                                    <field name="service_monthly_amount" string="Monthly Amount"/>
+                                    <field name="service_quarterly_amount" string="Quarterly Amount"/>
+                                    <field name="service_yearly_amount" string="Yearly Amount"/>
+                                    <field name="service_amount_paid" string="Paid Amount"/>
+                                    <field name="service_amount_due" string="Balance" readonly="1"/>
+                                </group>
+                            </page>
+                            <page string="Overview" name="cpabooks_task_overview_page">
+                                <div class="o_cpabooks_unified_cards row">
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="o_cpabooks_ucard">
+                                            <div class="o_cpabooks_ucard_head">Key Dates</div>
+                                            <group col="1" class="o_cpabooks_ucard_body">
+                                                <field name="create_date" string="Created On" readonly="1"/>
+                                                <field name="write_date" string="Last Updated" readonly="1"/>
+                                                <field name="cpabooks_shell_contract_start" string="Cont. starting"/>
+                                                <field name="cpabooks_shell_contract_initiated" string="Cont. initiated"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-6 col-md-6">
+                                        <div class="o_cpabooks_ucard">
+                                            <div class="o_cpabooks_ucard_head">Assigned To</div>
+                                            <group col="1" class="o_cpabooks_ucard_body">
+                                                <field name="user_id" string="Name" widget="many2one_avatar_user"/>
+                                                <field name="remarks" string="Remarks"/>
+                                                <field name="last_action" string="Last Action"/>
+                                                <field name="next_action" string="Next Action"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </div>
+                            </page>
+                            <page string="Payment Plan" name="cpabooks_task_payment_plan_page">
+                                <field name="payment_plan_line_ids" nolabel="1"
+                                       context="{'default_project_task_id': id}"
+                                       form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                                    <tree string="Payment Plan" editable="bottom">
+                                        <field name="sequence" string="Sr." widget="handle"/>
+                                        <field name="esd_payment_date" string="ESD Date"/>
+                                        <field name="esd_amount" string="ESD Amount"/>
+                                        <field name="esd_paid_amount" string="Paid"/>
+                                        <field name="notes" string="Remarks"/>
+                                        <field name="currency_id" invisible="1"/>
+                                    </tree>
+                                </field>
+                                <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                            </page>
+                            <page string="Processflow Table" name="cpabooks_task_processflow_page"
+                                  attrs="{'invisible': [('id', '=', False)]}">
+                                <button name="action_erp_pf_create_pending_steps" type="object"
+                                        string="Revise Pending Steps" class="oe_highlight"/>
+                                <button name="action_erp_pf_create_all_pending" type="object"
+                                        string="All at Once" class="btn-secondary"
+                                        confirm="Run all pending processflow steps? This can confirm a quotation, create and post invoices, and register payments automatically."/>
+                                <field name="erp_processflow_html" widget="erp_readonly_html"
+                                       nolabel="1" readonly="1"/>
+                            </page>
+                            <page string="Activities" name="cpabooks_task_activities_page">
+                                <field name="erp_auto_activity_summary_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                            </page>
+                            <page string="Doc Log" name="cpabooks_task_documents_page">
+                                <group>
+                                    <field name="linked_cpt_ids" widget="many2many_tags" string="Linked CPTs"
+                                           readonly="1" force_save="1" options="{'no_create_edit': True}"/>
+                                </group>
+                                <field name="erp_document_line_ids" nolabel="1" widget="erp_task_doc_log_lines"
+                                       context="{'default_task_id': id}">
+                                    <tree editable="bottom" string="Doc Log" class="o_erp_task_doc_log_tree"
+                                          create="true" delete="true">
+                                        <field name="sequence" invisible="1"/>
+                                        <field name="doc_sr" readonly="1" string="Doc Sr"/>
+                                        <field name="name" string="Doc Name"/>
+                                        <field name="attach_doc"
+                                               string="Attach Doc"
+                                               widget="erp_task_doc_clip_attach"
+                                               options="{'size': [48, 36]}"
+                                               filename="attach_doc_filename"/>
+                                        <field name="attach_doc_filename" string="File Name" readonly="1" force_save="1"/>
+                                        <field name="screenshot_log"
+                                               string="Screenshot"
+                                               widget="erp_task_doc_screenshot"
+                                               placeholder="Write text or paste text/image..."/>
+                                        <field name="note" string="Remarks"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="VAT Filled Documents" name="cpabooks_task_vat_filed_documents"
+                                  attrs="{'invisible': [('erp_scope_is_vat_filing', '=', False)]}">
+                                <field name="erp_vat_filed_document_ids" nolabel="1"
+                                       context="{'default_task_id': id, 'default_doc_kind': 'vat'}">
+                                    <tree editable="bottom" string="VAT Filled Documents" create="true" delete="true">
+                                        <field name="doc_kind" invisible="1"/>
+                                        <field name="doc_sr" readonly="1" string="Sr"/>
+                                        <field name="name" string="Document"/>
+                                        <field name="attach_doc_filename" invisible="1"/>
+                                        <field name="attach_doc" string="File" widget="binary" filename="attach_doc_filename"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="CT Filed Document" name="cpabooks_task_ct_filed_documents"
+                                  attrs="{'invisible': [('erp_ct_is_filing', '=', False)]}">
+                                <field name="erp_ct_filed_document_ids" nolabel="1"
+                                       context="{'default_task_id': id, 'default_doc_kind': 'ct'}">
+                                    <tree editable="bottom" string="CT Filed Document" create="true" delete="true">
+                                        <field name="doc_kind" invisible="1"/>
+                                        <field name="doc_sr" readonly="1" string="Sr"/>
+                                        <field name="name" string="Document"/>
+                                        <field name="attach_doc_filename" invisible="1"/>
+                                        <field name="attach_doc" string="File" widget="binary" filename="attach_doc_filename"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Other Information" name="cpabooks_task_other_information">
+                                <div class="o_cpabooks_unified_cards row o_cpabooks_other_info">
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="o_cpabooks_ucard">
+                                            <div class="o_cpabooks_ucard_head">Responsibility</div>
+                                            <group col="1" class="o_cpabooks_ucard_body">
+                                                <field name="erp_task_crm_id" string="CRM"
+                                                       options="{'no_create': True}"/>
+                                                <field name="erp_process_by_id" string="Process by"
+                                                       options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="erp_checked_by_id" string="Check by"
+                                                       options="{'no_create': True, 'no_open': True}"/>
+                                                <field name="erp_approved_by_id" string="Approve by"
+                                                       options="{'no_create': True, 'no_open': True}"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="o_cpabooks_ucard">
+                                            <div class="o_cpabooks_ucard_head">Schedule</div>
+                                            <group col="1" class="o_cpabooks_ucard_body">
+                                                <field name="date_start" string="Planned start"/>
+                                                <field name="erp_schedule_duration_days" string="Duration (days)" readonly="1"/>
+                                                <field name="erp_schedule_duration_formula" string="Formula" readonly="1"/>
+                                                <field name="contract_repeat_count" string="Repeat"
+                                                       help="Times Cont. Amount is placed in Budget CY, starting from Due Date. 1–12. CT Filing = 1, VAT Filing = 4."/>
+                                                <field name="actual_service_hours" string="Time Spent" widget="float_time" readonly="1"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="o_cpabooks_ucard">
+                                            <div class="o_cpabooks_ucard_head">Frequency &amp; Stagger</div>
+                                            <group col="1" class="o_cpabooks_ucard_body">
+                                                <field name="stagger_type" string="Serv Freq / Stagger"/>
+                                                <field name="frequency_id" string="Freq"/>
+                                                <field name="erp_task_stagger_coverage" string="Coverage Months" readonly="1"/>
+                                                <field name="erp_task_stagger_bill_months" string="Budget Bill Months" readonly="1"/>
+                                                <field name="cpabooks_shell_contract_renewal" string="Cont. renewal"/>
+                                                <field name="auto_generate_activities" string="Auto-generate activities"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="o_cpabooks_unified_cards row o_cpabooks_other_info">
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="o_cpabooks_ucard">
+                                            <div class="o_cpabooks_ucard_head">Task Reference</div>
+                                            <group col="1" class="o_cpabooks_ucard_body">
+                                                <label for="task_seq" string="TID"/>
+                                                <div class="o_row">
+                                                    <field name="task_seq" nolabel="1" readonly="1" class="oe_inline"/>
+                                                    <button name="action_regenerate_task_tid" type="object" string="Reload TID" class="btn-link oe_inline"/>
+                                                </div>
+                                                <field name="parent_id" string="Parent Task" options="{'no_create': True}"/>
+                                                <field name="erp_task_open_state" string="Task IA"/>
+                                                <field name="is_group"/>
+                                            </group>
+                                        </div>
+                                    </div>
+                                    <div class="col-lg-4 col-md-6">
+                                        <div class="o_cpabooks_ucard">
+                                            <div class="o_cpabooks_ucard_head">Contract</div>
+                                            <group col="1" class="o_cpabooks_ucard_body">
+                                                <label for="service_contract_id" string="Register"/>
+                                                <div class="o_row">
+                                                    <field name="service_contract_id" nolabel="1"
+                                                           readonly="1" force_save="1" options="{'no_create': True}"/>
+                                                    <button name="action_open_service_contract" type="object"
+                                                            string="Open" class="btn-link oe_inline"
+                                                            attrs="{'invisible': [('service_contract_id', '=', False)]}"/>
+                                                </div>
+                                                <field name="linked_cpt_ids" widget="many2many_tags" string="All CPTs" readonly="1" force_save="1" options="{'no_create_edit': True}"/>
+                                                <label for="cpabooks_shell_cont_order_count" string="Contract orders"/>
+                                                <div class="o_row">
+                                                    <field name="cpabooks_shell_cont_order_count" nolabel="1" readonly="1" class="oe_inline"/>
+                                                    <button name="action_cpabooks_shell_open_cont_orders" type="object"
+                                                            string="Open" class="btn-link oe_inline"/>
+                                                </div>
+                                                <label for="cpabooks_shell_activity_count" string="Activities"/>
+                                                <div class="o_row">
+                                                    <field name="cpabooks_shell_activity_count" nolabel="1" readonly="1" class="oe_inline"/>
+                                                    <button name="action_cpabooks_shell_open_l5_activity" type="object"
+                                                            string="Open" class="btn-link oe_inline"/>
+                                                </div>
+                                            </group>
+                                        </div>
+                                    </div>
+                                </div>
+                                <field name="erp_task_stagger_info_html" widget="html" nolabel="1" readonly="1"/>
+                            </page>
+                            <page string="Stagger Matrix" name="cpabooks_task_stagger_matrix_page">
+                                <field name="erp_task_stagger_matrix_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                            </page>
+                            <!-- FTA Checklist split: Checklist VTR / CTR / VTF, on every task (Abdus 2026-12-04) -->
+                            <page string="Checklist VTR" name="cpabooks_task_checklist_vtr_page">
+                                <div class="d-flex align-items-center" style="gap:12px;margin-bottom:6px;">
+                                    <label for="checklist_vtr_progress" string="Progress" class="mb-0 font-weight-bold"/>
+                                    <field name="checklist_vtr_progress" widget="progressbar" readonly="1" nolabel="1"/>
+                                    <button name="action_load_checklist_template" type="object" string="Reset VTR"
+                                            class="btn-secondary btn-sm" context="{'checklist_kind': 'vtr'}"
+                                            attrs="{'invisible': [('id', '=', False)]}"
+                                            title="Remove every line of this tab and load the standard VTR items again"/>
+                                </div>
+                                <field name="registration_vtr_line_ids" nolabel="1" context="{'default_task_id': id, 'default_checklist_kind': 'vtr'}">
+                                    <tree editable="bottom" string="Checklist VTR" class="o_erp_registration_checklist_tree"
+                                          create="true" delete="true">
+                                        <field name="sequence" widget="handle" string="Sr."/>
+                                        <field name="checklist_kind" invisible="1"/>
+                                        <field name="name" string="Document / Actions"/>
+                                        <field name="weight_percent" string="%" sum="TOTAL"/>
+                                        <field name="is_received" string="Received / Done"/>
+                                        <button name="action_open_attachments" type="object" icon="fa-paperclip" string=""/>
+                                        <field name="attachment_count" string="Files" readonly="1"/>
+                                        <field name="time_minutes" string="TiM"/>
+                                        <field name="note"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Checklist CTR" name="cpabooks_task_checklist_ctr_page">
+                                <div class="d-flex align-items-center" style="gap:12px;margin-bottom:6px;">
+                                    <label for="checklist_ctr_progress" string="Progress" class="mb-0 font-weight-bold"/>
+                                    <field name="checklist_ctr_progress" widget="progressbar" readonly="1" nolabel="1"/>
+                                    <button name="action_load_checklist_template" type="object" string="Reset CTR"
+                                            class="btn-secondary btn-sm" context="{'checklist_kind': 'ctr'}"
+                                            attrs="{'invisible': [('id', '=', False)]}"
+                                            title="Remove every line of this tab and load the standard CTR items again"/>
+                                </div>
+                                <field name="registration_ctr_line_ids" nolabel="1" context="{'default_task_id': id, 'default_checklist_kind': 'ctr'}">
+                                    <tree editable="bottom" string="Checklist CTR" class="o_erp_registration_checklist_tree"
+                                          create="true" delete="true">
+                                        <field name="sequence" widget="handle" string="Sr."/>
+                                        <field name="checklist_kind" invisible="1"/>
+                                        <field name="name" string="Document / Actions"/>
+                                        <field name="weight_percent" string="%" sum="TOTAL"/>
+                                        <field name="is_received" string="Received / Done"/>
+                                        <button name="action_open_attachments" type="object" icon="fa-paperclip" string=""/>
+                                        <field name="attachment_count" string="Files" readonly="1"/>
+                                        <field name="time_minutes" string="TiM"/>
+                                        <field name="note"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Checklist VTF" name="cpabooks_task_checklist_vtf_page">
+                                <div class="d-flex align-items-center" style="gap:12px;margin-bottom:6px;">
+                                    <label for="checklist_vtf_progress" string="Progress" class="mb-0 font-weight-bold"/>
+                                    <field name="checklist_vtf_progress" widget="progressbar" readonly="1" nolabel="1"/>
+                                    <button name="action_load_checklist_template" type="object" string="Reset VTF"
+                                            class="btn-secondary btn-sm" context="{'checklist_kind': 'vtf'}"
+                                            attrs="{'invisible': [('id', '=', False)]}"
+                                            title="Remove every line of this tab and load the standard VTF items again"/>
+                                </div>
+                                <field name="registration_vtf_line_ids" nolabel="1" context="{'default_task_id': id, 'default_checklist_kind': 'vtf'}">
+                                    <tree editable="bottom" string="Checklist VTF" class="o_erp_registration_checklist_tree"
+                                          create="true" delete="true">
+                                        <field name="sequence" widget="handle" string="Sr."/>
+                                        <field name="checklist_kind" invisible="1"/>
+                                        <field name="name" string="Document / Actions"/>
+                                        <field name="weight_percent" string="%" sum="TOTAL"/>
+                                        <field name="is_received" string="Received / Done"/>
+                                        <button name="action_open_attachments" type="object" icon="fa-paperclip" string=""/>
+                                        <field name="attachment_count" string="Files" readonly="1"/>
+                                        <field name="time_minutes" string="TiM"/>
+                                        <field name="note"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_cpabooks_other_information_page" model="ir.ui.view">
+        <field name="name">project.task.form.cpabooks.other.information.page</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">125</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Other Information" name="cpabooks_task_other_information">
+                    <field name="erp_task_stagger_info_html" widget="html" nolabel="1" readonly="1"/>
+                    <group col="2">
+                        <group col="1">
+                            <label for="task_seq" string="TID"/>
+                            <div class="o_row">
+                                <field name="task_seq" nolabel="1" readonly="1" class="oe_inline"/>
+                                <button name="action_regenerate_task_tid" type="object" string="Reload TID" class="btn-link oe_inline"/>
+                            </div>
+                            <field name="service_contract_id" string="Primary CPT" readonly="1" force_save="1" options="{'no_create': True}"/>
+                            <field name="linked_cpt_ids" widget="many2many_tags" string="All CPTs" readonly="1" force_save="1" options="{'no_create_edit': True}"/>
+                            <button name="action_open_service_contract" type="object" string="Open primary CPT" class="btn-link" attrs="{'invisible': [('service_contract_id', '=', False)]}"/>
+                        </group>
+                        <group col="1">
+                            <field name="stagger_type" string="Serv Freq / Stagger"/>
+                            <field name="erp_task_stagger_coverage" string="Coverage Months" readonly="1"/>
+                            <field name="erp_task_stagger_bill_months" string="Budget Bill Months" readonly="1"/>
+                            <field name="erp_task_open_state" string="Task IA"/>
+                            <field name="is_group"/>
+                            <field name="parent_id" string="Parent task"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="frequency_id" string="Freq"/>
+                            <field name="remarks" string="Next Action"/>
+                            <field name="last_action" string="Last Action"/>
+                            <field name="date_start" string="Planned start"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Hide legacy title + main field block below smart buttons (fields live in unified shell above). -->
+    <record id="view_project_task_form_cpabooks_unified_shell_hide_legacy_sheet" model="ir.ui.view">
+        <field name="name">project.task.form.cpabooks.unified.shell.hide.legacy.sheet</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_form_cpabooks_unified_shell"/>
+        <field name="priority">120</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[contains(@class, 'oe_title')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/div[@name='button_box']/following::group[not(ancestor::notebook)][1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Task form: shell-only — hide notebook tabs (Description, Timesheets, etc.). -->
+    <record id="view_project_task_form_cpabooks_unified_shell_hide_notebook" model="ir.ui.view">
+        <field name="name">project.task.form.cpabooks.unified.shell.hide.notebook</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">2900</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_timesheet_est_actual_hrs" model="ir.ui.view">
+        <field name="name">project.task.form.timesheet.est.actual.hrs</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">5000</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='timesheet_ids']/tree/field[@name='unit_amount']" position="before">
+                <field name="plan_time" string="Est. Hrs" widget="float_time"/>
+            </xpath>
+            <xpath expr="//field[@name='timesheet_ids']/tree/field[@name='unit_amount']" position="attributes">
+                <attribute name="string">Actual Hrs</attribute>
+                <attribute name="widget">float_time</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- project.project: hide legacy title only (layout has no stable pre-notebook group xpath across editions). -->
+    <record id="view_project_project_form_cpabooks_unified_shell_hide_legacy_sheet" model="ir.ui.view">
+        <field name="name">project.project.form.cpabooks.unified.shell.hide.legacy.sheet</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_project_form_cpabooks_unified_shell"/>
+        <field name="priority">120</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[contains(@class, 'oe_title')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Project form: hide Share header and legacy stat ribbon gap. -->
+    <record id="view_project_project_form_cpabooks_hide_header" model="ir.ui.view">
+        <field name="name">project.project.form.cpabooks.hide.header</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="priority">400</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/widget[@name='web_ribbon']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Project form: shell-only — hide notebook tabs below unified cards. -->
+    <record id="view_project_project_form_cpabooks_unified_shell_hide_notebook" model="ir.ui.view">
+        <field name="name">project.project.form.cpabooks.unified.shell.hide.notebook</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="priority">2900</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="project.action_view_task" model="ir.actions.act_window">
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="co_erp_tally.view_project_task_tree_erp_service_column_cleanup"/>
+        <field name="views" eval="[(ref('co_erp_tally.view_project_task_tree_erp_service_column_cleanup'), 'tree'), (ref('co_erp_tally.view_project_task_form_cpabooks_unified_shell'), 'form')]"/>
+    </record>
+
+    <record id="project.action_view_all_task" model="ir.actions.act_window">
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="co_erp_tally.view_project_task_tree_erp_service_column_cleanup"/>
+        <field name="views" eval="[(ref('co_erp_tally.view_project_task_tree_erp_service_column_cleanup'), 'tree'), (ref('co_erp_tally.view_project_task_form_cpabooks_unified_shell'), 'form')]"/>
+    </record>
+
+</odoo>

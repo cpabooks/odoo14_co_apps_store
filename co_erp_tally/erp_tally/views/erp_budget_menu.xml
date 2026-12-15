@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Menus live on co_erp_tally. Glue only patches the form when Tally is present. -->
+    <function model="erp.service.sidebar.menu" name="ensure_default_sidebar_menus"/>
+</odoo>

@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_erp_processflow" model="ir.ui.view">
+        <field name="name">sale.order.form.erp.processflow</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="55"/>
+        <field name="arch" type="xml">
+            <data>
+                <xpath expr="//page[@name='payment_plan']" position="after">
+                    <page string="Processflow Table" name="erp_sale_processflow">
+                        <group>
+                            <button name="action_erp_so_open_processflow_wizard"
+                                    type="object"
+                                    string="Revise Pending Steps"
+                                    class="oe_highlight"/>
+                        </group>
+                        <field name="erp_processflow_html" widget="erp_readonly_html" colspan="2" nolabel="1"/>
+                    </page>
+                </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="view_erp_sale_processflow_wizard_form" model="ir.ui.view">
+        <field name="name">erp.sale.processflow.wizard.form</field>
+        <field name="model">erp.sale.processflow.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Revise Pending Steps">
+                <!-- Step back + title left-aligned -->
+                <div style="width:100%;text-align:left;margin:0 0 12px 0;display:flex;align-items:center;gap:10px;justify-content:flex-start;">
+                    <button name="action_step_back" type="object" string="← Step back" class="btn-secondary"/>
+                    <field name="step_title" readonly="1" nolabel="1"
+                            style="font-weight:700;font-size:16px;"/>
+                    <field name="step_hint" readonly="1" class="text-muted" nolabel="1"
+                            attrs="{'invisible': [('step_key', 'in', ['cpt', 'cont_order'])]}"/>
+                </div>
+
+                <field name="step_key" invisible="1"/>
+                <field name="sale_order_id" invisible="1"/>
+                <field name="crm_lead_id" invisible="1"/>
+                <field name="task_id" invisible="1"/>
+                <field name="cpt_id" invisible="1"/>
+                <field name="cont_order_id" invisible="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="one_time_job" invisible="1"/>
+                <field name="is_last_step" invisible="1"/>
+
+                <group>
+                    <group>
+                        <field name="crm_name" string="CRM Name" placeholder="CRM / opportunity name"
+                                attrs="{'invisible': [('step_key', '!=', 'crm')]}"/>
+                        <field name="project_name" string="Project Name" placeholder="Project name"
+                                attrs="{'invisible': [('step_key', '!=', 'project')]}"/>
+                        <field name="task_name" string="Task Name" placeholder="Task name"
+                                attrs="{'invisible': [('step_key', '!=', 'task')]}"/>
+                        <field name="task_amount" string="Task Amount (AED)" readonly="1"
+                                attrs="{'invisible': [('step_key', '!=', 'task')]}"/>
+                        <field name="task_partner_id" string="Partner Name" readonly="1"
+                                options="{'no_open': True, 'no_create': True}"
+                                style="text-align:left;"
+                                attrs="{'invisible': [('step_key', '!=', 'task')]}"/>
+                        <field name="task_partners_partner_id" string="Partner's Partner Name"
+                                options="{'no_open': True, 'no_quick_create': False, 'no_create_edit': False}"
+                                style="text-align:left;"
+                                attrs="{'invisible': [('step_key', '!=', 'task')]}"/>
+                        <field name="ref_name" string="CPT Name" readonly="1"
+                                attrs="{'invisible': [('step_key', '!=', 'cpt')]}"/>
+                        <field name="ref_name" string="Cont. Order Number" readonly="1"
+                                attrs="{'invisible': [('step_key', '!=', 'cont_order')]}"/>
+                        <field name="ref_name" string="Name" readonly="1"
+                                attrs="{'invisible': [('step_key', 'not in', ['invoice', 'payment'])]}"/>
+                        <field name="amount" string="Amount (AED)"
+                                attrs="{'invisible': [('step_key', 'not in', ['cpt', 'cont_order', 'invoice', 'payment'])]}"/>
+                        <field name="period_start" string="Start Date"
+                                attrs="{'invisible': [('step_key', '!=', 'cpt')]}"/>
+                        <field name="period_end" string="End Date"
+                                attrs="{'invisible': [('step_key', '!=', 'cpt')]}"/>
+                        <field name="assignee_user_id" string="Assign To" invisible="1"/>
+                        <field name="billing_scope_id" string="Scope" options="{'no_create_edit': False}"
+                                attrs="{'invisible': [('step_key', '!=', 'task')]}"/>
+                        <field name="invoice_frequency"
+                                attrs="{'invisible': [('step_key', '!=', 'task')]}"/>
+                        <field name="step_date" string="Due Date"
+                                attrs="{'invisible': [('step_key', 'not in', ['task', 'cont_order'])]}"/>
+                        <field name="step_date" string="Invoice Date"
+                                attrs="{'invisible': [('step_key', '!=', 'invoice')]}"/>
+                        <field name="step_date" string="Payment Date"
+                                attrs="{'invisible': [('step_key', '!=', 'payment')]}"/>
+                        <field name="payment_plan_amount" string="Payment Plan"
+                                attrs="{'invisible': ['|', ('sale_order_id', '=', False), ('step_key', 'not in', ['crm', 'task', 'cpt', 'cont_order', 'invoice', 'payment'])]}"/>
+                    </group>
+                </group>
+
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                    <button name="action_save_and_next" type="object" string="Save &amp; Next" class="btn-primary"
+                            attrs="{'invisible': [('is_last_step', '=', True)]}"/>
+                    <button name="action_save_and_close" type="object" string="Save &amp; Close" class="btn-primary"/>
+                    <button name="action_skip_step" type="object" string="Skip and Next" class="btn-secondary"
+                            attrs="{'invisible': [('is_last_step', '=', True)]}"/>
+                    <button name="action_step_back" type="object" string="← Back" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_move_form_inherit_erp_processflow" model="ir.ui.view">
+        <field name="name">account.move.form.erp.processflow</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="co_erp_tally.view_move_form_inherit_payment_plan"/>
+        <field name="priority" eval="60"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='payment_plan']" position="after">
+                <page string="Processflow Table" name="erp_invoice_processflow"
+                      attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund'))]}">
+                    <group>
+                        <button name="action_erp_open_processflow_wizard"
+                                type="object"
+                                string="Revise Pending Steps"
+                                class="oe_highlight"/>
+                    </group>
+                    <field name="erp_processflow_html" widget="erp_readonly_html" colspan="2" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="cont_order_form_inherit_erp_processflow" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.cont.order.form.erp.processflow</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_cpt_cont_order_form_view"/>
+        <field name="priority" eval="60"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='cpt_cont_order_payment_plan']" position="after">
+                <page string="Processflow Table" name="cpt_cont_order_processflow">
+                    <field name="erp_processflow_html" widget="erp_readonly_html" colspan="2" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_form_inherit_erp_processflow" model="ir.ui.view">
+        <field name="name">crm.lead.form.erp.processflow</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="co_erp_tally.crm_lead_view_form_inherit_payment_plan"/>
+        <field name="priority" eval="60"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='payment_plan']" position="after">
+                <page string="Processflow Table" name="erp_crm_processflow">
+                    <group>
+                        <button name="action_erp_open_processflow_wizard"
+                                type="object"
+                                string="Revise Pending Steps"
+                                class="oe_highlight"/>
+                    </group>
+                    <field name="erp_processflow_html" widget="erp_readonly_html" colspan="2" nolabel="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_lead_form_erp_scope_visible" model="ir.ui.view">
+        <field name="name">crm.lead.form.erp.scope.visible</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="priority" eval="95"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[1]" position="inside">
+                <field name="erp_service_scope_id" string="Scope" options="{'no_create_edit': False}"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

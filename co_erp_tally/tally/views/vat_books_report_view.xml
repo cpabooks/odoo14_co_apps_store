@@ -1,0 +1,476 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="vat_report_books_tree_view" model="ir.ui.view">
+            <field name="name">vat.report.books.node.tree.view</field>
+            <field name="model">vat.report.books.node</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="name"/>
+                    <field name="date_start" optional="show"/>
+                    <field name="date_end" optional="show"/>
+                    <field name="company_id" optional="show"/>
+                    <field name="stagger_type" optional="show"/>
+                    <field name="sales" sum="Total"/>
+                    <field name="sale_tax" sum="Total"/>
+                    <field name="purchase" sum="Total"/>
+                    <field name="purchase_tax" sum="Total"/>
+                    <field name="net_vat_position" sum="Total"/>
+                    <field name="level_type" invisible="1"/>
+                    <field name="parent_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="vat_report_books_detail_tree_view" model="ir.ui.view">
+            <field name="name">vat.report.books.detail.tree.view</field>
+            <field name="model">vat.report.books.detail</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="sequence"/>
+                    <field name="move_date"/>
+                    <field name="move_id"/>
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="move_type"/>
+                    <field name="sales" sum="Total"/>
+                    <field name="sale_tax" sum="Total"/>
+                    <field name="purchase" sum="Total"/>
+                    <field name="purchase_tax" sum="Total"/>
+                    <field name="net_vat_position" sum="Total"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="vat_report_books_form_view" model="ir.ui.view">
+            <field name="name">vat.report.books.node.form.view</field>
+            <field name="model">vat.report.books.node</field>
+            <field name="arch" type="xml">
+                <form create="false" edit="true" delete="false">
+                    <sheet>
+                        <div class="oe_title">
+                            <span class="o_form_label">VAT Reports - Books</span>
+                            <h1><field name="name"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="level_type" readonly="1"/>
+                                <field name="year" readonly="1"/>
+                                <field name="quarter" readonly="1"/>
+                                <field name="company_id" readonly="1" attrs="{'invisible': [('company_id', '=', False)]}"/>
+                                <field name="source_report_id" invisible="1"/>
+                                <field name="source_year_id" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="stagger_type" attrs="{'invisible': [('level_type', '!=', 'company')]}"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="sales"/>
+                                <field name="sale_tax"/>
+                            </group>
+                            <group>
+                                <field name="purchase"/>
+                                <field name="purchase_tax"/>
+                            </group>
+                            <group>
+                                <field name="net_vat_position"/>
+                            </group>
+                        </group>
+                        <group>
+                            <button name="action_view_sales_moves" string="Sales Entries" type="object" class="oe_link"/>
+                            <button name="action_view_purchase_moves" string="Purchase Entries" type="object" class="oe_link"/>
+                            <button name="action_view_vat_moves" string="All VAT Entries" type="object" class="oe_link"/>
+                            <button name="action_open_detail_lines" string="Open Detail Lines" type="object" class="oe_link"/>
+                        </group>
+                        <notebook>
+                            <page string="Children">
+                                <field name="child_ids" readonly="1" context="{'default_parent_id': active_id}">
+                                    <tree create="false" edit="false" delete="false">
+                                        <field name="name"/>
+                                        <field name="date_start"/>
+                                        <field name="date_end"/>
+                                        <field name="company_id" optional="show"/>
+                                        <field name="sales" sum="Total"/>
+                                        <field name="sale_tax" sum="Total"/>
+                                        <field name="purchase" sum="Total"/>
+                                        <field name="purchase_tax" sum="Total"/>
+                                        <field name="net_vat_position" sum="Total"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Details">
+                                <group>
+                                    <button name="action_open_detail_lines" string="Open Exportable Detail Lines" type="object" class="oe_link"/>
+                                </group>
+                                <field name="detail_ids" readonly="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_vat_summary_books_year" model="ir.actions.act_window">
+            <field name="name">VAT Reports - Books</field>
+            <field name="res_model">vat.report.books.node</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('level_type', '=', 'all_years')]</field>
+        </record>
+
+        <record id="action_vat_summary_books_open_server" model="ir.actions.server">
+            <field name="name">VAT Reports - Books</field>
+            <field name="model_id" ref="model_vat_report_books_node"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_open_report()</field>
+        </record>
+
+        <record id="vat_report_review_tree_view" model="ir.ui.view">
+            <field name="name">vat.report.review.node.tree.view</field>
+            <field name="model">vat.report.review.node</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="name"/>
+                    <field name="date_start" optional="show"/>
+                    <field name="date_end" optional="show"/>
+                    <field name="company_id" optional="show"/>
+                    <field name="stagger_type" optional="show"/>
+                    <field name="sales" sum="Total"/>
+                    <field name="sale_tax" sum="Total"/>
+                    <field name="purchase" sum="Total"/>
+                    <field name="purchase_tax" sum="Total"/>
+                    <field name="net_vat_position" sum="Total"/>
+                    <field name="level_type" invisible="1"/>
+                    <field name="parent_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="vat_report_review_detail_tree_view" model="ir.ui.view">
+            <field name="name">vat.report.review.detail.tree.view</field>
+            <field name="model">vat.report.review.detail</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="sequence"/>
+                    <field name="move_date"/>
+                    <field name="move_id"/>
+                    <field name="name"/>
+                    <field name="partner_id"/>
+                    <field name="move_type"/>
+                    <field name="review_reason"/>
+                    <field name="sales" sum="Total"/>
+                    <field name="sale_tax" sum="Total"/>
+                    <field name="purchase" sum="Total"/>
+                    <field name="purchase_tax" sum="Total"/>
+                    <field name="net_vat_position" sum="Total"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="vat_report_review_form_view" model="ir.ui.view">
+            <field name="name">vat.report.review.node.form.view</field>
+            <field name="model">vat.report.review.node</field>
+            <field name="arch" type="xml">
+                <form create="false" edit="true" delete="false">
+                    <sheet>
+                        <div class="oe_title">
+                            <span class="o_form_label">VAT Reports - Review</span>
+                            <h1><field name="name"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="level_type" readonly="1"/>
+                                <field name="year" readonly="1"/>
+                                <field name="quarter" readonly="1"/>
+                                <field name="company_id" readonly="1" attrs="{'invisible': [('company_id', '=', False)]}"/>
+                            </group>
+                            <group>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                                <field name="stagger_type" attrs="{'invisible': [('level_type', '!=', 'company')]}"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="sales"/>
+                                <field name="sale_tax"/>
+                            </group>
+                            <group>
+                                <field name="purchase"/>
+                                <field name="purchase_tax"/>
+                            </group>
+                            <group>
+                                <field name="net_vat_position"/>
+                            </group>
+                        </group>
+                        <group>
+                            <button name="action_view_sales_moves" string="Sales Entries" type="object" class="oe_link"/>
+                            <button name="action_view_purchase_moves" string="Purchase Entries" type="object" class="oe_link"/>
+                            <button name="action_view_vat_moves" string="All VAT Entries" type="object" class="oe_link"/>
+                            <button name="action_open_detail_lines" string="Open Detail Lines" type="object" class="oe_link"/>
+                        </group>
+                        <notebook>
+                            <page string="Children">
+                                <field name="child_ids" readonly="1" context="{'default_parent_id': active_id}">
+                                    <tree create="false" edit="false" delete="false">
+                                        <field name="name"/>
+                                        <field name="date_start"/>
+                                        <field name="date_end"/>
+                                        <field name="company_id" optional="show"/>
+                                        <field name="sales" sum="Total"/>
+                                        <field name="sale_tax" sum="Total"/>
+                                        <field name="purchase" sum="Total"/>
+                                        <field name="purchase_tax" sum="Total"/>
+                                        <field name="net_vat_position" sum="Total"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Details">
+                                <group>
+                                    <button name="action_open_detail_lines" string="Open Exportable Detail Lines" type="object" class="oe_link"/>
+                                </group>
+                                <field name="detail_ids" readonly="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_vat_summary_review_year" model="ir.actions.act_window">
+            <field name="name">VAT Reports - Review</field>
+            <field name="res_model">vat.report.review.node</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('level_type', '=', 'all_years')]</field>
+        </record>
+
+        <record id="action_vat_summary_review_open_server" model="ir.actions.server">
+            <field name="name">VAT Reports - Review</field>
+            <field name="model_id" ref="model_vat_report_review_node"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_open_report()</field>
+        </record>
+
+        <record id="vat_report_fta_tree_view" model="ir.ui.view">
+            <field name="name">vat.report.fta.node.tree.view</field>
+            <field name="model">vat.report.fta.node</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="name"/>
+                    <field name="date_start" optional="show"/>
+                    <field name="date_end" optional="show"/>
+                    <field name="company_id" optional="show"/>
+                    <field name="stagger_type" optional="show"/>
+                    <field name="sales" sum="Total"/>
+                    <field name="sale_tax" sum="Total"/>
+                    <field name="purchase" sum="Total"/>
+                    <field name="purchase_tax" sum="Total"/>
+                    <field name="net_vat_position" sum="Total"/>
+                    <field name="level_type" invisible="1"/>
+                    <field name="parent_id" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="vat_report_fta_detail_tree_view" model="ir.ui.view">
+            <field name="name">vat.report.fta.detail.tree.view</field>
+            <field name="model">vat.report.fta.detail</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="sequence"/>
+                    <field name="name"/>
+                    <field name="company_id"/>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                    <field name="sales" sum="Total"/>
+                    <field name="sale_tax" sum="Total"/>
+                    <field name="purchase" sum="Total"/>
+                    <field name="purchase_tax" sum="Total"/>
+                    <field name="net_vat_position" sum="Total"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_vat_reports_fta_reset_stagger" model="ir.actions.server">
+            <field name="name">Reset Stagger</field>
+            <field name="model_id" ref="model_vat_report_fta_node"/>
+            <field name="state">code</field>
+            <field name="code">model.sudo()._rebuild_tree()
+action = model.action_open_report()</field>
+        </record>
+
+        <record id="action_vat_reports_fta_load_format" model="ir.actions.server">
+            <field name="name">Load Data Format for FTA</field>
+            <field name="model_id" ref="model_vat_report_fta_node"/>
+            <field name="state">code</field>
+            <field name="code">model.sudo()._ensure_tree_ready()
+action = model.action_open_report()</field>
+        </record>
+
+        <record id="action_vat_reports_fta_edit_mode" model="ir.actions.server">
+            <field name="name">Edit FTA Entries</field>
+            <field name="model_id" ref="model_vat_report_fta_node"/>
+            <field name="state">code</field>
+            <field name="code">action = {
+    'name': records[:1].name if records else 'VAT Reports - FTA',
+    'type': 'ir.actions.act_window',
+    'res_model': 'vat.report.fta.node',
+    'view_mode': 'form',
+    'res_id': records[:1].id if records else False,
+    'target': 'current',
+    'context': {'form_view_initial_mode': 'edit'},
+} if records else False</field>
+        </record>
+
+        <record id="vat_report_fta_form_view" model="ir.ui.view">
+            <field name="name">vat.report.fta.node.form.view</field>
+            <field name="model">vat.report.fta.node</field>
+            <field name="arch" type="xml">
+                <form create="false" edit="true" delete="false">
+                    <sheet>
+                        <div class="oe_title">
+                            <span class="o_form_label">VAT Reports - FTA</span>
+                            <h1><field name="name" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="level_type" readonly="1"/>
+                                <field name="year" readonly="1"/>
+                                <field name="quarter" readonly="1"/>
+                                <field name="company_id" readonly="1" attrs="{'invisible': [('company_id', '=', False)]}"/>
+                                <field name="source_report_id" invisible="1"/>
+                                <field name="source_year_id" invisible="1"/>
+                            </group>
+                            <group>
+                                <field name="date_start" readonly="1"/>
+                                <field name="date_end" readonly="1"/>
+                                <field name="stagger_type" help="Company VAT stagger: changing it updates VAT Settings and moves every FTA quarter of this company to the new dates."/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="sales" readonly="1"/>
+                                <field name="sale_tax" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="purchase" readonly="1"/>
+                                <field name="purchase_tax" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="net_vat_position" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="fta_in_dialog" invisible="1"/>
+                            <button name="action_edit_fta_entries" string="Edit" type="object" class="oe_highlight" attrs="{'invisible': ['|', ('level_type', '=', 'all_years'), ('fta_in_dialog', '=', True)]}"/>
+                            <button name="action_open_detail_lines" string="Open Detail Lines" type="object" class="oe_link" attrs="{'invisible': [('level_type', '!=', 'quarter')]}"/>
+                        </group>
+                        <notebook>
+                            <page string="Children" attrs="{'invisible': [('level_type', '=', 'quarter')]}">
+                                <field name="child_ids" context="{'default_parent_id': active_id}">
+                                    <tree create="false" delete="false" editable="bottom">
+                                        <field name="name" readonly="1"/>
+                                        <field name="level_type" invisible="1"/>
+                                        <field name="date_start" readonly="1"/>
+                                        <field name="date_end" readonly="1"/>
+                                        <field name="stagger_type" optional="show"/>
+                                        <field name="sales" sum="Total" attrs="{'readonly': [('level_type', '!=', 'quarter')]}"/>
+                                        <field name="sale_tax" sum="Total" readonly="1"/>
+                                        <field name="purchase" sum="Total" attrs="{'readonly': [('level_type', '!=', 'quarter')]}"/>
+                                        <field name="purchase_tax" sum="Total" readonly="1"/>
+                                        <field name="net_vat_position" sum="Total" readonly="1"/>
+                                        <button name="action_edit_fta_entries" type="object" string="Open" icon="fa-external-link"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Details" attrs="{'invisible': [('level_type', '=', 'all_years')]}">
+                                <group>
+                                    <button name="action_open_detail_lines" string="Open Exportable Detail Lines" type="object" class="oe_link"/>
+                                </group>
+                                <field name="detail_ids" context="{'default_node_id': active_id}">
+                                    <tree editable="bottom" delete="true">
+                                        <field name="sequence"/>
+                                        <field name="name"/>
+                                        <field name="period_start"/>
+                                        <field name="period_end"/>
+                                        <field name="sales" sum="Total"/>
+                                        <field name="sale_tax" sum="Total" readonly="1"/>
+                                        <field name="purchase" sum="Total"/>
+                                        <field name="purchase_tax" sum="Total" readonly="1"/>
+                                        <field name="net_vat_position" sum="Total" readonly="1"/>
+                                    </tree>
+                                </field>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <footer invisible="not context.get('fta_dialog')">
+                        <button name="action_fta_dialog_save" string="Save" type="object" class="btn-primary"/>
+                        <button string="Discard" special="cancel" class="btn-secondary"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_vat_reports_fta" model="ir.actions.act_window">
+            <field name="name">VAT Reports - FTA</field>
+            <field name="res_model">vat.report.fta.node</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('level_type', '=', 'all_years')]</field>
+        </record>
+
+        <record id="action_vat_summary_fta_open_server" model="ir.actions.server">
+            <field name="name">VAT Reports - FTA</field>
+            <field name="model_id" ref="model_vat_report_fta_node"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_open_report()</field>
+        </record>
+
+        <menuitem id="menu_display_menu"
+                  name="Display Menu"
+                  action="action_trial_kanban"
+                  parent="menu_tally_root"
+                  sequence="20"/>
+
+        <menuitem id="menu_statutory_reports_root"
+                  name="Statutory Reports"
+                  parent="menu_display_menu"
+                  action="action_statutory_reports_menu"
+                  sequence="30"/>
+
+        <menuitem id="menu_vat_reports_root"
+                  name="VAT Reports"
+                  parent="menu_tally_root"
+                  action="action_vat_reports_menu"
+                  sequence="15"/>
+
+        <menuitem id="menu_vat_summary_books"
+                  name="VAT Reports - Books"
+                  parent="menu_vat_reports_root"
+                  action="action_vat_summary_books_open_server"
+                  sequence="10"/>
+
+        <menuitem id="menu_vat_summary_review"
+                  name="VAT Reports - Review"
+                  parent="menu_vat_reports_root"
+                  action="action_vat_summary_review_open_server"
+                  sequence="20"/>
+
+        <menuitem id="menu_vat_summary_fta"
+                  name="VAT Reports - FTA"
+                  parent="menu_vat_reports_root"
+                  action="action_vat_summary_fta_open_server"
+                  sequence="30"/>
+
+        <menuitem id="menu_vat_settings"
+                  name="VAT Settings"
+                  parent="menu_vat_reports_root"
+                  action="action_vat_report_setting"
+                  sequence="50"/>
+    </data>
+</odoo>

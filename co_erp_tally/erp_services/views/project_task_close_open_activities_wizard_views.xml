@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_task_close_open_activities_wizard_form" model="ir.ui.view">
+        <field name="name">project.task.close.open.activities.wizard.form</field>
+        <field name="model">project.task.close.open.activities.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Open activities still open">
+                <div class="alert alert-warning" role="alert" style="white-space: pre-wrap;">
+                    <field name="warning_message" nolabel="1" readonly="1"/>
+                </div>
+                <group>
+                    <field name="open_activity_count" readonly="1"/>
+                    <field name="stage_id" options="{'no_create': True, 'no_open': True}"/>
+                    <field name="task_ids" widget="many2many_tags" readonly="1" options="{'no_create': True}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm_close" type="object" string="Yes, change task status" class="btn-primary"/>
+                    <button name="action_keep_open" type="object" string="No, keep as is" class="btn-secondary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_project_task_close_open_activities_wizard" model="ir.actions.act_window">
+        <field name="name">Open activities still open</field>
+        <field name="res_model">project.task.close.open.activities.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="view_project_task_close_open_activities_wizard_form"/>
+    </record>
+</odoo>

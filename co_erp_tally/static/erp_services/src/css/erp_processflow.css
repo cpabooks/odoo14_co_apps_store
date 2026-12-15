@@ -1,0 +1,35 @@
+
+/* Active processflow step — color + blink */
+.o_erp_pf_row_active td {
+  background: #fff3cd !important;
+  animation: o_erp_pf_blink 1.2s ease-in-out infinite;
+}
+.o_erp_pf_wiz_active {
+  background: #fff3cd !important;
+  animation: o_erp_pf_blink 1.2s ease-in-out infinite;
+  font-weight: 600;
+}
+.o_erp_pf_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  line-height: 1.2;
+}
+.o_erp_pf_table th,
+.o_erp_pf_table td {
+  border: 1px solid #8d969e;
+  padding: 2px 4px;
+  vertical-align: middle;
+}
+.o_erp_pf_table th {
+  font-size: 10px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.o_erp_pf_title,
+.o_erp_pf_assign {
+  font-size: 12px;
+  font-weight: 600;
+  margin: 0 0 4px 0;
+}
+

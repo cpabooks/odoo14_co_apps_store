@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <function model="crm.lead" name="action_sync_existing_esd_to_linked_documents"/>
+        <function model="account.move" name="action_sync_existing_invoice_esd_dates"/>
+        <function model="erp.service.contract.line" name="action_sync_existing_contract_line_esd_dates"/>
+    </data>
+</odoo>

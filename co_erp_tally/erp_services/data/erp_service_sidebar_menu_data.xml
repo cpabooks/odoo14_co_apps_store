@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="erp_sidebar_activity_my" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">activity</field><field name="main_menu_label">Activity</field><field name="submenu_id" ref="erp_service_workspace_activity_my_menu"/><field name="submenu_label">My Activity</field><field name="sequence">10</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_activity_all" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">activity</field><field name="main_menu_label">Activity</field><field name="submenu_id" ref="erp_service_workspace_activity_all_menu"/><field name="submenu_label">All Activity</field><field name="sequence">20</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_activity_task" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">activity</field><field name="main_menu_label">Activity</field><field name="submenu_id" ref="erp_service_activity_menu"/><field name="submenu_label">Task Activities</field><field name="sequence">30</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_activity_done" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">activity</field><field name="main_menu_label">Activity</field><field name="submenu_id" ref="erp_service_workspace_activity_done_menu"/><field name="submenu_label">Done Activity</field><field name="sequence">40</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_activity_logs" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">activity</field><field name="main_menu_label">Activity</field><field name="submenu_id" ref="erp_service_activity_log_menu"/><field name="submenu_label">Activity Logs</field><field name="sequence">45</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_activity_bulk" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">activity</field><field name="main_menu_label">Activity</field><field name="submenu_id" ref="erp_service_bulk_activity_menu"/><field name="submenu_label">Generate Bulk Activities</field><field name="sequence">46</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_task_list" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">task</field><field name="main_menu_label">Task</field><field name="submenu_id" ref="erp_service_tasks_menu"/><field name="submenu_label">Task List</field><field name="sequence">50</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_task_in_progress" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">task</field><field name="main_menu_label">Task</field><field name="submenu_id" ref="erp_service_task_in_progress_menu"/><field name="submenu_label">Task in Progress</field><field name="sequence">51</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_task_backlog_scope" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">task</field><field name="main_menu_label">Task</field><field name="submenu_id" ref="erp_service_backlog_correct_scope_menu"/><field name="submenu_label">Backlog - Correct Scope</field><field name="sequence">52</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_project_all" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">project</field><field name="main_menu_label">Project</field><field name="submenu_id" ref="erp_service_workspace_projects_all_menu"/><field name="submenu_label">Projects</field><field name="sequence">60</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_project_overview" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">project</field><field name="main_menu_label">Project</field><field name="submenu_id" ref="erp_service_projects_menu"/><field name="submenu_label">Project Overview</field><field name="sequence">70</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_project_register" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">project</field><field name="main_menu_label">Project</field><field name="submenu_id" ref="erp_service_contracts_menu"/><field name="submenu_label">Project Register</field><field name="sequence">80</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_project_active" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">project</field><field name="main_menu_label">Project</field><field name="submenu_id" ref="erp_service_all_contracts_menu"/><field name="submenu_label">Active Projects</field><field name="sequence">90</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_project_closed" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">project</field><field name="main_menu_label">Project</field><field name="submenu_id" ref="erp_service_active_contracts_menu"/><field name="submenu_label">Closed Projects</field><field name="sequence">100</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_project_inactive" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">project</field><field name="main_menu_label">Project</field><field name="submenu_id" ref="erp_service_inactive_contracts_menu"/><field name="submenu_label">Inactive Projects</field><field name="sequence">110</field><field name="is_visible" eval="True"/>
+    </record>
+    <!-- CRM and Sales Quotation sidebar rows come from SIDEBAR_DEFAULTS via ensure_default_sidebar_menus();
+         do not define them here or upgrade fails with duplicate visible submenu_id. -->
+    <record id="erp_sidebar_contract_create" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_create_cpt_menu"/><field name="submenu_label">Create CPT</field><field name="sequence">125</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_contract_generate" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_generate_cpt_menu"/><field name="submenu_label">Generate CPT from Tasks</field><field name="sequence">135</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_contract_register" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_cpt_register_menu"/><field name="submenu_label">CPT Register</field><field name="sequence">145</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_contract_cont_order" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_cpt_cont_order_menu"/><field name="submenu_label">CPT - Cont Order</field><field name="sequence">147</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_contract_group" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_cpt_group_register_menu"/><field name="submenu_label">CPT Register - Group</field><field name="sequence">155</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_contract_global_billing" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_cpt_global_billing_menu"/><field name="submenu_label">CPT - Global Billing</field><field name="sequence">165</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_contract_billing_review" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_cpt_billing_review_menu"/><field name="submenu_label">CPT - Billing Review</field><field name="sequence">175</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_contract_billing_schedule" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_contract_register_open_menu"/><field name="submenu_label">Billing Schedule</field><field name="sequence">185</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_contract_monthly_billing" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_monthly_contract_table_menu"/><field name="submenu_label">Monthly Contract Table</field><field name="sequence">186</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_contract_monthly_unpaid" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">contract</field><field name="main_menu_label">Contract</field><field name="submenu_id" ref="erp_service_monthly_payment_pending_menu"/><field name="submenu_label">Monthly Payment Pending Table</field><field name="sequence">187</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_service_spt_register" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">service</field><field name="main_menu_label">Service / SPT</field><field name="submenu_id" ref="erp_service_spt_register_menu"/><field name="submenu_label">L1 SPT Register (Fixed Exp)</field><field name="sequence">190</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_service_spt_cont_order" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">service</field><field name="main_menu_label">Service / SPT</field><field name="submenu_id" ref="erp_service_spt_cont_order_menu"/><field name="submenu_label">L2 SPT Cont. Order (SPO)</field><field name="sequence">195</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_service_monthly_expenses" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">service</field><field name="main_menu_label">Service / SPT</field><field name="submenu_id" ref="erp_service_monthly_expenses_table_menu"/><field name="submenu_label">Monthly Expenses Table</field><field name="sequence">200</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_service_spt_generate" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">service</field><field name="main_menu_label">Service / SPT</field><field name="submenu_id" ref="erp_service_spt_generate_menu"/><field name="submenu_label">SPT - Generate Services</field><field name="sequence">210</field><field name="is_visible" eval="False"/>
+    </record>
+    <record id="erp_sidebar_service_spt_review" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">service</field><field name="main_menu_label">Service / SPT</field><field name="submenu_id" ref="erp_service_spt_review_menu"/><field name="submenu_label">SPT - Service Review</field><field name="sequence">220</field><field name="is_visible" eval="False"/>
+    </record>
+    <record id="erp_sidebar_service_spt_forecast" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">service</field><field name="main_menu_label">Service / SPT</field><field name="submenu_id" ref="erp_service_spt_forecast_menu"/><field name="submenu_label">SPT Forecast</field><field name="sequence">230</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_customer_customers" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">customer</field><field name="main_menu_label">Customer</field><field name="submenu_id" ref="erp_service_customers_menu"/><field name="submenu_label">Customers</field><field name="sequence">111</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_create_activity" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_create_vat_activity_menu"/><field name="submenu_label">Create Schedule Activity</field><field name="sequence">195</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_vat" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_vat_returns_menu"/><field name="submenu_label">VAT Returns</field><field name="sequence">200</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_ct_filing" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_ct_filing_menu"/><field name="submenu_label">CT Filing</field><field name="sequence">205</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_amc_billing" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_amc_schedule_menu"/><field name="submenu_label">Schedule for AMC Billing</field><field name="sequence">206</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_other_scopes" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_other_scopes_activities_menu"/><field name="submenu_label">Activities - Other Scopes</field><field name="sequence">207</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_cpt_summary" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_report_summary_menu"/><field name="submenu_label">CPT Summary</field><field name="sequence">210</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_billing" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_report_billing_menu"/><field name="submenu_label">Billing Schedule</field><field name="sequence">220</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_monthly_billing" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_report_monthly_contract_table_menu"/><field name="submenu_label">Monthly Contract Table</field><field name="sequence">230</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_monthly_unpaid" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_report_monthly_payment_pending_menu"/><field name="submenu_label">Monthly Payment Pending Table</field><field name="sequence">235</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_renewal" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_report_renewal_menu"/><field name="submenu_label">Renewal / Expiry Report</field><field name="sequence">230</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_reports_activity" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">reports</field><field name="main_menu_label">Reports</field><field name="submenu_id" ref="erp_service_report_activity_menu"/><field name="submenu_label">Activity Summary</field><field name="sequence">240</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_configuration_scope_policy" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">configuration</field><field name="main_menu_label">Settings</field><field name="submenu_id" ref="erp_service_configuration_scope_menu"/><field name="submenu_label">Scope Policy</field><field name="sequence">885</field><field name="is_visible" eval="True"/>
+    </record>
+    <record id="erp_sidebar_configuration_spt_expense_types" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">configuration</field><field name="main_menu_label">Settings</field><field name="submenu_id" ref="erp_service_expense_type_menu"/><field name="submenu_label">SPT Expense Types</field><field name="sequence">920</field><field name="is_visible" eval="True"/>
+    </record>
+    <!-- Approval Matrix is created by SIDEBAR_DEFAULTS. Do not insert it here or -u fails with a duplicate visible submenu. -->
+    <record id="erp_sidebar_budget_forecast" model="erp.service.sidebar.menu">
+        <field name="main_menu_key">budget</field><field name="main_menu_label">Budget</field><field name="submenu_id" ref="erp_service_forecast_menu"/><field name="submenu_label">Forecast</field><field name="sequence">0</field><field name="is_visible" eval="True"/>
+    </record>
+</odoo>

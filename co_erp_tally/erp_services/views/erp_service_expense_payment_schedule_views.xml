@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_expense_payment_schedule_kanban_view" model="ir.ui.view">
+        <field name="name">erp.service.expense.payment.schedule.kanban</field>
+        <field name="model">erp.service.expense.payment.schedule</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="board_column"
+                    class="o_kanban_small_column o_payment_followup_board o_expense_payment_schedule_board"
+                    create="false"
+                    records_draggable="0">
+                <field name="board_column"/>
+                <field name="partner_id"/>
+                <field name="name"/>
+                <field name="expense_type_id"/>
+                <field name="spt_id"/>
+                <field name="schedule_amount"/>
+                <field name="currency_id"/>
+                <field name="schedule_date"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_payment_followup_card">
+                            <div class="o_payment_followup_card_top">
+                                <strong class="o_payment_followup_customer">
+                                    <field name="partner_id"/>
+                                </strong>
+                                <span class="o_payment_followup_amount badge badge-pill badge-warning">
+                                    <field name="schedule_amount" widget="monetary"/>
+                                </span>
+                            </div>
+                            <div class="o_payment_followup_task text-muted">
+                                <field name="name"/>
+                            </div>
+                            <div class="o_payment_followup_meta">
+                                <span class="badge badge-light">
+                                    <field name="expense_type_id"/>
+                                </span>
+                                <span class="badge badge-light">
+                                    <field name="spt_id"/>
+                                </span>
+                                <span class="o_payment_followup_date">
+                                    <field name="schedule_date"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="erp_service_expense_payment_schedule_form_view" model="ir.ui.view">
+        <field name="name">erp.service.expense.payment.schedule.form</field>
+        <field name="model">erp.service.expense.payment.schedule</field>
+        <field name="arch" type="xml">
+            <form string="Payable Follow up" create="false" edit="false">
+                <header>
+                    <button name="action_open_source" type="object" string="Open SPT Line" class="oe_highlight"/>
+                    <button name="action_mark_paid_on_source" type="object" string="Mark Paid"
+                            attrs="{'invisible': [('state', '!=', 'open')]}"/>
+                    <button name="action_mark_done" type="object" string="Done"
+                            attrs="{'invisible': [('state', '!=', 'open')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="name"/>
+                            <field name="expense_type_id"/>
+                            <field name="spt_id"/>
+                        </group>
+                        <group>
+                            <field name="schedule_amount" widget="monetary"/>
+                            <field name="schedule_date"/>
+                            <field name="board_column"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_expense_payment_schedule_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.expense.payment.schedule.tree</field>
+        <field name="model">erp.service.expense.payment.schedule</field>
+        <field name="arch" type="xml">
+            <tree string="Payable Follow up" create="false" edit="false" default_order="schedule_date asc"
+                  class="o_payment_followup_tree o_expense_payment_schedule_tree" decoration-muted="state == 'done'">
+                <header>
+                    <button name="action_filter_today" type="object" string="Today" class="btn-primary"/>
+                    <button name="action_filter_tomorrow" type="object" string="Tomorrow" class="btn-secondary"/>
+                    <button name="action_filter_next_week" type="object" string="This Week" class="btn-secondary"/>
+                    <button name="action_filter_next_month" type="object" string="This Month" class="btn-secondary"/>
+                    <button name="action_sync_from_spt_lines" type="object" string="Refresh from SPT" class="btn-secondary"/>
+                    <button name="action_register_spt" type="object" string="Register SPT" class="btn-secondary"/>
+                </header>
+                <field name="partner_id" string="Vendor / Payee"/>
+                <field name="name" string="Expense / Service"/>
+                <field name="source_type" string="Source" optional="hide"/>
+                <field name="col_today" string="Today" widget="erp_readonly_html"/>
+                <field name="col_tomorrow" string="Tomorrow" widget="erp_readonly_html"/>
+                <field name="col_next_week" string="This Week" widget="erp_readonly_html"/>
+                <field name="col_next_month" string="This Month" widget="erp_readonly_html"/>
+                <field name="schedule_amount" string="Amount" widget="monetary" optional="hide"/>
+                <field name="schedule_date" optional="show"/>
+                <field name="expense_type_id" string="Expense Type" optional="hide"/>
+                <field name="spt_id" string="SPT Register" optional="hide"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="amt_today" invisible="1"/>
+                <field name="amt_tomorrow" invisible="1"/>
+                <field name="amt_next_week" invisible="1"/>
+                <field name="amt_next_month" invisible="1"/>
+                <field name="user_id" optional="hide"/>
+                <field name="state" invisible="1"/>
+                <button name="action_open_source" type="object" string="Open" class="btn-link"/>
+                <button name="action_mark_paid_on_source" type="object" string="Paid" class="btn-link"
+                        attrs="{'invisible': [('state', '!=', 'open')]}"/>
+                <button name="action_mark_done" type="object" string="Done" class="btn-link"
+                        attrs="{'invisible': [('state', '!=', 'open')]}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_expense_payment_schedule_search_view" model="ir.ui.view">
+        <field name="name">erp.service.expense.payment.schedule.search</field>
+        <field name="model">erp.service.expense.payment.schedule</field>
+        <field name="arch" type="xml">
+            <search string="Payable Follow up">
+                <field name="partner_id"/>
+                <field name="name"/>
+                <field name="expense_type_id"/>
+                <field name="spt_id"/>
+                <filter name="expense_only" string="SPT Expense" domain="[('source_type', 'in', ('spt_line', 'spt_register'))]"/>
+                <filter name="open_only" string="Open" domain="[('state', '=', 'open')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_vendor" string="Vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_expense_type" string="Expense Type" context="{'group_by': 'expense_type_id'}"/>
+                    <filter name="group_spt" string="SPT Register" context="{'group_by': 'spt_id'}"/>
+                    <filter name="group_date" string="Due Date" context="{'group_by': 'schedule_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_expense_payment_schedule_action" model="ir.actions.act_window">
+        <field name="name">Payable Follow up</field>
+        <field name="res_model">erp.service.expense.payment.schedule</field>
+        <field name="view_mode">tree,kanban</field>
+        <field name="view_id" ref="erp_service_expense_payment_schedule_tree_view"/>
+        <field name="search_view_id" ref="erp_service_expense_payment_schedule_search_view"/>
+        <field name="context">{'search_default_open_only': 1, 'search_default_expense_only': 1}</field>
+        <field name="domain">[('state', '=', 'open'), ('source_type', 'in', ('spt_line', 'spt_register'))]</field>
+    </record>
+
+    <record id="erp_service_expense_payment_schedule_open_action" model="ir.actions.server">
+        <field name="name">Payable Follow up</field>
+        <field name="model_id" ref="model_erp_service_expense_payment_schedule"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_board()</field>
+    </record>
+</odoo>

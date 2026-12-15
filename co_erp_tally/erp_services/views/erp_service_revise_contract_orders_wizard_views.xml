@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_revise_contract_orders_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.revise.contract.orders.wizard.form</field>
+        <field name="model">erp.service.revise.contract.orders.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Revise Order Amount">
+                <group>
+                    <group>
+                        <field name="currency_id" invisible="1"/>
+                        <field name="amount"/>
+                        <field name="date_from"/>
+                        <field name="date_to"/>
+                        <field name="skip_invoiced"/>
+                    </group>
+                    <group>
+                        <field name="line_count" readonly="1"/>
+                    </group>
+                </group>
+                <field name="preview_html" nolabel="1" readonly="1"/>
+                <field name="contract_id" invisible="1"/>
+                <footer>
+                    <button name="action_apply" type="object"
+                            string="Apply change" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

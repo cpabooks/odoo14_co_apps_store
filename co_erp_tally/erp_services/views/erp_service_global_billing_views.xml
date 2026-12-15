@@ -1,0 +1,189 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_global_billing_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.global.billing.wizard.form</field>
+        <field name="model">erp.service.global.billing.wizard</field>
+        <field name="arch" type="xml">
+            <form string="CPT - Global Billing">
+                <group col="2">
+                    <group string="Scope">
+                        <field name="billing_scope"/>
+                        <field name="custom_date_from"/>
+                        <field name="custom_date_to"/>
+                        <field name="contract_scope"/>
+                        <field name="company_id"/>
+                    </group>
+                    <group string="Actions">
+                        <field name="create_contract_orders"/>
+                        <field name="create_invoices"/>
+                        <field name="register_payments"/>
+                        <field name="post_invoices" attrs="{'invisible': [('register_payments', '=', False)]}"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="summary_note" readonly="1" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_run_global_billing" string="Run Billing" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_global_billing_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.spt.global.billing.wizard.form</field>
+        <field name="model">erp.service.spt.global.billing.wizard</field>
+        <field name="arch" type="xml">
+            <form string="SPT - Global Billing">
+                <group col="2">
+                    <group string="Scope">
+                        <field name="billing_scope"/>
+                        <field name="custom_date_from"/>
+                        <field name="custom_date_to"/>
+                        <field name="register_scope"/>
+                        <field name="company_id"/>
+                    </group>
+                    <group string="Actions">
+                        <field name="create_orders"/>
+                        <field name="create_bills"/>
+                        <field name="register_payments"/>
+                        <field name="post_bills" attrs="{'invisible': [('register_payments', '=', False)]}"/>
+                    </group>
+                </group>
+                <group>
+                    <field name="summary_note" readonly="1" nolabel="1"/>
+                </group>
+                <footer>
+                    <button name="action_run_global_billing" string="Run Billing" type="object" class="oe_highlight"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_global_billing_wizard_action" model="ir.actions.act_window">
+        <field name="name">SPT - Global Billing</field>
+        <field name="res_model">erp.service.spt.global.billing.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="erp_service_global_billing_wizard_action" model="ir.actions.act_window">
+        <field name="name">CPT - Global Billing</field>
+        <field name="res_model">erp.service.global.billing.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="erp_service_billing_review_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.billing.review.tree</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="arch" type="xml">
+            <tree string="CPT - Invoice Review" class="o_erp_service_billing_review_tree" default_order="period_year_order asc, invoice_due_date asc, contract_id asc, sequence asc">
+                <header>
+                    <button name="action_create_selected_invoices" string="Create Invoice" type="object"/>
+                    <button name="action_register_selected_payments" string="Register Payment" type="object"/>
+                    <button name="action_create_selected_invoices_and_payments" string="Create Inv. + Payment" type="object" class="oe_highlight"/>
+                </header>
+                <field name="billing_review_bucket_order" invisible="1"/>
+                <field name="period_year_order" invisible="1"/>
+                <field name="invoice_due_date" string="Invoice Date"/>
+                <field name="period_start" string="Period Start"/>
+                <field name="period_end" string="Period End"/>
+                <field name="amount" string="Amount" sum="Total"/>
+                <field name="payment_amount" string="Paid" sum="Paid"/>
+                <field name="amount_residual" string="Due" sum="Due"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="contract_name" string="Cont. No." optional="hide"/>
+                <button name="action_open_cpt_form" type="object" string="Open CPT"/>
+                <field name="name" string="Cont. Order No." optional="hide"/>
+                <field name="customer_group_id" string="Customer Group" optional="hide"/>
+                <field name="forecast_value" string="Forecast" sum="Total" optional="hide"/>
+                <field name="invoice_amount" string="Inv. Amount" sum="Total" optional="hide"/>
+                <field name="project_id" string="Project" optional="hide"/>
+                <field name="contract_scope" string="Scope" optional="hide"/>
+                <field name="invoice_frequency_label" string="Cont. Per" optional="hide"/>
+                <field name="invoice_display_name" string="Invoice" optional="hide"/>
+                <field name="invoice_state" string="Invoice State" optional="hide"/>
+                <field name="payment_state" string="Payment Status" optional="hide"/>
+                <field name="invoice_status" string="State" optional="hide"/>
+                <field name="remarks" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_billing_review_search_view" model="ir.ui.view">
+        <field name="name">erp.service.billing.review.search</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="arch" type="xml">
+            <search string="CPT - Invoice Review">
+                <field name="billing_review_bucket" string="Bucket"/>
+                <field name="contract_name" string="Contract"/>
+                <field name="customer_group_id" string="Customer Group"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="project_id" string="Project"/>
+                <field name="invoice_status" string="Invoice Status"/>
+                <field name="payment_state" string="Payment Status"/>
+                <filter string="Group By Year" name="group_period_year" context="{'group_by': 'period_year_order'}"/>
+                <filter string="Group By Month" name="group_due_month" context="{'group_by': 'invoice_due_date:month'}"/>
+                <filter string="Group By Bucket" name="group_bucket" context="{'group_by': 'billing_review_bucket'}"/>
+                <filter string="Uninvoiced" name="uninvoiced" domain="[('invoice_id', '=', False)]"/>
+                <filter string="Open" name="open" domain="[('invoice_status', '=', 'open')]"/>
+                <filter string="Paid" name="paid" domain="[('invoice_status', '=', 'paid')]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Year" name="group_by_year" context="{'group_by': 'period_year_order'}"/>
+                    <filter string="Month" name="group_by_month" context="{'group_by': 'invoice_due_date:month'}"/>
+                    <filter string="Bucket" name="group_by_bucket" context="{'group_by': 'billing_review_bucket'}"/>
+                    <filter string="Customer Group" name="group_by_customer_group" context="{'group_by': 'customer_group_id'}"/>
+                    <filter string="Customer" name="group_by_customer" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Project" name="group_by_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Payment Status" name="group_by_payment" context="{'group_by': 'payment_state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_billing_review_action" model="ir.actions.act_window">
+        <field name="name">CPT - Invoice Review</field>
+        <field name="res_model">erp.service.contract.line</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="view_id" ref="co_erp_tally.erp_service_billing_review_tree_view"/>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_billing_review_search_view"/>
+        <field name="context">{'search_default_group_period_year': 1, 'search_default_group_due_month': 1}</field>
+    </record>
+
+    <record id="erp_service_billing_review_open_action" model="ir.actions.server">
+        <field name="name">CPT - Invoice Review</field>
+        <field name="model_id" ref="model_erp_service_contract_line"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_billing_review()</field>
+    </record>
+
+    <record id="erp_service_billing_review_selected_create_invoice_action" model="ir.actions.server">
+        <field name="name">Create Invoice</field>
+        <field name="model_id" ref="model_erp_service_contract_line"/>
+        <field name="binding_model_id" ref="model_erp_service_contract_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_create_selected_invoices()</field>
+    </record>
+
+    <record id="erp_service_billing_review_selected_create_payment_action" model="ir.actions.server">
+        <field name="name">Create Payment</field>
+        <field name="model_id" ref="model_erp_service_contract_line"/>
+        <field name="binding_model_id" ref="model_erp_service_contract_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_register_selected_payments()</field>
+    </record>
+
+    <record id="erp_service_billing_review_selected_create_invoice_payment_action" model="ir.actions.server">
+        <field name="name">Create Invoice + Payment</field>
+        <field name="model_id" ref="model_erp_service_contract_line"/>
+        <field name="binding_model_id" ref="model_erp_service_contract_line"/>
+        <field name="binding_view_types">list</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_create_selected_invoices_and_payments()</field>
+    </record>
+</odoo>

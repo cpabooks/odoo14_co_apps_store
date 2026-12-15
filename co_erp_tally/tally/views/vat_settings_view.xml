@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <record id="vat_report_setting_tree_view" model="ir.ui.view">
+            <field name="name">vat.report.setting.tree.view</field>
+            <field name="model">vat.report.setting</field>
+            <field name="arch" type="xml">
+                <tree create="false" delete="false">
+                    <field name="active"/>
+                    <field name="company_id"/>
+                    <field name="stagger_type"/>
+                    <field name="stagger_definition" optional="show"/>
+                    <field name="name"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="action_vat_report_setting_apply_all" model="ir.actions.server">
+            <field name="name">Apply Stagger To All Companies</field>
+            <field name="model_id" ref="model_vat_report_setting"/>
+            <field name="state">code</field>
+            <field name="code">
+if records:
+    current = records[:1]
+    model.sudo().ensure_default_settings()
+    all_settings = model.sudo().search([])
+    all_settings.write({
+        'stagger_type': current.stagger_type,
+        'active': current.active,
+    })
+    action = {
+        'type': 'ir.actions.client',
+        'tag': 'display_notification',
+        'params': {
+            'title': 'VAT Settings Updated',
+            'message': 'Applied %s to all companies.' % dict(current._fields['stagger_type'].selection).get(
+                current.stagger_type, current.stagger_type
+            ),
+            'sticky': False,
+            'type': 'success',
+        },
+    }
+else:
+    action = False
+            </field>
+        </record>
+
+        <record id="vat_report_setting_form_view" model="ir.ui.view">
+            <field name="name">vat.report.setting.form.view</field>
+            <field name="model">vat.report.setting</field>
+            <field name="arch" type="xml">
+                <form create="false" delete="false">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="%(co_erp_tally.action_vat_report_setting_apply_all)d"
+                                    string="Apply To All Companies"
+                                    type="action"
+                                    class="oe_stat_button"
+                                    icon="fa-globe"/>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="active"/>
+                                <field name="company_id"/>
+                                <field name="stagger_type"/>
+                            </group>
+                            <group>
+                                <field name="stagger_definition" nolabel="1" readonly="1" widget="text"/>
+                            </group>
+                        </group>
+                        <group string="Common Stagger Definitions">
+                            <field name="all_stagger_definitions" nolabel="1" readonly="1" widget="text"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_vat_report_setting" model="ir.actions.act_window">
+            <field name="name">VAT Settings</field>
+            <field name="res_model">vat.report.setting</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+        </record>
+
+    </data>
+</odoo>
+

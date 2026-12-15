@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+
+    <record id="view_tally_ledger_verification_config_selections_form" model="ir.ui.view">
+
+        <field name="name">tally.ledger.verification.config.selections.form</field>
+
+        <field name="model">tally.ledger.verification.config</field>
+
+        <field name="arch" type="xml">
+
+            <form string="Add Ledgers">
+
+                <group>
+
+                    <field name="selection_ids" nolabel="1"
+
+                           context="{'default_config_id': active_id, 'default_page_name': 'Salary'}">
+
+                        <tree editable="bottom" default_group_by="page_name">
+
+                            <field name="sequence" widget="handle"/>
+
+                            <field name="config_id" invisible="1"/>
+
+                            <field name="page_id" invisible="1"/>
+
+                            <field name="page_name" string="Page"
+
+                                   placeholder="Salary, Utility, Tel, Meta, Top 5, or your page name"/>
+
+                            <field name="expense_account_id" string="Expenses"
+
+                                   options="{'no_create': True, 'no_open': True}"/>
+
+                            <field name="provision_account_id" string="Provisions"
+
+                                   options="{'no_create': True, 'no_open': True}"/>
+
+                        </tree>
+
+                    </field>
+
+                </group>
+
+                <footer>
+
+                    <button string="Done" class="btn-primary" special="save"/>
+
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+
+                </footer>
+
+            </form>
+
+        </field>
+
+    </record>
+
+</odoo>
+

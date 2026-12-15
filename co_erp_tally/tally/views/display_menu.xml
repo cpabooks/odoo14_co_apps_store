@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_vat_reports_fta_menu" model="ir.actions.server">
+        <field name="name">VAT Reports - FTA</field>
+        <field name="model_id" ref="model_vat_report_fta_node"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_report()</field>
+    </record>
+
+    <record id="view_trial_balance_kanban" model="ir.ui.view">
+        <field name="name">Trial Balance Kanban View</field>
+        <field name="model">display.menu</field>
+        <field name="arch" type="xml">
+            <kanban create="false" class="cpa_tally_menu_kanban cpa_tally_menu_kanban_display">
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card cpa_tally_menu_card">
+                            <div class="cpa_tally_menu_shell">
+                                <div class="cpa_tally_menu_banner">
+                                    <span class="cpa_tally_menu_eyebrow">Display Menu</span>
+                                    <h2 class="cpa_tally_menu_title">Choose Your Workspace</h2>
+                                    <p class="cpa_tally_menu_subtitle">Navigate accounting, inventory analysis, and utility screens with the same quick-access dashboard flow.</p>
+                                </div>
+
+                                <div class="oe_kanban_content row cpa_tally_menu_grid">
+                                    <div class="col-xl-4 col-lg-6 col-md-6 col-12">
+                                        <section class="cpa_tally_menu_panel cpa_tally_menu_panel_accounting">
+                                            <div class="cpa_tally_menu_panel_head">
+                                                <span class="cpa_tally_menu_panel_tag">Core</span>
+                                                <h3>Accounting</h3>
+                                            </div>
+                                            <div class="cpa_tally_menu_actions">
+                                                <button name="day_book" type="object" class="bg-transparent button cpa_tally_menu_action" string="Day Book">Day Book</button>
+                                                <button name="account_books" type="object" class="bg-transparent button cpa_tally_menu_action" string="Account Books">Account Books</button>
+                                                <button name="statements" type="object" class="bg-transparent button cpa_tally_menu_action" string="Statements">Statements</button>
+                                            </div>
+                                        </section>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-6 col-md-6 col-12">
+                                        <section class="cpa_tally_menu_panel cpa_tally_menu_panel_inventory">
+                                            <div class="cpa_tally_menu_panel_head">
+                                                <span class="cpa_tally_menu_panel_tag">Stock</span>
+                                                <h3>Inventory and Analysis</h3>
+                                            </div>
+                                            <div class="cpa_tally_menu_actions">
+                                                <button name="inventory_books" type="object" class="bg-transparent button cpa_tally_menu_action" string="Inventory Books">Inventory Books</button>
+                                                <button name="inventory_statements" type="object" class="bg-transparent button cpa_tally_menu_action" string="Statements of Inventory">Statements of Inventory</button>
+                                                <button name="statistics" type="object" class="bg-transparent button cpa_tally_menu_action" string="Statistics">Statistics</button>
+                                            </div>
+                                        </section>
+                                    </div>
+                                    <div class="col-xl-4 col-lg-12 col-md-12 col-12">
+                                        <section class="cpa_tally_menu_panel cpa_tally_menu_panel_utilities">
+                                            <div class="cpa_tally_menu_panel_head">
+                                                <span class="cpa_tally_menu_panel_tag">More</span>
+                                                <h3>Reports and Utilities</h3>
+                                            </div>
+                                            <div class="cpa_tally_menu_actions">
+                                                <button name="job_work_in_reports" type="object" class="bg-transparent button cpa_tally_menu_action" string="Job Work In Reports">Job Work In Reports</button>
+                                                <button name="job_work_out_reports" type="object" class="bg-transparent button cpa_tally_menu_action" string="Job Work Out Reports">Job Work Out Reports</button>
+                                                <button name="cash_funds_flow" type="object" class="bg-transparent button cpa_tally_menu_action" string="Cash/Funds Flow">Cash/Funds Flow</button>
+                                                <button name="receipts_payments" type="object" class="bg-transparent button cpa_tally_menu_action" string="Receipts and Payments">Receipts and Payments</button>
+                                                <button name="payroll_reports" type="object" class="bg-transparent button cpa_tally_menu_action" string="Payroll Reports">Payroll Reports</button>
+                                                <button name="list_of_accounts" type="object" class="bg-transparent button cpa_tally_menu_action" string="List of Accounts">List of Accounts</button>
+                                                <button name="exception_reports" type="object" class="bg-transparent button cpa_tally_menu_action" string="Exception Reports">Exception Reports</button>
+                                                <button name="quit" type="object" class="bg-transparent button cpa_tally_menu_action" string="Quit">Quit</button>
+                                                <button name="user_configured_backup" type="object" class="bg-transparent button cpa_tally_menu_action" string="User Configured Backup">User Configured Backup</button>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_trial_kanban" model="ir.actions.act_window">
+        <field name="name">Display Menu</field>
+        <field name="res_model">display.menu</field>
+        <field name="view_mode">kanban</field>
+        <field name="domain" eval="[('id', '=', ref('co_erp_tally.flowchart_kanban_data_3'))]"/>
+    </record>
+
+    <record id="view_statutory_reports_kanban" model="ir.ui.view">
+        <field name="name">Statutory Reports Kanban View</field>
+        <field name="model">display.menu</field>
+        <field name="arch" type="xml">
+            <kanban create="false" class="cpa_tally_menu_kanban cpa_tally_menu_kanban_statutory">
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card cpa_tally_menu_card">
+                            <div class="cpa_tally_menu_shell">
+                                <div class="cpa_tally_menu_banner">
+                                    <span class="cpa_tally_menu_eyebrow">Statutory Reports</span>
+                                    <h2 class="cpa_tally_menu_title">Compliance Dashboard</h2>
+                                    <p class="cpa_tally_menu_subtitle">Open the statutory reporting area or return to the broader display workspace.</p>
+                                </div>
+
+                                <div class="oe_kanban_content row cpa_tally_menu_grid">
+                                    <div class="col-xl-6 col-lg-6 col-md-12 col-12">
+                                        <section class="cpa_tally_menu_panel cpa_tally_menu_panel_reports">
+                                            <div class="cpa_tally_menu_panel_head">
+                                                <span class="cpa_tally_menu_panel_tag">Open</span>
+                                                <h3>Available Reports</h3>
+                                            </div>
+                                            <div class="cpa_tally_menu_actions">
+                                                <button name="vat_summary_report" type="object" class="bg-transparent button cpa_tally_menu_action" string="VAT Reports">VAT Reports</button>
+                                            </div>
+                                        </section>
+                                    </div>
+                                    <div class="col-xl-6 col-lg-6 col-md-12 col-12">
+                                        <section class="cpa_tally_menu_panel cpa_tally_menu_panel_back">
+                                            <div class="cpa_tally_menu_panel_head">
+                                                <span class="cpa_tally_menu_panel_tag">Navigate</span>
+                                                <h3>Back to Menu</h3>
+                                            </div>
+                                            <div class="cpa_tally_menu_actions">
+                                                <button name="%(co_erp_tally.action_trial_kanban)d" type="action" class="bg-transparent button cpa_tally_menu_action" string="Back to Display Menu">Back to Display Menu</button>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_statutory_reports_menu" model="ir.actions.act_window">
+        <field name="name">Statutory Reports</field>
+        <field name="res_model">display.menu</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_statutory_reports_kanban"/>
+        <field name="domain" eval="[('id', '=', ref('co_erp_tally.flowchart_kanban_data_3'))]"/>
+    </record>
+
+    <record id="view_vat_reports_kanban" model="ir.ui.view">
+        <field name="name">VAT Reports Kanban View</field>
+        <field name="model">display.menu</field>
+        <field name="arch" type="xml">
+            <kanban create="false" class="cpa_tally_menu_kanban cpa_tally_menu_kanban_vat">
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card cpa_tally_menu_card">
+                            <div class="cpa_tally_menu_shell">
+                                <div class="cpa_tally_menu_banner">
+                                    <span class="cpa_tally_menu_eyebrow">VAT Reports</span>
+                                    <h2 class="cpa_tally_menu_title">VAT Views and Tools</h2>
+                                    <p class="cpa_tally_menu_subtitle">Move between books, review, FTA output, and settings with the same dashboard language used on home.</p>
+                                </div>
+
+                                <div class="oe_kanban_content row cpa_tally_menu_grid">
+                                    <div class="col-xl-6 col-lg-6 col-md-12 col-12">
+                                        <section class="cpa_tally_menu_panel cpa_tally_menu_panel_reportviews">
+                                            <div class="cpa_tally_menu_panel_head">
+                                                <span class="cpa_tally_menu_panel_tag">Views</span>
+                                                <h3>Report Views</h3>
+                                            </div>
+                                            <div class="cpa_tally_menu_actions">
+                                                <button name="vat_reports_books" type="object" class="bg-transparent button cpa_tally_menu_action" string="VAT Reports - Books">VAT Reports - Books</button>
+                                                <button name="vat_reports_review" type="object" class="bg-transparent button cpa_tally_menu_action" string="VAT Reports - Review">VAT Reports - Review</button>
+                                            </div>
+                                        </section>
+                                    </div>
+                                    <div class="col-xl-6 col-lg-6 col-md-12 col-12">
+                                        <section class="cpa_tally_menu_panel cpa_tally_menu_panel_tools">
+                                            <div class="cpa_tally_menu_panel_head">
+                                                <span class="cpa_tally_menu_panel_tag">Tools</span>
+                                                <h3>Actions</h3>
+                                            </div>
+                                            <div class="cpa_tally_menu_actions">
+                                                <button name="%(co_erp_tally.action_vat_reports_fta_menu)d" type="action" class="bg-transparent button cpa_tally_menu_action" string="VAT Reports - FTA">VAT Reports - FTA</button>
+                                                <button name="run_fta_vat_report" type="object" class="bg-transparent button cpa_tally_menu_action" string="Run FTA VAT Report">Run FTA VAT Report</button>
+                                                <button name="run_fta_vat_report_multico" type="object" class="bg-transparent button cpa_tally_menu_action" string="Run FTA VAT Report (Multico)">Run FTA VAT Report (Multico)</button>
+                                                <button name="vat_reports_settings" type="object" class="bg-transparent button cpa_tally_menu_action" string="VAT Settings">VAT Settings</button>
+                                                <button name="%(co_erp_tally.action_statutory_reports_menu)d" type="action" class="bg-transparent button cpa_tally_menu_action" string="Back to Statutory Reports">Back to Statutory Reports</button>
+                                            </div>
+                                        </section>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_vat_reports_menu" model="ir.actions.act_window">
+        <field name="name">VAT Reports</field>
+        <field name="res_model">display.menu</field>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_vat_reports_kanban"/>
+        <field name="domain" eval="[('id', '=', ref('co_erp_tally.flowchart_kanban_data_3'))]"/>
+    </record>
+
+</odoo>

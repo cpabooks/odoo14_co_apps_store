@@ -1,0 +1,239 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_form_inherit_payment_plan" model="ir.ui.view">
+        <field name="name">sale.order.form.payment.plan</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority" eval="50"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_information']" position="after">
+                <page string="Payment Plan" name="payment_plan">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="esd_paid_amount" string="Paid"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_form_inherit_payment_plan" model="ir.ui.view">
+        <field name="name">account.move.form.payment.plan</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority" eval="50"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='other_info']" position="after">
+                <page string="Payment Plan" name="payment_plan"
+                      attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund', 'in_invoice', 'in_refund'))]}">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="esd_paid_amount" string="Paid"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_form_inherit_payment_plan" model="ir.ui.view">
+        <field name="name">crm.lead.form.payment.plan</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="priority" eval="55"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Payment Plan" name="payment_plan">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="esd_paid_amount" string="Paid"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_inherit_payment_plan" model="ir.ui.view">
+        <field name="name">project.task.form.payment.plan</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority" eval="55"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Payment Plan" name="payment_plan">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="esd_paid_amount" string="Paid"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_project_form_inherit_payment_plan" model="ir.ui.view">
+        <field name="name">project.project.form.payment.plan</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="priority" eval="55"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Payment Plan" name="payment_plan">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="esd_paid_amount" string="Paid"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_form_inherit_payment_plan" model="ir.ui.view">
+        <field name="name">erp.service.contract.form.payment.plan</field>
+        <field name="model">erp.service.contract</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_form_view"/>
+        <field name="priority" eval="55"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Payment Plan" name="cpt_register_payment_plan">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="esd_paid_amount" string="Paid"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_form_inherit_payment_plan" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.form.payment.plan</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_line_form_view"/>
+        <field name="priority" eval="55"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Payment Plan" name="cpt_cont_order_payment_plan">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           domain="[('is_open_plan', '=', True)]"
+                           context="{'default_esd_paid_amount': 0}"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="expense_spt_line_id" string="SPT 2"
+                                   context="{'payment_plan_spt2_display': 1}"
+                                   options="{'no_create': True}"/>
+                            <field name="expense_project_id" invisible="1"/>
+                            <field name="esd_allocated_amount" string="Allocated"/>
+                            <field name="esd_paid_amount" string="Paid" optional="hide"/>
+                            <field name="is_open_plan" invisible="1"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mail_activity_view_form_inherit_payment_plan" model="ir.ui.view">
+        <field name="name">mail.activity.form.payment.plan</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.mail_activity_view_form"/>
+        <field name="priority" eval="60"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Payment Plan" name="payment_plan">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           context="{'default_mail_activity_id': active_id}"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="esd_paid_amount" string="Paid"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_account_payment_form_inherit_payment_plan" model="ir.ui.view">
+        <field name="name">account.payment.form.payment.plan</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="priority" eval="70"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <notebook>
+                    <page string="Payment Plan" name="payment_plan">
+                        <field name="payment_plan_line_ids" nolabel="1"
+                               context="{'default_account_payment_id': active_id}"
+                               form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                            <tree string="Payment Plan" editable="bottom">
+                                <field name="sequence" string="Sr." widget="handle"/>
+                                <field name="esd_payment_date" string="ESD Date"/>
+                                <field name="esd_amount" string="ESD Amount"/>
+                                <field name="esd_paid_amount" string="Paid"/>
+                                <field name="notes" string="Remarks"/>
+                                <field name="currency_id" invisible="1"/>
+                            </tree>
+                        </field>
+                        <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    </page>
+                </notebook>
+            </xpath>
+        </field>
+    </record>
+</odoo>

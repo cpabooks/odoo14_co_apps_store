@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <template id="tally_assets_backend" name="module_name assets" inherit_id="web.assets_backend">
+            <xpath expr="." position="inside">
+                <link rel="stylesheet" href="/co_erp_tally/static/tally/src/css/cpabooks_tally.css"/>
+                <script type="text/javascript" src="/co_erp_tally/static/tally/src/js/tally_readonly_html.js"/>
+                <script type="text/javascript" src="/co_erp_tally/static/tally/src/js/tally_verification_drill.js"/>
+                <script type="text/javascript" src="/co_erp_tally/static/tally/src/js/tally_ledger.js"/>
+                <script type="text/javascript" src="/co_erp_tally/static/tally/src/js/forecast_list_renderer.js"/>
+                <script type="text/javascript" src="/co_erp_tally/static/tally/src/js/mis_budget_form_state.js"/>
+                <script type="text/javascript" src="/co_erp_tally/static/tally/src/js/fta_node_dialog.js"/>
+            </xpath>
+        </template>
+    </data>
+</odoo>

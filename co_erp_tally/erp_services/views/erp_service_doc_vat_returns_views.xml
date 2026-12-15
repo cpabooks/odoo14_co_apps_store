@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Dashboard > Documents VAT Returns: VAT Filing projects, quarters per year 2018 .. present year (Abdus 2026-12-04) -->
+    <record id="erp_service_doc_vat_return_tree" model="ir.ui.view">
+        <field name="name">erp.service.doc.vat.return.line.tree</field>
+        <field name="model">erp.service.doc.vat.return.line</field>
+        <field name="arch" type="xml">
+            <!-- year columns after the present year are removed in fields_view_get -->
+            <tree string="Documents VAT Returns" create="false" edit="false" delete="false">
+                <field name="serial"/>
+                <field name="partner_id" invisible="1"/>
+                <field name="customer_short" string="Customer"/>
+                <button name="action_open_customer_documents" type="object" icon="fa-folder-open"
+                        title="Open this customer's documents (Documents app)" class="btn-link"/>
+                <field name="project_id"/>
+                <field name="y2018"/>
+                <field name="y2019"/>
+                <field name="y2020"/>
+                <field name="y2021"/>
+                <field name="y2022"/>
+                <field name="y2023"/>
+                <field name="y2024"/>
+                <field name="y2025"/>
+                <field name="y2026"/>
+                <field name="y2027"/>
+                <field name="y2028"/>
+                <field name="y2029"/>
+                <field name="y2030"/>
+                <field name="y2031"/>
+                <field name="y2032"/>
+                <field name="y2033"/>
+                <field name="y2034"/>
+                <field name="y2035"/>
+                <button name="action_view_qt" type="object" string="View QT" icon="fa-folder-open-o" class="btn-link"/>
+                <button name="action_add_vat_document" type="object" string="Add" icon="fa-upload" class="btn-link"
+                        title="Add a VAT Return document (year / quarter) for this customer"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- QT popup: one collapsible block per year, Q1..Q4 with download links -->
+    <record id="erp_service_doc_vat_return_form" model="ir.ui.view">
+        <field name="name">erp.service.doc.vat.return.line.form</field>
+        <field name="model">erp.service.doc.vat.return.line</field>
+        <field name="arch" type="xml">
+            <form string="VAT Returns" create="false" edit="false" delete="false">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="project_id" readonly="1"/>
+                        </group>
+                    </group>
+                    <field name="qt_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </sheet>
+                <footer>
+                    <button name="action_add_vat_document" type="object" string="Add VAT Return" icon="fa-upload" class="btn-primary"/>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_doc_vat_return_search" model="ir.ui.view">
+        <field name="name">erp.service.doc.vat.return.line.search</field>
+        <field name="model">erp.service.doc.vat.return.line</field>
+        <field name="arch" type="xml">
+            <search string="Documents VAT Returns">
+                <field name="partner_id"/>
+                <field name="project_id"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_doc_vat_return_action" model="ir.actions.act_window">
+        <field name="name">Documents VAT Returns</field>
+        <field name="res_model">erp.service.doc.vat.return.line</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="erp_service_doc_vat_return_tree"/>
+        <field name="search_view_id" ref="erp_service_doc_vat_return_search"/>
+    </record>
+
+    <record id="erp_service_doc_vat_return_open_action" model="ir.actions.server">
+        <field name="name">Documents VAT Returns</field>
+        <field name="model_id" ref="co_erp_tally.model_erp_service_doc_vat_return_line"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_doc_vat_returns()</field>
+    </record>
+
+    <menuitem id="erp_service_doc_vat_return_menu" name="Documents VAT Returns"
+              parent="co_erp_tally.erp_service_dashboard_group_menu"
+              action="erp_service_doc_vat_return_open_action" sequence="7"/>
+</odoo>

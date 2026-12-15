@@ -1,0 +1,199 @@
+/* Task form Doc Log lines */
+.o_form_view .o_erp_task_doc_log_tree.o_list_table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.o_form_view .o_erp_task_doc_log_tree th[data-name="doc_sr"],
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="doc_sr"] {
+    width: 56px !important;
+    min-width: 56px !important;
+    max-width: 56px !important;
+    text-align: center;
+}
+
+.o_form_view .o_erp_task_doc_log_tree th[data-name="name"],
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="name"] {
+    width: 18% !important;
+    min-width: 140px !important;
+}
+
+.o_form_view .o_erp_task_doc_log_tree th[data-name="attach_doc"],
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="attach_doc"] {
+    width: 110px !important;
+    min-width: 110px !important;
+    max-width: 110px !important;
+    vertical-align: middle;
+}
+
+.o_form_view .o_erp_task_doc_log_tree th[data-name="screenshot_log"],
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="screenshot_log"] {
+    width: 28% !important;
+    min-width: 180px !important;
+}
+
+.o_form_view .o_erp_task_doc_log_tree th[data-name="note"],
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="note"] {
+    width: 18% !important;
+    min-width: 120px !important;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_clip_attach {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    min-height: 44px;
+    padding: 2px 0;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_clip_attach .o_form_image_controls,
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_clip_attach img {
+    display: none !important;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_clip_actions {
+    display: flex;
+    justify-content: center;
+    flex: 0 0 auto;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_clip_actions .btn {
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    font-size: 12px;
+    line-height: 26px;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_filename {
+    display: block;
+    max-width: 90px;
+    font-size: 11px;
+    line-height: 1.2;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_screenshot {
+    min-height: 44px;
+    max-height: 120px;
+    overflow: auto;
+    border: 1px solid #dee2e6;
+    border-radius: 3px;
+    padding: 4px 6px;
+    background: #fff;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_screenshot:empty::before {
+    content: attr(data-placeholder);
+    color: #adb5bd;
+    pointer-events: none;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_screenshot img {
+    max-width: 100%;
+    max-height: 72px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_img_wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+}
+
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_img_remove {
+    position: absolute;
+    top: 0;
+    right: 0;
+    border: none;
+    background: rgba(220, 53, 69, 0.85);
+    color: #fff;
+    width: 18px;
+    height: 18px;
+    line-height: 16px;
+    padding: 0;
+    font-size: 10px;
+}
+
+.o_erp_task_doc_image_preview {
+    text-align: center;
+}
+
+.o_erp_task_doc_image_preview img {
+    max-width: 100%;
+    max-height: 75vh;
+    object-fit: contain;
+}
+
+/* Compact rows (Abdus 2026-12-04): one line high; a row grows only when text wraps to a 2nd line. */
+.o_form_view .o_erp_task_doc_log_tree.o_list_table > tbody > tr > td.o_data_cell {
+    padding-top: 2px !important;
+    padding-bottom: 2px !important;
+    vertical-align: middle;
+}
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="name"],
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="note"] {
+    white-space: normal !important;
+    word-break: break-word;
+    overflow: visible;
+    text-overflow: clip;
+}
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_clip_attach {
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 4px;
+    min-height: 0;
+    padding: 0;
+}
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_clip_actions .btn {
+    width: 22px;
+    height: 22px;
+    line-height: 20px;
+    font-size: 11px;
+}
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_filename {
+    min-width: 0;
+    max-width: 76px;
+    white-space: nowrap;
+}
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_screenshot {
+    min-height: 0;
+    padding: 1px 4px;
+    border-color: transparent;
+}
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_screenshot:focus,
+.o_form_view .o_erp_task_doc_log_tree .o_selected_row .o_erp_task_doc_screenshot {
+    border-color: #dee2e6;
+}
+
+/* File Name column + download icon (Abdus 2026-12-04) */
+.o_form_view .o_erp_task_doc_log_tree th[data-name="attach_doc"],
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="attach_doc"] {
+    width: 64px !important;
+    min-width: 64px !important;
+    max-width: 64px !important;
+}
+.o_form_view .o_erp_task_doc_log_tree th[data-name="attach_doc_filename"],
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="attach_doc_filename"] {
+    width: 16% !important;
+    min-width: 120px !important;
+}
+.o_form_view .o_erp_task_doc_log_tree td.o_data_cell[name="attach_doc_filename"] {
+    white-space: normal !important;
+    word-break: break-word;
+    font-size: 12px;
+}
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_clip_actions {
+    gap: 4px;
+    align-items: center;
+}
+.o_form_view .o_erp_task_doc_log_tree .o_erp_task_doc_clip_actions .o_erp_task_doc_download_btn {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    font-size: 12px;
+    line-height: 20px;
+    color: #00796b;
+}

@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="erp.service.ui.configuration" name="get_default_config"/>
+    <function model="erp.service.sidebar.menu" name="ensure_default_sidebar_menus"/>
+    <function model="erp.service.ui.table.setting" name="ensure_default_table_settings"/>
+    <function model="project.task" name="action_backfill_registration_checklists"/>
+    <function model="mail.activity" name="action_backfill_registration_checklists"/>
+</odoo>

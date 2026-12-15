@@ -1,0 +1,307 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_payment_followup_kanban_view" model="ir.ui.view">
+        <field name="name">erp.service.payment.followup.kanban</field>
+        <field name="model">erp.service.payment.followup</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="board_column"
+                    class="o_kanban_small_column o_payment_followup_board"
+                    create="false"
+                    records_draggable="0">
+                <field name="board_column"/>
+                <field name="partner_id"/>
+                <field name="name"/>
+                <field name="source_type"/>
+                <field name="followup_amount"/>
+                <field name="currency_id"/>
+                <field name="followup_date"/>
+                <field name="state"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_payment_followup_card">
+                            <div class="o_payment_followup_card_top">
+                                <strong class="o_payment_followup_customer">
+                                    <field name="partner_id"/>
+                                </strong>
+                                <span class="o_payment_followup_amount badge badge-pill badge-primary">
+                                    <field name="followup_amount" widget="monetary"/>
+                                </span>
+                            </div>
+                            <div class="o_payment_followup_task text-muted">
+                                <field name="name"/>
+                            </div>
+                            <div class="o_payment_followup_meta">
+                                <span class="badge badge-light">
+                                    <field name="source_type"/>
+                                </span>
+                                <span class="o_payment_followup_date">
+                                    <field name="followup_date"/>
+                                </span>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="erp_service_payment_followup_form_view" model="ir.ui.view">
+        <field name="name">erp.service.payment.followup.form</field>
+        <field name="model">erp.service.payment.followup</field>
+        <field name="arch" type="xml">
+            <form string="Receivable Follow up" create="false" edit="false">
+                <header>
+                    <button name="action_open_source" type="object" string="Open Source" class="oe_highlight"/>
+                    <button name="action_mark_done" type="object" string="Done"
+                            attrs="{'invisible': [('state', '!=', 'open')]}"/>
+                    <field name="state" widget="statusbar" statusbar_visible="open,done"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="partner_id"/>
+                            <field name="name"/>
+                            <field name="source_type"/>
+                        </group>
+                        <group>
+                            <field name="followup_amount" widget="monetary"/>
+                            <field name="followup_date"/>
+                            <field name="board_column"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_payment_followup_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.payment.followup.tree</field>
+        <field name="model">erp.service.payment.followup</field>
+        <field name="arch" type="xml">
+            <tree string="Receivable Follow up" create="false" edit="false" default_order="followup_date asc"
+                  class="o_payment_followup_tree" decoration-muted="state == 'done'">
+                <header>
+                    <button name="action_filter_today" type="object" string="Today" class="btn-primary"/>
+                    <button name="action_filter_tomorrow" type="object" string="Tomorrow" class="btn-secondary"/>
+                    <button name="action_filter_next_week" type="object" string="This Week" class="btn-secondary"/>
+                    <button name="action_filter_next_month" type="object" string="This Month" class="btn-secondary"/>
+                    <button name="action_add_followup_from_l1_current_month" type="object" string="Add Follow Up" class="btn-secondary"/>
+                </header>
+                <field name="partner_id" string="Customer Name"/>
+                <field name="name" string="Task Name"/>
+                <field name="source_type" string="Source"/>
+                <field name="col_today" string="Today" widget="erp_readonly_html"/>
+                <field name="col_tomorrow" string="Tomorrow" widget="erp_readonly_html"/>
+                <field name="col_next_week" string="This Week" widget="erp_readonly_html"/>
+                <field name="col_next_month" string="This Month" widget="erp_readonly_html"/>
+                <field name="followup_amount" string="Amount" widget="monetary" optional="hide"/>
+                <field name="followup_date" optional="show"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="amt_today" invisible="1"/>
+                <field name="amt_tomorrow" invisible="1"/>
+                <field name="amt_next_week" invisible="1"/>
+                <field name="amt_next_month" invisible="1"/>
+                <field name="user_id" optional="hide"/>
+                <field name="state" invisible="1"/>
+                <button name="action_open_source" type="object" string="Open" class="btn-link"/>
+                <button name="action_mark_done" type="object" string="Done" class="btn-link" attrs="{'invisible': [('state', '!=', 'open')]}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_payment_followup_search_view" model="ir.ui.view">
+        <field name="name">erp.service.payment.followup.search</field>
+        <field name="model">erp.service.payment.followup</field>
+        <field name="arch" type="xml">
+            <search string="Receivable Follow up">
+                <field name="partner_id"/>
+                <field name="name"/>
+                <field name="source_type"/>
+                <filter name="income_only" string="CPT Income" domain="[('source_type', 'in', ('quotation', 'invoice', 'task', 'crm', 'cont_order', 'cpt_register'))]"/>
+                <filter name="open_only" string="Open" domain="[('state', '=', 'open')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_source" string="Source" context="{'group_by': 'source_type'}"/>
+                    <filter name="group_date" string="Follow-up Date" context="{'group_by': 'followup_date'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_payment_followup_action" model="ir.actions.act_window">
+        <field name="name">Receivable Follow up</field>
+        <field name="res_model">erp.service.payment.followup</field>
+        <field name="view_mode">tree,kanban</field>
+        <field name="view_id" ref="erp_service_payment_followup_tree_view"/>
+        <field name="search_view_id" ref="erp_service_payment_followup_search_view"/>
+        <field name="context">{'search_default_open_only': 1, 'search_default_income_only': 1}</field>
+        <field name="domain">[('state', '=', 'open'), ('source_type', 'in', ('quotation', 'invoice', 'task', 'crm', 'cont_order', 'cpt_register'))]</field>
+    </record>
+
+    <record id="erp_service_payment_followup_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.payment.followup.wizard.form</field>
+        <field name="model">erp.service.payment.followup.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Receivable Follow up">
+                <group>
+                    <group>
+                        <field name="source_label" readonly="1"/>
+                        <field name="customer_label" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="schedule_option" widget="radio"/>
+                        <field name="custom_date" attrs="{'invisible': [('schedule_option', '!=', 'custom')], 'required': [('schedule_option', '=', 'custom')]}"/>
+                    </group>
+                </group>
+                <field name="res_model" invisible="1"/>
+                <field name="res_id" invisible="1"/>
+                <footer>
+                    <button name="action_schedule_today" type="object" string="Today" class="btn-secondary"/>
+                    <button name="action_schedule_tomorrow" type="object" string="Tomorrow" class="btn-secondary"/>
+                    <button name="action_schedule_next_week" type="object" string="Next Week" class="btn-secondary"/>
+                    <button name="action_schedule_this_month" type="object" string="This Month" class="btn-secondary"/>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Source form buttons -->
+    <record id="view_order_form_inherit_payment_followup" model="ir.ui.view">
+        <field name="name">sale.order.form.payment.followup</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_payment_followup" type="object" string="Payment Follow Up" class="btn-secondary"
+                        attrs="{'invisible': [('state', 'in', ('cancel',))]}"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="erp_payment_followup_date" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_move_form_inherit_payment_followup" model="ir.ui.view">
+        <field name="name">account.move.form.payment.followup</field>
+        <field name="model">account.move</field>
+        <field name="inherit_id" ref="account.view_move_form"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_payment_followup" type="object" string="Payment Follow Up" class="btn-secondary"
+                        attrs="{'invisible': [('move_type', 'not in', ('out_invoice', 'out_refund', 'in_invoice', 'in_refund'))]}"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="erp_payment_followup_date" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_inherit_payment_followup" model="ir.ui.view">
+        <field name="name">project.task.form.payment.followup</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_payment_followup" type="object" string="Payment Follow Up" class="btn-secondary"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="erp_payment_followup_date" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_lead_view_form_inherit_payment_followup" model="ir.ui.view">
+        <field name="name">crm.lead.form.payment.followup</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_payment_followup" type="object" string="Payment Follow Up" class="btn-secondary"
+                        attrs="{'invisible': [('active', '=', False)]}"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="erp_payment_followup_date" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_form_inherit_payment_followup" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.form.payment.followup</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_line_form_view"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_payment_followup" type="object" string="Payment Follow Up" class="btn-secondary"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="erp_payment_followup_date" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_form_inherit_payment_followup" model="ir.ui.view">
+        <field name="name">erp.service.contract.form.payment.followup</field>
+        <field name="model">erp.service.contract</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_form_view"/>
+        <field name="priority">55</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="inside">
+                <button name="action_payment_followup" type="object" string="Payment Follow Up" class="btn-secondary"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="erp_payment_followup_date" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_register_form_inherit_payment_followup" model="ir.ui.view">
+        <field name="name">erp.service.spt.register.form.payment.followup</field>
+        <field name="model">erp.service.spt</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_view_form_register_extend"/>
+        <field name="priority" eval="25"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="erp_payment_followup_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_cpt_cont_order_form_inherit_payment_followup" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.cpt.cont.order.form.payment.followup</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_cpt_cont_order_form_view"/>
+        <field name="priority" eval="32"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="erp_payment_followup_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_cont_order_form_inherit_payment_followup" model="ir.ui.view">
+        <field name="name">erp.service.spt.line.cont.order.form.payment.followup</field>
+        <field name="model">erp.service.spt.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_cont_order_form_view"/>
+        <field name="priority" eval="32"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="erp_payment_followup_id" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_payment_followup_open_action" model="ir.actions.server">
+        <field name="name">Receivable Follow up</field>
+        <field name="model_id" ref="model_erp_service_payment_followup"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_board()</field>
+    </record>
+</odoo>

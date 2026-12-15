@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data noupdate="0">
+        <function model="res.users" name="cpabooks_grant_vat_access"/>
+
+        <record id="account.account_move_comp_rule" model="ir.rule">
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <record id="account.account_move_line_comp_rule" model="ir.rule">
+            <field name="domain_force">[(1, '=', 1)]</field>
+        </record>
+
+        <!-- Journals must respect the company switcher; do not open this rule for VAT. -->
+        <function model="res.users" name="cpabooks_restore_journal_company_rules"/>
+    </data>
+</odoo>

@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_erp_service_mail_message_global" model="ir.sequence">
+        <field name="name">ERP Service Global Message ID</field>
+        <field name="code">erp.service.mail.message.global</field>
+        <field name="prefix"></field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

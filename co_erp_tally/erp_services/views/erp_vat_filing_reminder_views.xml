@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Task form: VAT Filing Email Reminder button after WhatsApp / Email (priority 99: after cpabooks_dt_erp_link) -->
+    <record id="view_project_task_form_vat_filing_reminder_btn" model="ir.ui.view">
+        <field name="name">project.task.form.vat.filing.reminder.button</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_form_cpabooks_unified_shell"/>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('o_cpabooks_task_with_bar')]" position="inside">
+                <field name="erp_is_vat_filing" invisible="1"/>
+                <button name="action_vat_filing_email_reminder" type="object" string="VAT Filing Email Reminder"
+                        icon="fa-bell" class="btn-warning o_cpabooks_task_share_btn o_erp_vat_reminder_btn"
+                        attrs="{'invisible': [('erp_is_vat_filing', '=', False)]}"
+                        title="Open the next VAT filing reminder email (1st, 2nd, Final) of this VAT period to review and send"/>
+            </xpath>
+            <xpath expr="//notebook[@name='cpabooks_task_shell_notebook']" position="inside">
+                <page string="VAT Reminders" name="cpabooks_task_vat_reminders_page"
+                      attrs="{'invisible': [('erp_is_vat_filing', '=', False)]}">
+                    <div class="o_erp_vat_rem_box">
+                        <group col="4">
+                            <field name="erp_vat_rem_period" readonly="1"/>
+                            <field name="erp_vat_rem_deadline"/>
+                            <field name="erp_vat_rem_r1" readonly="1"/>
+                            <field name="erp_vat_rem_docs_ready"/>
+                            <field name="erp_vat_rem_r2" readonly="1"/>
+                            <field name="erp_vat_rem_next" readonly="1"/>
+                            <field name="erp_vat_rem_r3" readonly="1"/>
+                        </group>
+                        <div class="o_form_label" style="margin:8px 0 4px;font-weight:700;">Reminder history (every client / VAT period)</div>
+                        <field name="erp_vat_reminder_ids" nolabel="1">
+                            <tree editable="bottom" create="false" delete="false">
+                                <field name="period_label"/>
+                                <field name="partner_id" readonly="1"/>
+                                <field name="doc_deadline"/>
+                                <field name="reminder1_text"/>
+                                <field name="reminder2_text"/>
+                                <field name="reminder3_text"/>
+                                <field name="docs_ready"/>
+                                <field name="next_reminder"/>
+                            </tree>
+                        </field>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Reminder email popup: To / CC / Subject / Message + preview of exactly what the client receives -->
+    <record id="erp_vat_reminder_mail_form" model="ir.ui.view">
+        <field name="name">erp.vat.reminder.mail.form</field>
+        <field name="model">erp.vat.reminder.mail</field>
+        <field name="arch" type="xml">
+            <form string="VAT Filing Email Reminder" class="o_erp_vat_rem_mail">
+                <field name="task_id" invisible="1"/>
+                <field name="reminder_id" invisible="1"/>
+                <field name="number" invisible="1"/>
+                <field name="bold_words" invisible="1"/>
+                <div class="alert alert-warning mb-2" role="alert" attrs="{'invisible': [('missing_email', '=', False)]}">
+                    <field name="missing_email" nolabel="1"/>
+                </div>
+                <group>
+                    <field name="email_from"/>
+                    <field name="partner_ids" widget="many2many_tags" options="{'no_create': True}"
+                           placeholder="Client contact..."/>
+                    <field name="cc_partner_ids" widget="many2many_tags" options="{'no_create': True}"
+                           placeholder="Add contacts in CC..."/>
+                    <field name="subject"/>
+                </group>
+                <div class="o_erp_vat_rem_box_label">Message</div>
+                <field name="message" nolabel="1" class="o_erp_vat_rem_text"/>
+                <div class="o_erp_vat_rem_box_label">Signature</div>
+                <field name="signature" nolabel="1" class="o_erp_vat_rem_text"/>
+                <footer>
+                    <button name="action_send" type="object" string="Send email" class="btn-primary" icon="fa-envelope"/>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

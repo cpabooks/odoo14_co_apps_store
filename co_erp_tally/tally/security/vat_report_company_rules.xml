@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+        <!-- Multi-company / intercompany: VAT trees are per-company; never share across switcher. -->
+        <record id="vat_report_books_node_company_rule" model="ir.rule">
+            <field name="name">VAT Books Node: multi-company</field>
+            <field name="model_id" ref="model_vat_report_books_node"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_report_books_detail_company_rule" model="ir.rule">
+            <field name="name">VAT Books Detail: multi-company</field>
+            <field name="model_id" ref="model_vat_report_books_detail"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_report_review_node_company_rule" model="ir.rule">
+            <field name="name">VAT Review Node: multi-company</field>
+            <field name="model_id" ref="model_vat_report_review_node"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_report_review_detail_company_rule" model="ir.rule">
+            <field name="name">VAT Review Detail: multi-company</field>
+            <field name="model_id" ref="model_vat_report_review_detail"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_report_fta_node_company_rule" model="ir.rule">
+            <field name="name">VAT FTA Node: multi-company</field>
+            <field name="model_id" ref="model_vat_report_fta_node"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_report_fta_detail_company_rule" model="ir.rule">
+            <field name="name">VAT FTA Detail: multi-company</field>
+            <field name="model_id" ref="model_vat_report_fta_detail"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_summary_report_company_rule" model="ir.rule">
+            <field name="name">VAT Summary Report: multi-company</field>
+            <field name="model_id" ref="model_vat_summary_report"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_summary_report_line_company_rule" model="ir.rule">
+            <field name="name">VAT Summary Report Line: multi-company</field>
+            <field name="model_id" ref="model_vat_summary_report_line"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_summary_year_company_rule" model="ir.rule">
+            <field name="name">VAT Summary Year: multi-company</field>
+            <field name="model_id" ref="model_vat_summary_year"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_summary_year_line_company_rule" model="ir.rule">
+            <field name="name">VAT Summary Year Line: multi-company</field>
+            <field name="model_id" ref="model_vat_summary_year_line"/>
+            <field name="domain_force">[('year_id.company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+        <record id="vat_report_setting_company_rule" model="ir.rule">
+            <field name="name">VAT Report Setting: multi-company</field>
+            <field name="model_id" ref="model_vat_report_setting"/>
+            <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+            <field name="global" eval="True"/>
+        </record>
+    </data>
+</odoo>

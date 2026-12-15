@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_create_pending_orders_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.create.pending.orders.wizard.form</field>
+        <field name="model">erp.service.create.pending.orders.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create Pending Orders">
+                <sheet>
+                    <field name="is_single_line_mode" invisible="1"/>
+                    <group attrs="{'invisible': [('is_single_line_mode', '=', False)]}">
+                        <field name="contract_id" readonly="1" options="{'no_open': True}"/>
+                        <field name="contract_scope_id" options="{'no_create': True}"/>
+                    </group>
+                    <group col="4">
+                        <field name="partner_id" options="{'no_create': True}" attrs="{'readonly': [('is_single_line_mode', '=', True)]}"/>
+                        <field name="project_id" options="{'no_create': True}" attrs="{'readonly': [('is_single_line_mode', '=', True)]}"/>
+                        <field name="period_start" attrs="{'invisible': [('is_single_line_mode', '=', True)], 'required': [('is_single_line_mode', '=', False)]}"/>
+                        <field name="date_until" attrs="{'invisible': [('is_single_line_mode', '=', True)], 'required': [('is_single_line_mode', '=', False)]}"/>
+                        
+                        <field name="start_date" attrs="{'invisible': [('is_single_line_mode', '=', False)], 'required': [('is_single_line_mode', '=', True)]}"/>
+                        <field name="amount" attrs="{'invisible': [('is_single_line_mode', '=', False)], 'required': [('is_single_line_mode', '=', True)]}"/>
+                        <field name="repeat_count" attrs="{'invisible': [('is_single_line_mode', '=', False)], 'required': [('is_single_line_mode', '=', True)]}"/>
+                    </group>
+                    <notebook attrs="{'invisible': [('is_single_line_mode', '=', True)]}">
+                        <page string="Pending Lines">
+                            <field name="line_ids">
+                                <tree editable="bottom" create="false" delete="true">
+                                    <field name="selected"/>
+                                    <field name="contract_id" readonly="1" force_save="1" options="{'no_open': True}"/>
+                                    <field name="contract_scope_id" options="{'no_create': True}"/>
+                                    <field name="partner_id" readonly="1" force_save="1"/>
+                                    <field name="project_id" readonly="1" force_save="1"/>
+                                    <field name="date"/>
+                                    <field name="amount"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <footer>
+                    <button name="action_create_pending_orders" string="Create Pending Orders" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_erp_service_create_pending_orders_wizard" model="ir.actions.act_window">
+        <field name="name">Create Pending Orders</field>
+        <field name="res_model">erp.service.create.pending.orders.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

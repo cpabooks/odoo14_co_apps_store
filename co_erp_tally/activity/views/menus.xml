@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- This XML code creates different menus.-->
+    <menuitem
+            id="all_in_one_schedule_management_root"
+            name="Activity Management"
+            groups="base.group_user"
+            web_icon="co_erp_tally,static/description/web_icon.png"
+            sequence="185"/>
+
+    <record id="activity_action_task_dashboard" model="ir.actions.act_window">
+        <field name="name">Tasks Dashboards</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">tree,kanban,form,pivot,graph,calendar</field>
+        <field name="context">{'search_default_active_tasks': 1, 'search_default_task_group_category': 1}</field>
+    </record>
+
+    <record id="activity_action_monitoring" model="ir.actions.act_window">
+        <field name="name">Activities Monitoring</field>
+        <field name="res_model">mail.activity</field>
+        <field name="view_mode">tree,form,calendar,pivot,graph</field>
+    </record>
+
+    <record id="activity_action_timesheet_planning" model="ir.actions.act_window">
+        <field name="name">Time Sheet and Planning Monitoring</field>
+        <field name="res_model">account.analytic.line</field>
+        <field name="view_mode">tree,pivot,graph,form</field>
+        <field name="domain">[('project_id', '!=', False)]</field>
+        <field name="context">{'search_default_groupby_project': 1}</field>
+    </record>
+
+    <record id="all_in_one_schedule_management_root" model="ir.ui.menu">
+        <field name="action" ref="mail_activity_all_action"/>
+    </record>
+
+    <menuitem id="menu_activity_dashboard"
+              name="Dashboard"
+              sequence="20"
+              parent="all_in_one_schedule_management_root"/>
+
+    <menuitem id="menu_activity_dashboard_project"
+              name="Project Activity Dashboard"
+              sequence="10"
+              action="co_erp_tally.activity_action_dashboard_main"
+              parent="menu_activity_dashboard"/>
+
+    <menuitem id="menu_activity_dashboard_task"
+              name="Tasks Dashboards"
+              sequence="20"
+              action="co_erp_tally.activity_action_task_dashboard"
+              parent="menu_activity_dashboard"/>
+
+    <menuitem id="menu_activity_dashboard_monitoring"
+              name="Activities Monitoring"
+              sequence="30"
+              action="co_erp_tally.activity_action_monitoring"
+              parent="menu_activity_dashboard"/>
+
+    <menuitem id="menu_activity_dashboard_timesheet"
+              name="Time Sheet and Planning Monitoring"
+              sequence="40"
+              action="co_erp_tally.activity_action_timesheet_planning"
+              parent="menu_activity_dashboard"/>
+
+    <menuitem id="menu_task_main"
+              name="Task"
+              sequence="50"
+              parent="all_in_one_schedule_management_root"/>
+
+    <menuitem id="menu_task"
+              name="Task"
+              action="action_my_tasks"
+              parent="menu_task_main" sequence="001"/>
+
+    <menuitem id="menu_project"
+              name="Projects"
+              action="project.open_view_project_all"
+              parent="menu_task_main" sequence="002"/>
+
+    <menuitem id="activity_act"
+              name="Activity"
+              sequence="50"
+              parent="all_in_one_schedule_management_root"/>
+    <menuitem id="all_activity"
+              name="All Activity"
+              action="mail_activity_all_action"
+              parent="activity_act"/>
+    <menuitem id="my_activity"
+              name="My Activity"
+              action="mail_activity_my_action"
+              parent="activity_act"/>
+    <menuitem id="activity_tags"
+              name="Activity Tag"
+              action="activity_tag_action"
+              parent="activity_act"/>
+    <menuitem id="menu_cpa_issue" action="action_cpa_issue" parent="activity_act" name="Issue List" sequence="70"/>
+
+
+    <menuitem id="done_activity"
+              name="Done Activity"
+              action="done_mail_activity_all_action"
+              parent="activity_act"/>
+
+    <menuitem id="activity_history"
+              name="Activity History"
+              action="mail_activity_history_action"
+              sequence="60"
+              parent="all_in_one_schedule_management_root"/>
+    <menuitem id="activity_reporting"
+              name="Reporting"
+              action="activity_reporting_action"
+              sequence="50"
+              parent="all_in_one_schedule_management_root"/>
+    <menuitem id="menu_activity_configuration"
+              name="Configuration"
+              sequence="80"
+              parent="all_in_one_schedule_management_root"/>
+    <menuitem id="menu_activity_configuration_types"
+              name="Activity Types"
+              action="action_activity_type_configuration"
+              parent="menu_activity_configuration"
+              sequence="10"/>
+    <menuitem id="menu_activity_configuration_tags"
+              name="Activity Tags"
+              action="activity_tag_action"
+              parent="menu_activity_configuration"
+              sequence="20"/>
+    <menuitem id="menu_activity_configuration_settings"
+              name="Settings"
+              action="base_setup.action_general_configuration"
+              parent="menu_activity_configuration"
+              sequence="30"/>
+</odoo>

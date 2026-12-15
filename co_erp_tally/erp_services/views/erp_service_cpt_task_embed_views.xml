@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_contract_form_inherit_cpt_task_embed" model="ir.ui.view">
+        <field name="name">erp.service.contract.form.cpt.task.embed</field>
+        <field name="model">erp.service.contract</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_form_view"/>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="embed_task_id" invisible="1"/>
+                <field name="embed_task_is_closed" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='cpt_register_task_verify']" position="replace">
+                <page string="Description" name="cpt_embed_description">
+                    <group>
+                        <button name="action_open_embed_task" type="object" string="Open Full Task" class="btn-link"
+                                attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                        <field name="embed_task_id" readonly="1" attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('embed_task_id', '!=', False)]}">
+                        Link a project and task on this CPT to show task pages here.
+                    </div>
+                    <field name="embed_task_description" nolabel="1" widget="html"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                </page>
+                <page string="Timesheets" name="cpt_embed_timesheets">
+                    <field name="embed_task_timesheet_ids" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Timesheets">
+                            <field name="date"/>
+                            <field name="user_id"/>
+                            <field name="name"/>
+                            <field name="unit_amount" string="Duration" widget="timesheet_uom"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Extra Info" name="cpt_embed_extra_info">
+                    <group col="2" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <group>
+                            <field name="embed_task_parent_id"/>
+                            <field name="embed_task_active"/>
+                            <field name="embed_task_planned_hours" string="Hours Forecast"/>
+                        </group>
+                        <group>
+                            <field name="embed_task_remarks"/>
+                            <field name="embed_task_tag_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Subtask" name="cpt_embed_subtask">
+                    <field name="embed_task_child_ids" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree string="Subtasks">
+                            <field name="name" string="Task Title"/>
+                            <field name="user_id" string="Assign To"/>
+                            <field name="stage_id"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Check List" name="cpt_embed_check_list">
+                    <field name="embed_task_description_lines" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom">
+                            <field name="sr_no" readonly="1"/>
+                            <field name="description_line" required="1"/>
+                            <field name="is_create_task" nolabel="1"/>
+                            <field name="ticket_subtask_id"/>
+                            <field name="deadline"/>
+                            <field name="stage_id"/>
+                            <field name="description_line_2"/>
+                            <field name="description_line_3"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Activity Control" name="cpt_embed_activity_control">
+                    <group col="2" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <group>
+                            <field name="embed_task_activity_count" readonly="1"/>
+                            <field name="embed_task_activity_forecast_hours" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="embed_task_activity_actual_hours" readonly="1"/>
+                            <field name="embed_task_activity_variance_hours" readonly="1"/>
+                        </group>
+                    </group>
+                    <group string="Activity Control" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <field name="embed_task_activity_close_until_date"/>
+                        <button name="action_embed_close_activities_until_date" type="object" string="Close Activities" class="btn-secondary"/>
+                    </group>
+                </page>
+                <page string="Messaging Board" name="cpt_embed_messaging_board">
+                    <field name="embed_task_erp_message_board_html" nolabel="1" widget="erp_readonly_html" readonly="1"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                </page>
+                <page string="Doc Log" name="cpt_embed_documents">
+                    <field name="embed_task_erp_document_line_ids" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Doc Log" class="o_erp_task_doc_log_tree"
+                              create="true" delete="true">
+                            <field name="sequence" invisible="1"/>
+                            <field name="doc_sr" readonly="1" string="Doc Sr"/>
+                            <field name="name" string="Doc Name"/>
+                            <field name="attach_doc"
+                                   string="Attach Doc"
+                                   widget="erp_task_doc_clip_attach"
+                                   options="{'size': [48, 36]}"
+                                   filename="attach_doc_filename"/>
+                            <field name="attach_doc_filename" string="File Name" readonly="1" force_save="1"/>
+                            <field name="screenshot_log"
+                                   string="Screenshot"
+                                   widget="erp_task_doc_screenshot"
+                                   placeholder="Write text or paste text/image..."/>
+                            <field name="note" string="Remarks"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Doc Status" name="cpt_embed_registration_checklist">
+                    <group attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <field name="embed_task_registration_progress" widget="progressbar" readonly="1"/>
+                    </group>
+                    <field name="embed_task_registration_document_line_ids" nolabel="1"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Registration Documents" class="o_erp_registration_checklist_tree">
+                            <field name="sequence" widget="handle" string="Sr."/>
+                            <field name="name" string="Document / Actions"/>
+                            <field name="is_received" string="Received / Done"/>
+                            <button name="action_open_attachments" type="object" icon="fa-paperclip" string=""/>
+                            <field name="attachment_count" string="Files" readonly="1"/>
+                            <field name="time_minutes" string="TiM"/>
+                            <field name="note"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Activities" name="cpt_embed_activities">
+                    <field name="embed_task_all_activity_ids" nolabel="1" readonly="1"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree create="false" edit="false" delete="false" default_order="date_deadline">
+                            <field name="summary"/>
+                            <field name="act_id" string="ACT ID"/>
+                            <field name="activity_type_id"/>
+                            <field name="res_name" string="Source"/>
+                            <field name="date_deadline"/>
+                            <field name="cpabooks_activity_stagger_type" string="Stagger"/>
+                            <field name="user_id"/>
+                            <field name="state"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Payment Plan" name="cpt_embed_payment_plan">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="esd_paid_amount" string="Paid"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                    <field name="payment_plan_bucket_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </page>
+                <page string="Other Information" name="cpt_embed_other_information">
+                    <group col="2" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <group>
+                            <label for="embed_task_task_seq" string="TID"/>
+                            <div class="o_row">
+                                <field name="embed_task_task_seq" nolabel="1" readonly="1" class="oe_inline"/>
+                                <button name="action_embed_regenerate_task_tid" type="object" string="Reload TID" class="btn-link oe_inline"/>
+                            </div>
+                            <field name="embed_task_service_contract_id" string="Primary CPT" readonly="1"/>
+                            <button name="action_embed_open_service_contract" type="object" string="Open primary CPT" class="btn-link"
+                                    attrs="{'invisible': [('embed_task_service_contract_id', '=', False)]}"/>
+                        </group>
+                        <group>
+                            <field name="embed_task_active"/>
+                            <field name="embed_task_is_group"/>
+                            <field name="embed_task_parent_id" string="Parent task"/>
+                            <field name="embed_task_priority" widget="priority"/>
+                            <field name="embed_task_frequency_id" string="Freq"/>
+                            <field name="embed_task_remarks" string="Next Action"/>
+                            <field name="embed_task_last_action" string="Last Action"/>
+                            <field name="embed_task_date_start" string="Planned start"/>
+                            <field name="embed_task_tag_ids" widget="many2many_tags"/>
+                            <field name="embed_task_date_deadline" attrs="{'invisible': [('embed_task_is_closed', '=', True)]}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_form_inherit_cpt_task_embed" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.form.cpt.task.embed</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_line_form_view"/>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="embed_task_id" invisible="1"/>
+                <field name="embed_task_is_closed" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='cpt_cont_order_task_verify']" position="replace">
+                <page string="Description" name="cpt_cont_order_embed_description">
+                    <group>
+                        <button name="action_open_embed_task" type="object" string="Open Full Task" class="btn-link"
+                                attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                        <field name="embed_task_id" readonly="1" attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('embed_task_id', '!=', False)]}">
+                        Link a project and task on the parent CPT to show task pages here.
+                    </div>
+                    <field name="embed_task_description" nolabel="1" widget="html"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                </page>
+                <page string="Timesheets" name="cpt_cont_order_embed_timesheets">
+                    <field name="embed_task_timesheet_ids" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Timesheets">
+                            <field name="date"/>
+                            <field name="user_id"/>
+                            <field name="name"/>
+                            <field name="unit_amount" string="Duration" widget="timesheet_uom"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Extra Info" name="cpt_cont_order_embed_extra_info">
+                    <group col="2" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <group>
+                            <field name="embed_task_parent_id"/>
+                            <field name="embed_task_active"/>
+                            <field name="embed_task_planned_hours" string="Hours Forecast"/>
+                        </group>
+                        <group>
+                            <field name="embed_task_remarks"/>
+                            <field name="embed_task_tag_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Messaging Board" name="cpt_cont_order_embed_messaging_board">
+                    <field name="embed_task_erp_message_board_html" nolabel="1" widget="erp_readonly_html" readonly="1"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                </page>
+                <page string="Doc Log" name="cpt_cont_order_embed_documents">
+                    <field name="embed_task_erp_document_line_ids" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Doc Log" class="o_erp_task_doc_log_tree"
+                              create="true" delete="true">
+                            <field name="sequence" invisible="1"/>
+                            <field name="doc_sr" readonly="1" string="Doc Sr"/>
+                            <field name="name" string="Doc Name"/>
+                            <field name="attach_doc"
+                                   string="Attach Doc"
+                                   widget="erp_task_doc_clip_attach"
+                                   options="{'size': [48, 36]}"
+                                   filename="attach_doc_filename"/>
+                            <field name="attach_doc_filename" string="File Name" readonly="1" force_save="1"/>
+                            <field name="screenshot_log"
+                                   string="Screenshot"
+                                   widget="erp_task_doc_screenshot"
+                                   placeholder="Write text or paste text/image..."/>
+                            <field name="note" string="Remarks"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Doc Status" name="cpt_cont_order_embed_registration_checklist">
+                    <group attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <field name="embed_task_registration_progress" widget="progressbar" readonly="1"/>
+                    </group>
+                    <field name="embed_task_registration_document_line_ids" nolabel="1"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Registration Documents" class="o_erp_registration_checklist_tree">
+                            <field name="sequence" widget="handle" string="Sr."/>
+                            <field name="name" string="Document / Actions"/>
+                            <field name="is_received" string="Received / Done"/>
+                            <button name="action_open_attachments" type="object" icon="fa-paperclip" string=""/>
+                            <field name="attachment_count" string="Files" readonly="1"/>
+                            <field name="time_minutes" string="TiM"/>
+                            <field name="note"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Payment Plan" name="cpt_cont_order_embed_payment_plan">
+                    <field name="payment_plan_line_ids" nolabel="1"
+                           form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                        <tree string="Payment Plan" editable="bottom">
+                            <field name="sequence" string="Sr." widget="handle"/>
+                            <field name="esd_payment_date" string="ESD Date"/>
+                            <field name="esd_amount" string="ESD Amount"/>
+                            <field name="expense_spt_line_id" string="SPT 2"
+                                   context="{'payment_plan_spt2_display': 1}"
+                                   options="{'no_create': True}"/>
+                            <field name="expense_project_id" invisible="1"/>
+                            <field name="esd_allocated_amount" string="Allocated"/>
+                            <field name="esd_paid_amount" string="Paid"/>
+                            <field name="notes" string="Remarks"/>
+                            <field name="currency_id" invisible="1"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_cpt_cont_order_form_inherit_task_embed" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.cpt.cont.order.form.task.embed</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_cpt_cont_order_form_view"/>
+        <field name="priority">32</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="embed_task_is_closed" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='cpt_cont_order_task_embed']" position="replace">
+                <page string="Description" name="cpt_cont_order_embed_description">
+                    <group>
+                        <button name="action_open_embed_task" type="object" string="Open Full Task" class="btn-link"
+                                attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                        <field name="embed_task_id" readonly="1" attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                    </group>
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('embed_task_id', '!=', False)]}">
+                        Link a project and task on the parent CPT to show task pages here.
+                    </div>
+                    <field name="embed_task_description" nolabel="1" widget="html"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                </page>
+                <page string="Timesheets" name="cpt_cont_order_embed_timesheets">
+                    <field name="embed_task_timesheet_ids" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Timesheets">
+                            <field name="date"/>
+                            <field name="user_id"/>
+                            <field name="name"/>
+                            <field name="unit_amount" string="Duration" widget="timesheet_uom"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Extra Info" name="cpt_cont_order_embed_extra_info">
+                    <group col="2" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <group>
+                            <field name="embed_task_parent_id"/>
+                            <field name="embed_task_active"/>
+                            <field name="embed_task_planned_hours" string="Hours Forecast"/>
+                        </group>
+                        <group>
+                            <field name="embed_task_remarks"/>
+                            <field name="embed_task_tag_ids" widget="many2many_tags"/>
+                        </group>
+                    </group>
+                </page>
+                <page string="Messaging Board" name="cpt_cont_order_embed_messaging_board">
+                    <field name="embed_task_erp_message_board_html" nolabel="1" widget="erp_readonly_html" readonly="1"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                </page>
+                <page string="Doc Log" name="cpt_cont_order_embed_documents">
+                    <field name="embed_task_erp_document_line_ids" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Doc Log" class="o_erp_task_doc_log_tree"
+                              create="true" delete="true">
+                            <field name="sequence" invisible="1"/>
+                            <field name="doc_sr" readonly="1" string="Doc Sr"/>
+                            <field name="name" string="Doc Name"/>
+                            <field name="attach_doc"
+                                   string="Attach Doc"
+                                   widget="erp_task_doc_clip_attach"
+                                   options="{'size': [48, 36]}"
+                                   filename="attach_doc_filename"/>
+                            <field name="attach_doc_filename" string="File Name" readonly="1" force_save="1"/>
+                            <field name="screenshot_log"
+                                   string="Screenshot"
+                                   widget="erp_task_doc_screenshot"
+                                   placeholder="Write text or paste text/image..."/>
+                            <field name="note" string="Remarks"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Doc Status" name="cpt_cont_order_embed_registration_checklist">
+                    <group attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <field name="embed_task_registration_progress" widget="progressbar" readonly="1"/>
+                    </group>
+                    <field name="embed_task_registration_document_line_ids" nolabel="1"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Registration Documents" class="o_erp_registration_checklist_tree">
+                            <field name="sequence" widget="handle" string="Sr."/>
+                            <field name="name" string="Document / Actions"/>
+                            <field name="is_received" string="Received / Done"/>
+                            <button name="action_open_attachments" type="object" icon="fa-paperclip" string=""/>
+                            <field name="attachment_count" string="Files" readonly="1"/>
+                            <field name="time_minutes" string="TiM"/>
+                            <field name="note"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -38,5 +38,10 @@
     "original": "switchgear_cpa",
     "technical": "co_switchgear",
     "name": "Switchgear Production"
+  },
+  {
+    "original": "cpabooks_erp_tally",
+    "technical": "co_erp_tally",
+    "name": "ERP Services & Tally"
   }
 ]

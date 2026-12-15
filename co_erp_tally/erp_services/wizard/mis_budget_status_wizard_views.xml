@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_mis_budget_status_wizard_form" model="ir.ui.view">
+        <field name="name">mis.budget.status.wizard.form</field>
+        <field name="model">mis.budget.status.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Change Status">
+                <field name="mis_id" invisible="1"/>
+                <group>
+                    <field name="task_count" string="Selected tasks"/>
+                    <field name="status"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
+

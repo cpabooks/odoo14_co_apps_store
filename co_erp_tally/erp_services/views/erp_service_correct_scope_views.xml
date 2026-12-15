@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_backlog_correct_scope_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.backlog.correct.scope.wizard.form</field>
+        <field name="model">erp.service.backlog.correct.scope.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Backlog - Correct Scope">
+                <group>
+                    <group>
+                        <field name="correct_scope_for" widget="radio"/>
+                        <field name="available_filter_scope_ids" invisible="1"/>
+                        <field name="filter_current_scope_id"
+                               domain="[('id', 'in', available_filter_scope_ids)]"
+                               placeholder="e.g. Audit Support"
+                               options="{'no_create': True}"/>
+                        <field name="show_mode" widget="radio"/>
+                        <field name="scope_register_task_id" invisible="1"/>
+                        <field name="scope_register_project_id" invisible="1"/>
+                    </group>
+                    <group>
+                        <field name="correction_count" readonly="1"/>
+                    </group>
+                </group>
+                <group string="Preview">
+                    <field name="preview_html" nolabel="1" widget="erp_readonly_html" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_apply_corrections" type="object"
+                            string="Apply Corrections" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_form_inherit_scope_correction" model="ir.ui.view">
+        <field name="name">erp.service.contract.form.scope.correction</field>
+        <field name="model">erp.service.contract</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_form_inherit_cpt_task_embed"/>
+        <field name="priority">45</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='cpt_embed_description']" position="before">
+                <page string="Scope Correction" name="cpt_scope_correction">
+                    <group col="2">
+                        <group string="Task Scope">
+                            <field name="scope_correction_task_name" readonly="1"/>
+                            <field name="scope_task_current_id" readonly="1"/>
+                            <field name="correct_scope_task_id"/>
+                            <button name="action_apply_correct_scope_task" type="object" string="Apply Task Scope" class="btn-primary"/>
+                        </group>
+                        <group string="Project Scope">
+                            <field name="scope_correction_project_name" readonly="1"/>
+                            <field name="scope_project_current_id" readonly="1"/>
+                            <field name="correct_scope_project_id"/>
+                            <button name="action_apply_correct_scope_project" type="object" string="Apply Project Scope" class="btn-primary"/>
+                        </group>
+                    </group>
+                    <button name="action_open_backlog_correct_scope" type="object" string="Open Backlog - Correct Scope" class="btn-secondary"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_cont_order_form_inherit_scope_correction" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.cont.order.form.scope.correction</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_cpt_cont_order_form_inherit_task_embed"/>
+        <field name="priority">45</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='cpt_cont_order_embed_description']" position="before">
+                <page string="Scope Correction" name="cpt_cont_order_scope_correction">
+                    <group col="2">
+                        <group string="Task Scope">
+                            <field name="scope_correction_task_name" readonly="1"/>
+                            <field name="scope_task_current_id" readonly="1"/>
+                            <field name="correct_scope_task_id"/>
+                            <button name="action_apply_correct_scope_task" type="object" string="Apply Task Scope" class="btn-primary"/>
+                        </group>
+                        <group string="Project Scope">
+                            <field name="scope_correction_project_name" readonly="1"/>
+                            <field name="scope_project_current_id" readonly="1"/>
+                            <field name="correct_scope_project_id"/>
+                            <button name="action_apply_correct_scope_project" type="object" string="Apply Project Scope" class="btn-primary"/>
+                        </group>
+                    </group>
+                    <button name="action_open_backlog_correct_scope" type="object" string="Open Backlog - Correct Scope" class="btn-secondary"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Upgrade-safe: old view xmlid can already be deleted in some DBs. -->
+</odoo>

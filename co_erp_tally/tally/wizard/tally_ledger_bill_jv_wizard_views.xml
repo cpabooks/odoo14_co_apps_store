@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_tally_ledger_bill_jv_wizard_form" model="ir.ui.view">
+        <field name="name">tally.ledger.bill.jv.wizard.form</field>
+        <field name="model">tally.ledger.bill.jv.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create JV as per Vendor Bill">
+                <field name="wizard_type" invisible="1"/>
+                <header>
+                    <button name="action_swap_accounts" type="object" string="Swap"
+                            class="btn-secondary"
+                            title="Swap debit and credit accounts on header and all lines"/>
+                </header>
+                <group>
+                    <group>
+                        <field name="company_id" readonly="1"/>
+                        <field name="journal_id"/>
+                        <field name="partner_id"/>
+                    </group>
+                    <group>
+                        <field name="debit_account_id"/>
+                        <field name="credit_account_id"/>
+                        <field name="monthly_provision_amount"
+                               attrs="{'invisible': [('wizard_type', 'in', ('vendor_bill', 'year_closing', 'mej_adj'))]}"/>
+                        <field name="missed_months_label" readonly="1"
+                               attrs="{'invisible': [('wizard_type', 'not in', ('no_bill', 'mej_adj'))]}"/>
+                        <field name="single_date"
+                               attrs="{'invisible': [('wizard_type', '!=', 'mej_adj')]}"/>
+                        <field name="difference_amount" readonly="1"
+                               attrs="{'invisible': [('wizard_type', '!=', 'year_closing')]}"/>
+                        <field name="repeat_count"
+                               attrs="{'invisible': [('wizard_type', '!=', 'pass_monthly')]}"/>
+                    </group>
+                </group>
+                <p attrs="{'invisible': [('wizard_type', '!=', 'vendor_bill')]}">
+                    One journal per month: Expense debit, Accrued credit.
+                    Amount is vendor bill without tax. Change accounts or amounts, remove a month, then Confirm all.
+                </p>
+                <p attrs="{'invisible': [('wizard_type', '!=', 'year_closing')]}">
+                    One year-closing JV for the difference shown above.
+                    Positive difference books expense debit; negative reverses (Swap if needed). Confirm to post.
+                </p>
+                <p attrs="{'invisible': [('wizard_type', '!=', 'pass_monthly')]}">
+                    Pass monthly provision JV(s). Repeat months adds the next months at the monthly provision amount (default 1).
+                </p>
+                <p attrs="{'invisible': [('wizard_type', '!=', 'no_bill')]}">
+                    Missing months are prepared using the average booked monthly activity for this period.
+                    Expense debit, Provision credit — edit dates, accounts, or amounts before Confirm.
+                </p>
+                <p attrs="{'invisible': [('wizard_type', '!=', 'mej_adj')]}">
+                    Reclass no-bill months: Debit this accrued ledger
+                    (Utility Water &amp; Electricity Accrued), Credit Accrued general
+                    so the extra credit nets to nil. Each line uses that month’s last day.
+                </p>
+                <field name="line_ids">
+                    <tree editable="bottom">
+                        <field name="company_id" invisible="1"/>
+                        <field name="date"/>
+                        <field name="month_label"/>
+                        <field name="amount"/>
+                        <field name="debit_account_id"/>
+                        <field name="credit_account_id"/>
+                        <field name="name"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                    <button name="action_confirm" type="object" string="Confirm create all months"
+                            class="btn-primary"/>
+                    <button name="action_set_month_end_dates" type="object"
+                            string="Month-end dates" class="btn-secondary"
+                            attrs="{'invisible': [('wizard_type', '!=', 'mej_adj')]}"/>
+                    <button name="action_pass_on_single_date" type="object"
+                            string="Pass on single date" class="btn-primary"
+                            attrs="{'invisible': [('wizard_type', '!=', 'mej_adj')]}"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

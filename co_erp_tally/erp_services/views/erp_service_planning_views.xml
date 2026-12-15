@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_planning_form_view" model="ir.ui.view">
+        <field name="name">erp.service.planning.form</field>
+        <field name="model">erp.service.planning</field>
+        <field name="arch" type="xml">
+            <form string="ERP Service Planning" create="false" edit="true" delete="false">
+                <header>
+                    <button name="action_refresh" type="object" string="Refresh" class="oe_highlight" attrs="{'invisible': True}"/>
+                    <button name="action_show_monthly" type="object" string="Show Monthly" attrs="{'invisible': True}"/>
+                    <button name="action_show_daily" type="object" string="Show Daily" attrs="{'invisible': True}"/>
+                    <button name="action_show_project_wise" type="object" string="Show Project Wise" attrs="{'invisible': True}"/>
+                    <button name="action_show_task_wise" type="object" string="Show Task Wise" attrs="{'invisible': True}"/>
+                    <button name="action_show_activity_wise" type="object" string="Show Activity Wise" attrs="{'invisible': True}"/>
+                    <button name="action_expand_all" type="object" string="Expand All" attrs="{'invisible': True}"/>
+                    <button name="action_collapse_all" type="object" string="Collapse" attrs="{'invisible': True}"/>
+                    <button name="action_toggle_edit_mode" type="object" string="Editing Mode" attrs="{'invisible': True}"/>
+                    <button name="action_toggle_edit_mode" type="object" string="Report Mode" attrs="{'invisible': True}"/>
+                    <button name="action_close_activities_until_date" type="object" string="Close Activities" attrs="{'invisible': True}"/>
+                    <button name="action_reset_past_activities" type="object" string="Activity Reset" attrs="{'invisible': True}"/>
+                    <button name="action_export_excel" type="object" string="Export to Excel" attrs="{'invisible': True}"/>
+                </header>
+                <sheet>
+                    <group string="Planning Overview Filters" col="4">
+                        <field name="section"/>
+                        <field name="month_anchor"/>
+                        <field name="company_id"/>
+                        <field name="assigned_user_id"/>
+                        <field name="customer_id"/>
+                        <field name="project_filter_id"/>
+                        <field name="scope_filter_id"/>
+                        <field name="period_filter"/>
+                    </group>
+                    <group string="View Options" col="4">
+                        <field name="detail_level" string="Expand"/>
+                        <field name="print_status_filter"/>
+                        <field name="edit_mode" widget="boolean_toggle"/>
+                        <field name="wrap_lines" widget="boolean_toggle" string="Wrap Lines"/>
+                    </group>
+                    <field name="html_content" nolabel="1" widget="erp_readonly_html" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_planning_overview_action" model="ir.actions.server">
+        <field name="name">Planning Overview</field>
+        <field name="model_id" ref="model_erp_service_planning"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.planning'].open_planning_action('project')</field>
+    </record>
+
+    <record id="erp_service_planning_contract_action" model="ir.actions.server">
+        <field name="name">Contract Overdues</field>
+        <field name="model_id" ref="model_erp_service_planning"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.planning'].open_planning_action('contract')</field>
+    </record>
+
+    <record id="erp_service_planning_project_action" model="ir.actions.server">
+        <field name="name">Project Overdues</field>
+        <field name="model_id" ref="model_erp_service_planning"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.planning'].open_planning_action('project')</field>
+    </record>
+
+    <record id="erp_service_planning_task_action" model="ir.actions.server">
+        <field name="name">Task Overdues</field>
+        <field name="model_id" ref="model_erp_service_planning"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.planning'].open_planning_action('task')</field>
+    </record>
+
+    <record id="erp_service_planning_activity_action" model="ir.actions.server">
+        <field name="name">Activity Overdues</field>
+        <field name="model_id" ref="model_erp_service_planning"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.planning'].open_planning_action('activity')</field>
+    </record>
+
+    <record id="erp_service_planning_timesheet_action" model="ir.actions.server">
+        <field name="name">Timesheet Overdues</field>
+        <field name="model_id" ref="model_erp_service_planning"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.planning'].open_planning_action('timesheet')</field>
+    </record>
+
+    <record id="erp_service_planning_attendance_action" model="ir.actions.server">
+        <field name="name">Attendance Overdues</field>
+        <field name="model_id" ref="model_erp_service_planning"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.planning'].open_planning_action('attendance')</field>
+    </record>
+</odoo>

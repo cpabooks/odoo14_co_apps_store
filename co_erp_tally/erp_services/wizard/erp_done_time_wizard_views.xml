@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_done_time_wizard_view_form" model="ir.ui.view">
+        <field name="name">erp.done.time.wizard.form</field>
+        <field name="model">erp.done.time.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Done: Time Spent" class="o_erp_done_time_form">
+                <div class="d-flex align-items-center mb-2" style="gap:12px;">
+                    <button name="action_done_selected_without_ts" type="object" string="Not sent to TS"
+                            class="btn-secondary" title="Mark the selected rows done without a timesheet line. Nothing selected: all rows."
+                            confirm="Mark the selected rows done without timesheet? If no row is selected, ALL rows are marked done without timesheet."/>
+                    <span class="text-muted">How much time did it take? Time Spent is required. It is saved to the Timesheet. Note: what was done (shows in the print). Not sent to TS: done without timesheet (nothing selected = all rows).</span>
+                </div>
+                <div class="d-flex align-items-center mb-1" style="gap:6px;padding-left:8px;">
+                    <field name="select_all" nolabel="1"/>
+                    <label for="select_all" string="Select all" class="mb-0"/>
+                </div>
+                <field name="line_ids" nolabel="1">
+                    <tree editable="bottom" create="false" delete="false">
+                        <field name="selected" string="Select"/>
+                        <field name="res_model" force_save="1"/>
+                        <field name="res_id" invisible="1" force_save="1"/>
+                        <field name="name" force_save="1"/>
+                        <field name="task_id" invisible="1" force_save="1"/>
+                        <field name="project_id" options="{'no_create': True}"/>
+                        <button name="action_done_without_ts" type="object" string="Not sent to TS"
+                                class="btn-link" title="Mark this row done without a timesheet line"/>
+                        <field name="est_hours" widget="float_time" force_save="1"/>
+                        <field name="hours" widget="float_time"/>
+                        <field name="note" placeholder="What was done (optional)"/>
+                    </tree>
+                </field>
+                <group>
+                    <field name="feedback" placeholder="Feedback (optional)"/>
+                    <field name="schedule_next" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Done" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

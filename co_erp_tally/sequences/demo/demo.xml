@@ -1,0 +1,30 @@
+<odoo>
+    <data>
+<!--
+          <record id="sequences_object0" model="co_erp_tally.co_erp_tally">
+            <field name="name">Object 0</field>
+            <field name="value">0</field>
+          </record>
+
+          <record id="sequences_object1" model="co_erp_tally.co_erp_tally">
+            <field name="name">Object 1</field>
+            <field name="value">10</field>
+          </record>
+
+          <record id="sequences_object2" model="co_erp_tally.co_erp_tally">
+            <field name="name">Object 2</field>
+            <field name="value">20</field>
+          </record>
+
+          <record id="sequences_object3" model="co_erp_tally.co_erp_tally">
+            <field name="name">Object 3</field>
+            <field name="value">30</field>
+          </record>
+
+          <record id="sequences_object4" model="co_erp_tally.co_erp_tally">
+            <field name="name">Object 4</field>
+            <field name="value">40</field>
+          </record>
+-->
+    </data>
+</odoo>

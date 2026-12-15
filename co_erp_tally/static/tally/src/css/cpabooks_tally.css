@@ -1,0 +1,2883 @@
+.cpa_mis_budget_sheet {
+    background: linear-gradient(180deg, #f4efe6 0%, #fbf8f2 40%, #ffffff 100%);
+}
+
+.cpa_mis_budget_banner {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    border-radius: 18px;
+    background: linear-gradient(135deg, #5f7386 0%, #6e8393 52%, #7d8f9d 100%);
+    color: #fff;
+}
+
+.cpa_mis_budget_banner .o_field_widget,
+.cpa_mis_budget_banner .o_form_label,
+.cpa_mis_budget_banner h1 {
+    color: #fff;
+}
+
+.cpa_mis_budget_banner_meta {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr);
+    gap: 12px;
+    min-width: 240px;
+}
+
+.cpa_mis_budget_cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.cpa_budget_card {
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: #fff;
+    border: 1px solid #d7e8e2;
+    box-shadow: 0 12px 24px rgba(15, 50, 57, 0.08);
+}
+
+.cpa_budget_card .o_field_widget {
+    font-size: 22px;
+    font-weight: 700;
+    color: #164d55;
+}
+
+.cpa_budget_card_label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #31576d;
+}
+
+.cpa_section_title {
+    margin-top: 18px;
+    color: #4b5e6c;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.cpa_budget_summary_matrix .o_group {
+    background: #fff;
+    border: 1px solid #d7e8e2;
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.cpa_budget_tree table thead th {
+    color: #fff;
+    font-weight: 700;
+    font-size: 14px;
+    padding: 8px 6px !important;
+    white-space: nowrap;
+}
+
+.cpa_budget_tree_actual table thead th {
+    background: #748897;
+}
+
+.cpa_budget_tree_ly table thead th {
+    background: #82929d;
+}
+
+.cpa_budget_tree_payment table thead th {
+    background: #9a8872;
+}
+
+.cpa_budget_tree_budget table thead th {
+    background: #7b8f9f;
+}
+
+.cpa_budget_tree_budget_ly table thead th {
+    background: #8a949e;
+}
+
+.cpa_budget_tree_forecast table thead th {
+    background: #738a9c;
+}
+
+.cpa_budget_tree_forecast table tbody tr.o_data_row.o_line_section td,
+.cpa_budget_tree_forecast table tbody tr.o_data_row.o_is_line_section td,
+.cpa_budget_tree_forecast .o_list_table tbody tr.o_line_section td,
+.cpa_budget_tree_forecast .o_list_table tbody tr.o_is_line_section td {
+    background: #d8d0c4 !important;
+    color: #243443 !important;
+    font-weight: 700 !important;
+    border-top: 1px solid #b5aa9b !important;
+    border-bottom: 1px solid #b5aa9b !important;
+}
+
+.cpa_budget_tree_forecast table tbody tr.o_data_row.o_line_section td .o_field_widget,
+.cpa_budget_tree_forecast table tbody tr.o_data_row.o_line_section td span,
+.cpa_budget_tree_forecast table tbody tr.o_data_row.o_line_section td div,
+.cpa_budget_tree_forecast table tbody tr.o_data_row.o_is_line_section td .o_field_widget,
+.cpa_budget_tree_forecast table tbody tr.o_data_row.o_is_line_section td span,
+.cpa_budget_tree_forecast table tbody tr.o_data_row.o_is_line_section td div,
+.cpa_budget_tree_forecast .o_list_table tbody tr.o_line_section td .o_field_widget,
+.cpa_budget_tree_forecast .o_list_table tbody tr.o_line_section td span,
+.cpa_budget_tree_forecast .o_list_table tbody tr.o_line_section td div,
+.cpa_budget_tree_forecast .o_list_table tbody tr.o_is_line_section td .o_field_widget,
+.cpa_budget_tree_forecast .o_list_table tbody tr.o_is_line_section td span,
+.cpa_budget_tree_forecast .o_list_table tbody tr.o_is_line_section td div {
+    color: #243443 !important;
+    font-weight: 700 !important;
+}
+
+.cpa_budget_tree_forecast table tbody tr.cpa_forecast_section_row td,
+.cpa_budget_tree_forecast .o_list_table tbody tr.cpa_forecast_section_row td {
+    background: #d8d0c4 !important;
+    color: #243443 !important;
+    font-weight: 700 !important;
+    border-top: 1px solid #b5aa9b !important;
+    border-bottom: 1px solid #b5aa9b !important;
+}
+
+.cpa_budget_tree_forecast table tbody tr.cpa_forecast_section_row td .o_field_widget,
+.cpa_budget_tree_forecast table tbody tr.cpa_forecast_section_row td span,
+.cpa_budget_tree_forecast table tbody tr.cpa_forecast_section_row td div,
+.cpa_budget_tree_forecast .o_list_table tbody tr.cpa_forecast_section_row td .o_field_widget,
+.cpa_budget_tree_forecast .o_list_table tbody tr.cpa_forecast_section_row td span,
+.cpa_budget_tree_forecast .o_list_table tbody tr.cpa_forecast_section_row td div {
+    color: #243443 !important;
+    font-weight: 700 !important;
+}
+
+.cpa_budget_tree_alloc table thead th {
+    background: #738a9c;
+}
+
+.cpa_budget_tree table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.cpa_budget_tree tbody td,
+.cpa_budget_tree .o_list_table tbody td {
+    font-size: 14px;
+    padding: 8px 6px !important;
+    white-space: nowrap;
+}
+
+.cpa_budget_tree .o_list_view tbody td.o_selected_row,
+.cpa_budget_tree .o_list_table tbody td.o_selected_row,
+.cpa_budget_tree .o_list_view tbody td:focus-within,
+.cpa_budget_tree .o_list_table tbody td:focus-within {
+    background: rgba(115, 138, 156, 0.12) !important;
+}
+
+.cpa_budget_tree input,
+.cpa_budget_tree textarea,
+.cpa_budget_tree select,
+.cpa_budget_tree .o_input {
+    min-height: 30px;
+    font-size: 15px !important;
+    line-height: 1.35 !important;
+    padding: 4px 6px !important;
+    caret-color: #102a43;
+}
+
+.cpa_budget_tree .o_list_number,
+.cpa_budget_tree .o_list_number_th,
+.cpa_budget_tree td.text-right,
+.cpa_budget_tree th.text-right {
+    text-align: right !important;
+}
+
+.cpa_budget_tree td[data-name="sequence"],
+.cpa_budget_tree th[data-name="sequence"] {
+    width: 52px !important;
+}
+
+.cpa_budget_tree td[data-name="name"],
+.cpa_budget_tree th[data-name="name"] {
+    width: 140px !important;
+}
+
+.cpa_budget_tree td[data-name="partner_id"],
+.cpa_budget_tree th[data-name="partner_id"] {
+    width: 96px !important;
+}
+
+.cpa_budget_tree td[data-name="income_account_id"],
+.cpa_budget_tree th[data-name="income_account_id"],
+.cpa_budget_tree td[data-name="expense_account_id"],
+.cpa_budget_tree th[data-name="expense_account_id"] {
+    width: 108px !important;
+}
+
+.cpa_budget_tree th[data-name*="opening"],
+.cpa_budget_tree th[data-name*="income_cm"],
+.cpa_budget_tree th[data-name*="income_nm"],
+.cpa_budget_tree th[data-name*="income_pm"],
+.cpa_budget_tree th[data-name*="income_net_bln"],
+.cpa_budget_tree th[data-name*="income_allocated_amount"],
+.cpa_budget_tree th[data-name*="income_pending_amount"],
+.cpa_budget_tree th[data-name*="expense_cm"],
+.cpa_budget_tree th[data-name*="expense_nm"],
+.cpa_budget_tree th[data-name*="expense_pm"],
+.cpa_budget_tree th[data-name*="expense_net_bln"],
+.cpa_budget_tree th[data-name*="expense_allocated_amount"],
+.cpa_budget_tree th[data-name*="expense_pending_amount"],
+.cpa_budget_tree td[data-name*="opening"],
+.cpa_budget_tree td[data-name*="income_cm"],
+.cpa_budget_tree td[data-name*="income_nm"],
+.cpa_budget_tree td[data-name*="income_pm"],
+.cpa_budget_tree td[data-name*="income_net_bln"],
+.cpa_budget_tree td[data-name*="income_allocated_amount"],
+.cpa_budget_tree td[data-name*="income_pending_amount"],
+.cpa_budget_tree td[data-name*="expense_cm"],
+.cpa_budget_tree td[data-name*="expense_nm"],
+.cpa_budget_tree td[data-name*="expense_pm"],
+.cpa_budget_tree td[data-name*="expense_net_bln"],
+.cpa_budget_tree td[data-name*="expense_allocated_amount"],
+.cpa_budget_tree td[data-name*="expense_pending_amount"] {
+    width: 76px !important;
+}
+
+.cpa_budget_tree_forecast .o_list_table tfoot td,
+.cpa_budget_tree_forecast table tfoot td {
+    font-size: 14px;
+    font-weight: 700;
+    background: #ece4d8;
+    color: #243443;
+}
+
+.cpa_budget_tree_forecast .o_list_table tfoot td:first-child::after,
+.cpa_budget_tree_forecast table tfoot td:first-child::after {
+    content: "TOTAL";
+    display: inline-block;
+    font-weight: 800;
+    color: #243443;
+}
+
+.cpa_tally_home_card {
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.cpa_tally_home_shell {
+    padding: 20px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at top left, rgba(255, 215, 160, 0.55), transparent 28%),
+        radial-gradient(circle at top right, rgba(121, 182, 255, 0.30), transparent 24%),
+        linear-gradient(180deg, #fff9ef 0%, #f6f8fb 55%, #eef3f8 100%);
+}
+
+.cpa_tally_home_banner {
+    margin-bottom: 20px;
+    padding: 22px 26px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #183153 0%, #255f85 48%, #348f8a 100%);
+    color: #fff;
+    box-shadow: 0 18px 36px rgba(24, 49, 83, 0.18);
+}
+
+.cpa_tally_home_eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.78);
+}
+
+.cpa_tally_home_title {
+    margin: 0;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.1;
+    color: #fff;
+}
+
+.cpa_tally_home_subtitle {
+    margin: 10px 0 0;
+    max-width: 720px;
+    font-size: 16px;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.86);
+}
+
+.cpa_tally_home_grid {
+    margin: 0 -8px;
+}
+
+.cpa_tally_home_grid > div {
+    margin-bottom: 16px;
+    padding: 0 8px;
+}
+
+.cpa_tally_panel_card {
+    height: 100%;
+    min-height: 100%;
+    padding: 20px 18px 18px;
+    border-radius: 22px;
+    border: 1px solid rgba(23, 43, 77, 0.08);
+    box-shadow: 0 16px 34px rgba(15, 23, 42, 0.08);
+}
+
+.cpa_tally_panel_masters {
+    background: linear-gradient(180deg, #fff2d8 0%, #fffaf0 100%);
+}
+
+.cpa_tally_panel_transactions {
+    background: linear-gradient(180deg, #eaf8ee 0%, #f7fdf8 100%);
+}
+
+.cpa_tally_panel_reports {
+    background: linear-gradient(180deg, #ebf3ff 0%, #f8fbff 100%);
+}
+
+.cpa_tally_panel_controls {
+    background: linear-gradient(180deg, #f4edff 0%, #fbf9ff 100%);
+}
+
+.cpa_tally_panel_head {
+    margin-bottom: 14px;
+}
+
+.cpa_tally_panel_head h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 800;
+    color: #14213d;
+}
+
+.cpa_tally_panel_kicker {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    background: rgba(20, 33, 61, 0.08);
+    color: #334155;
+}
+
+.cpa_tally_action_list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.cpa_tally_home_action {
+    display: block;
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.82) !important;
+    color: #132238 !important;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.35;
+    text-align: left;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.cpa_tally_home_action:hover,
+.cpa_tally_home_action:focus {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    transform: translateY(-1px);
+    box-shadow: 0 14px 26px rgba(15, 23, 42, 0.10);
+}
+
+.cpa_tally_panel_masters .cpa_tally_home_action {
+    border-left: 5px solid #f59e0b;
+}
+
+.cpa_tally_panel_transactions .cpa_tally_home_action {
+    border-left: 5px solid #22c55e;
+}
+
+.cpa_tally_panel_reports .cpa_tally_home_action {
+    border-left: 5px solid #3b82f6;
+}
+
+.cpa_tally_panel_controls .cpa_tally_home_action {
+    border-left: 5px solid #8b5cf6;
+}
+
+@media (max-width: 991.98px) {
+    .cpa_tally_home_title {
+        font-size: 28px;
+    }
+
+    .cpa_tally_panel_head h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cpa_tally_home_shell {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .cpa_tally_home_banner {
+        padding: 18px 18px 16px;
+        border-radius: 18px;
+    }
+
+    .cpa_tally_home_title {
+        font-size: 24px;
+    }
+
+    .cpa_tally_home_subtitle {
+        font-size: 14px;
+    }
+
+    .cpa_tally_home_action {
+        font-size: 15px;
+    }
+}
+
+.cpa_summary_wrapper {
+    display: grid;
+    gap: 18px;
+}
+
+.cpa_summary_block {
+    background: #fbf8f2;
+    border: 1px solid #d8d0c4;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 16px rgba(31, 58, 79, 0.06);
+}
+
+.cpa_summary_block h3 {
+    margin: 0 0 12px;
+    color: #233646;
+    font-weight: 700;
+    font-size: 18px;
+    white-space: nowrap;
+}
+
+.cpa_summary_table {
+    table-layout: fixed;
+    width: 100%;
+}
+
+.cpa_summary_table thead th {
+    background: #738a9c;
+    color: #fff;
+    font-size: 14px;
+    padding: 8px;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.cpa_summary_table tbody tr.cpa_forecast_grand td {
+    background: #647987;
+    color: #fff;
+    font-weight: 800;
+}
+
+.cpa_summary_table tbody tr.cpa_forecast_section_total td {
+    background: #e1d9cd;
+    color: #243443;
+    font-weight: 800;
+}
+
+.cpa_summary_table td.text-right {
+    text-align: right;
+}
+
+.cpa_summary_table tbody td,
+.cpa_summary_table tfoot td {
+    font-size: 14px;
+    padding: 8px;
+    white-space: nowrap;
+}
+
+.cpa_col_sr { width: 52px; }
+.cpa_col_name { width: 140px; }
+.cpa_col_ledger { width: 108px; }
+.cpa_col_partner { width: 96px; }
+.cpa_col_amt { width: 76px; }
+.cpa_col_note { width: 120px; }
+
+.cpa_summary_total td {
+    background: #e8e1d6;
+    color: #243443;
+    font-weight: 700;
+}
+
+.cpa_fd_root {
+    --cpa-fd-paper: #f5f3ee;
+    --cpa-fd-card: #fffdfa;
+    --cpa-fd-line: rgba(56, 69, 80, 0.12);
+    --cpa-fd-text: #243443;
+    --cpa-fd-muted: #6e7c86;
+    --cpa-fd-accent: #5e7d95;
+    --cpa-fd-accent-2: #31576d;
+    background:
+        radial-gradient(circle at top right, rgba(79, 111, 141, 0.10), transparent 30%),
+        linear-gradient(180deg, #f3f6f8 0%, #e8edf1 100%);
+    border: 1px solid rgba(77, 92, 103, 0.08);
+    border-radius: 24px;
+    color: var(--cpa-fd-text);
+    margin-bottom: 18px;
+    padding: 22px;
+}
+
+.cpa_fd_hero {
+    margin-bottom: 18px;
+}
+
+.cpa_fd_eyebrow {
+    color: var(--cpa-fd-muted);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.cpa_fd_title {
+    color: #192532;
+    font-family: Cambria, Georgia, "Times New Roman", serif;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.cpa_fd_subtitle {
+    color: var(--cpa-fd-muted);
+    font-size: 14px;
+    margin-top: 6px;
+}
+
+.cpa_fd_card_grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    margin-bottom: 18px;
+}
+
+.cpa_fd_card {
+    background: var(--cpa-fd-card);
+    border: 1px solid rgba(77, 92, 103, 0.08);
+    border-radius: 22px;
+    box-shadow: 0 20px 40px rgba(74, 57, 36, 0.08);
+    min-height: 116px;
+    padding: 18px;
+}
+
+.cpa_fd_card_label {
+    color: var(--cpa-fd-muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cpa_fd_card_value {
+    color: #1d2a38;
+    font-size: 30px;
+    font-weight: 700;
+    margin-top: 12px;
+}
+
+.cpa_fd_warm {
+    background: linear-gradient(180deg, rgba(251, 239, 207, 0.98), rgba(255, 251, 243, 0.94));
+}
+
+.cpa_fd_cool {
+    background: linear-gradient(180deg, rgba(219, 242, 227, 0.98), rgba(245, 252, 247, 0.92));
+}
+
+.cpa_fd_panel {
+    background: var(--cpa-fd-card);
+    border: 1px solid rgba(77, 92, 103, 0.08);
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(74, 57, 36, 0.08);
+    margin-bottom: 18px;
+    padding: 18px;
+}
+
+.cpa_fd_panel_head {
+    color: #1e2c3a;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 14px;
+}
+
+.cpa_fd_table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.cpa_fd_table thead th {
+    border-bottom: 1px solid var(--cpa-fd-line);
+    color: var(--cpa-fd-muted);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 10px 8px;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.cpa_fd_table th.cpa_fd_num,
+.cpa_fd_table td.cpa_fd_num {
+    text-align: right;
+}
+
+.cpa_fd_table tbody td,
+.cpa_fd_table tfoot td {
+    border-bottom: 1px solid rgba(77, 92, 103, 0.08);
+    font-size: 13px;
+    padding: 10px 8px;
+    white-space: nowrap;
+}
+
+.cpa_fd_grand td {
+    background: #d7e3eb;
+    color: #1f2f3d;
+    font-weight: 700;
+}
+
+.cpa_fd_section_row td {
+    background: #eef3f6;
+    color: #1f2f3d;
+    font-weight: 700;
+}
+
+.cpa_fd_groups {
+    display: grid;
+    gap: 12px;
+}
+
+.cpa_fd_group {
+    background: #fff;
+    border: 1px solid var(--cpa-fd-line);
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.cpa_fd_group_head {
+    align-items: center;
+    background: linear-gradient(135deg, #2d3c4e, #475d75);
+    color: #fff;
+    cursor: pointer;
+    display: grid;
+    gap: 12px;
+    grid-template-columns: 90px minmax(220px, 1.4fr) minmax(180px, 1fr) repeat(4, minmax(90px, auto));
+    list-style: none;
+    padding: 14px 16px;
+}
+
+.cpa_fd_group_head::-webkit-details-marker {
+    display: none;
+}
+
+.cpa_fd_group_code,
+.cpa_fd_group_title,
+.cpa_fd_group_value {
+    font-weight: 700;
+}
+
+.cpa_fd_group_bar {
+    background: rgba(255, 255, 255, 0.18);
+    border-radius: 999px;
+    display: block;
+    height: 10px;
+    overflow: hidden;
+    width: 100%;
+}
+
+.cpa_fd_group_bar span {
+    background: linear-gradient(135deg, #ca6a3b, #9e4e29);
+    display: block;
+    height: 100%;
+}
+
+.cpa_fd_group_body {
+    padding: 14px 16px 8px;
+}
+
+.cpa_fd_group_total td {
+    background: #f6f1e8;
+    color: #1f2f3d;
+    font-weight: 700;
+}
+
+.cpa_fd_empty {
+    color: var(--cpa-fd-muted);
+    padding: 8px 2px;
+}
+
+.cpa_forecast_controls {
+    margin: 8px 0 14px;
+}
+
+.cpa_mis_budget_sheet .cpa_section_title,
+.cpa_mis_budget_sheet .cpa_section_title .o_horizontal_separator,
+.cpa_mis_budget_sheet .cpa_section_title span {
+    white-space: nowrap;
+}
+
+.cpa_forecast_selector_wrap {
+    align-items: center;
+    display: flex;
+    gap: 12px;
+}
+
+.cpa_forecast_selector_label {
+    color: #233646;
+    font-size: 15px;
+    font-weight: 700;
+    margin: 0;
+    white-space: nowrap;
+}
+
+.cpa_forecast_view_select {
+    background: #fffaf2;
+    border: 1px solid #c6b8a5;
+    border-radius: 8px;
+    color: #233646;
+    font-size: 15px;
+    min-width: 220px;
+    padding: 8px 12px;
+    white-space: nowrap;
+}
+
+.cpa_forecast_allocation_subrow td {
+    background: #f3efe4;
+    color: #334e68;
+    font-size: 14px;
+}
+
+.cpa_forecast_allocation_name {
+    font-weight: 700;
+}
+
+@media (max-width: 1280px) {
+    .cpa_fd_card_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .cpa_fd_group_head {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 767px) {
+    .cpa_fd_root {
+        padding: 16px;
+    }
+
+    .cpa_fd_card_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cpa_fd_title {
+        font-size: 26px;
+    }
+}
+
+.cpa_tally_home_card {
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.o_kanban_view.o_kanban_ungrouped .o_kanban_record:has(.cpa_tally_home_card),
+.o_kanban_view .o_kanban_record:has(.cpa_tally_home_card) {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+}
+
+.o_kanban_view.o_kanban_ungrouped .o_kanban_record:has(.cpa_tally_home_card) .o_kanban_record_top,
+.o_kanban_view .o_kanban_record:has(.cpa_tally_home_card) .o_kanban_record_top {
+    display: none;
+}
+
+.o_kanban_view.o_kanban_ungrouped .o_kanban_record:has(.cpa_tally_home_card) .o_kanban_record_body,
+.o_kanban_view .o_kanban_record:has(.cpa_tally_home_card) .o_kanban_record_body {
+    padding: 0 !important;
+}
+
+.cpa_tally_home_wrap {
+    width: 100%;
+    padding: 28px 30px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at top left, rgba(255, 214, 153, 0.55), transparent 24%),
+        radial-gradient(circle at top right, rgba(133, 194, 255, 0.28), transparent 22%),
+        linear-gradient(180deg, #fffaf2 0%, #f5f8fc 58%, #eef3f9 100%);
+}
+
+.cpa_tally_home_banner {
+    margin-bottom: 24px;
+    padding: 24px 28px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #17324d 0%, #236c86 52%, #3a9b88 100%);
+    box-shadow: 0 22px 42px rgba(23, 50, 77, 0.18);
+}
+
+.cpa_tally_home_eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.cpa_tally_home_title {
+    margin: 0;
+    color: #fff;
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.12;
+}
+
+.cpa_tally_home_subtitle {
+    margin: 10px 0 0;
+    max-width: 760px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.cpa_tally_home_grid {
+    margin: 0 -18px;
+}
+
+.cpa_tally_home_grid > div {
+    margin-bottom: 36px;
+    padding: 0 18px;
+}
+
+.cpa_tally_home_panel {
+    height: 100%;
+    min-height: 100%;
+    padding: 24px 22px 22px;
+    border: 1px solid rgba(70, 88, 108, 0.10);
+    border-radius: 24px;
+    box-shadow: 0 18px 34px rgba(19, 31, 48, 0.08);
+}
+
+.cpa_tally_home_panel_masters {
+    background: linear-gradient(180deg, #fff0d5 0%, #fff9ee 100%);
+}
+
+.cpa_tally_home_panel_transactions {
+    background: linear-gradient(180deg, #eaf8ee 0%, #f9fdf9 100%);
+}
+
+.cpa_tally_home_panel_reports {
+    background: linear-gradient(180deg, #ebf2ff 0%, #f8fbff 100%);
+}
+
+.cpa_tally_home_panel_tools {
+    background: linear-gradient(180deg, #f6edff 0%, #fcf9ff 100%);
+}
+
+.cpa_tally_home_panel_head {
+    margin-bottom: 16px;
+}
+
+.cpa_tally_home_panel_head h3 {
+    margin: 0;
+    color: #162335;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.18;
+}
+
+.cpa_tally_home_panel_tag {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(22, 35, 53, 0.08);
+    color: #41556c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cpa_tally_home_actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cpa_tally_home_action {
+    display: block;
+    width: 100%;
+    min-height: 54px;
+    padding: 14px 18px;
+    border: 1px solid rgba(255, 255, 255, 0.92);
+    border-left-width: 5px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.88) !important;
+    color: #112033 !important;
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 1.35;
+    text-align: left;
+    box-shadow: 0 10px 22px rgba(17, 32, 51, 0.06);
+    transition: transform 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+
+.cpa_tally_home_action:hover,
+.cpa_tally_home_action:focus {
+    background: #fff !important;
+    color: #0f172a !important;
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px rgba(17, 32, 51, 0.10);
+}
+
+.cpa_tally_home_panel_masters .cpa_tally_home_action {
+    border-left-color: #f59e0b;
+}
+
+.cpa_tally_home_panel_transactions .cpa_tally_home_action {
+    border-left-color: #16a34a;
+}
+
+.cpa_tally_home_panel_reports .cpa_tally_home_action {
+    border-left-color: #2563eb;
+}
+
+.cpa_tally_home_panel_tools .cpa_tally_home_action {
+    border-left-color: #8b5cf6;
+}
+
+@media (max-width: 991.98px) {
+    .cpa_tally_home_title {
+        font-size: 28px;
+    }
+
+    .cpa_tally_home_panel_head h3 {
+        font-size: 22px;
+    }
+
+    .cpa_tally_home_grid {
+        margin: 0 -12px;
+    }
+
+    .cpa_tally_home_grid > div {
+        padding: 0 12px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cpa_tally_home_wrap {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .cpa_tally_home_banner {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .cpa_tally_home_title {
+        font-size: 24px;
+    }
+
+    .cpa_tally_home_subtitle {
+        font-size: 14px;
+    }
+
+    .cpa_tally_home_action {
+        font-size: 15px;
+        min-height: 46px;
+    }
+}
+
+/* Final tally home layout overrides */
+.cpa_tally_home_kanban .o_kanban_record,
+.cpa_tally_home_kanban.o_kanban_view .o_kanban_record,
+.o_kanban_view.cpa_tally_home_kanban .o_kanban_record {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    margin: 0 0 16px !important;
+}
+
+.cpa_tally_home_kanban .oe_kanban_global_click,
+.cpa_tally_home_kanban .oe_kanban_card,
+.cpa_tally_home_kanban .o_kanban_record_body,
+.o_kanban_view.cpa_tally_home_kanban .oe_kanban_global_click,
+.o_kanban_view.cpa_tally_home_kanban .oe_kanban_card,
+.o_kanban_view.cpa_tally_home_kanban .o_kanban_record_body {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_wrap,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_wrap {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 28px 34px !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_grid,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_grid {
+    display: grid !important;
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+    gap: 30px !important;
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_grid > div,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_grid > div {
+    width: auto !important;
+    max-width: none !important;
+    flex: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel {
+    padding: 26px 24px 24px !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_actions,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_actions {
+    gap: 16px !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_action,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_action {
+    width: 100% !important;
+    min-height: 56px !important;
+    padding: 15px 18px !important;
+    font-size: 18px !important;
+    font-weight: 800 !important;
+}
+
+@media (max-width: 1399.98px) {
+    .cpa_tally_home_kanban .cpa_tally_home_grid,
+    .o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cpa_tally_home_kanban .cpa_tally_home_grid,
+    .o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_grid {
+        grid-template-columns: 1fr !important;
+        gap: 18px !important;
+    }
+
+    .cpa_tally_home_kanban .cpa_tally_home_wrap,
+    .o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_wrap {
+        padding: 14px !important;
+    }
+}
+
+/* Project dashboard palette + 3D filled menu buttons */
+.cpa_tally_home_kanban .cpa_tally_home_wrap,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_wrap {
+    background:
+        radial-gradient(circle at top left, rgba(239, 230, 214, 0.58), transparent 24%),
+        radial-gradient(circle at top right, rgba(224, 235, 239, 0.36), transparent 22%),
+        linear-gradient(180deg, #fff9f1 0%, #f4f7fb 56%, #eef3f8 100%) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_banner,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_banner {
+    background: linear-gradient(135deg, #344d5f 0%, #273847 55%, #355f74 100%) !important;
+    box-shadow: 0 20px 46px rgba(39, 56, 71, 0.22) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel {
+    border-color: rgba(38, 54, 67, 0.10) !important;
+    box-shadow: 0 18px 40px rgba(45, 63, 54, 0.09) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_masters,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_masters {
+    background: linear-gradient(180deg, rgba(239, 230, 214, 0.96), rgba(229, 216, 191, 0.92)) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_transactions,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_transactions {
+    background: linear-gradient(180deg, rgba(229, 241, 235, 0.96), rgba(214, 233, 221, 0.92)) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_reports,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_reports {
+    background: linear-gradient(180deg, rgba(224, 235, 239, 0.94), rgba(208, 226, 233, 0.90)) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_tools,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_tools {
+    background: linear-gradient(180deg, rgba(245, 226, 221, 0.96), rgba(239, 213, 207, 0.92)) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_head h3,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_head h3 {
+    color: #233646 !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_tag,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_tag {
+    background: rgba(255, 255, 255, 0.72) !important;
+    color: #667784 !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_action,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_action {
+    border: 0 !important;
+    border-radius: 16px !important;
+    color: #fff !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.01em;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 8px 0 rgba(22, 35, 53, 0.16),
+        0 18px 24px rgba(22, 35, 53, 0.14) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_action:hover,
+.cpa_tally_home_kanban .cpa_tally_home_action:focus,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_action:hover,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_action:focus {
+    color: #fff !important;
+    transform: translateY(1px) !important;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 5px 0 rgba(22, 35, 53, 0.18),
+        0 12px 18px rgba(22, 35, 53, 0.12) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_masters .cpa_tally_home_action,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_masters .cpa_tally_home_action {
+    background: linear-gradient(180deg, #c78b45 0%, #a65836 100%) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_transactions .cpa_tally_home_action,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_transactions .cpa_tally_home_action {
+    background: linear-gradient(180deg, #58a360 0%, #3c8550 100%) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_reports .cpa_tally_home_action,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_reports .cpa_tally_home_action {
+    background: linear-gradient(180deg, #4a6c81 0%, #344d5f 100%) !important;
+}
+
+.cpa_tally_home_kanban .cpa_tally_home_panel_tools .cpa_tally_home_action,
+.o_kanban_view.cpa_tally_home_kanban .cpa_tally_home_panel_tools .cpa_tally_home_action {
+    background: linear-gradient(180deg, #b16d53 0%, #8f4e37 100%) !important;
+}
+
+/* Shared main-menu kanban design */
+.cpa_tally_menu_kanban .o_kanban_record,
+.o_kanban_view.cpa_tally_menu_kanban .o_kanban_record {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex: 0 0 100% !important;
+    margin: 0 0 16px !important;
+}
+
+.cpa_tally_menu_kanban .oe_kanban_global_click,
+.cpa_tally_menu_kanban .oe_kanban_card,
+.cpa_tally_menu_kanban .o_kanban_record_body,
+.o_kanban_view.cpa_tally_menu_kanban .oe_kanban_global_click,
+.o_kanban_view.cpa_tally_menu_kanban .oe_kanban_card,
+.o_kanban_view.cpa_tally_menu_kanban .o_kanban_record_body {
+    width: 100% !important;
+    max-width: 100% !important;
+}
+
+.cpa_tally_menu_card {
+    width: 100%;
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+}
+
+.cpa_tally_menu_shell {
+    width: 100%;
+    padding: 26px 30px;
+    border-radius: 28px;
+    background:
+        radial-gradient(circle at top left, rgba(239, 230, 214, 0.54), transparent 24%),
+        radial-gradient(circle at top right, rgba(224, 235, 239, 0.34), transparent 22%),
+        linear-gradient(180deg, #fff9f1 0%, #f4f7fb 56%, #eef3f8 100%);
+}
+
+.cpa_tally_menu_banner {
+    margin-bottom: 24px;
+    padding: 24px 28px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, #344d5f 0%, #273847 55%, #355f74 100%);
+    box-shadow: 0 20px 46px rgba(39, 56, 71, 0.22);
+}
+
+.cpa_tally_menu_eyebrow {
+    display: inline-block;
+    margin-bottom: 8px;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.cpa_tally_menu_title {
+    margin: 0;
+    color: #fff;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 1.12;
+}
+
+.cpa_tally_menu_subtitle {
+    margin: 10px 0 0;
+    max-width: 760px;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.cpa_tally_menu_grid {
+    margin: 0 -14px;
+}
+
+.cpa_tally_menu_grid > div {
+    margin-bottom: 28px;
+    padding: 0 14px;
+}
+
+.cpa_tally_menu_panel {
+    height: 100%;
+    padding: 24px 22px 22px;
+    border: 1px solid rgba(38, 54, 67, 0.10);
+    border-radius: 24px;
+    box-shadow: 0 18px 40px rgba(45, 63, 54, 0.09);
+}
+
+.cpa_tally_menu_panel_accounting,
+.cpa_tally_menu_panel_reports {
+    background: linear-gradient(180deg, rgba(224, 235, 239, 0.94), rgba(208, 226, 233, 0.90));
+}
+
+.cpa_tally_menu_panel_inventory,
+.cpa_tally_menu_panel_reportviews {
+    background: linear-gradient(180deg, rgba(229, 241, 235, 0.96), rgba(214, 233, 221, 0.92));
+}
+
+.cpa_tally_menu_panel_utilities,
+.cpa_tally_menu_panel_tools {
+    background: linear-gradient(180deg, rgba(245, 226, 221, 0.96), rgba(239, 213, 207, 0.92));
+}
+
+.cpa_tally_menu_panel_back {
+    background: linear-gradient(180deg, rgba(239, 230, 214, 0.96), rgba(229, 216, 191, 0.92));
+}
+
+.cpa_tally_menu_panel_head {
+    margin-bottom: 16px;
+}
+
+.cpa_tally_menu_panel_head h3 {
+    margin: 0;
+    color: #233646;
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 1.18;
+}
+
+.cpa_tally_menu_panel_tag {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #667784;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.cpa_tally_menu_actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.cpa_tally_menu_action {
+    display: block;
+    width: 100%;
+    min-height: 56px;
+    padding: 15px 18px;
+    border: 0 !important;
+    border-radius: 16px;
+    color: #fff !important;
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: 0.01em;
+    line-height: 1.35;
+    text-align: left;
+    text-shadow: 0 1px 0 rgba(0, 0, 0, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 8px 0 rgba(22, 35, 53, 0.16),
+        0 18px 24px rgba(22, 35, 53, 0.14);
+    transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+.cpa_tally_menu_action:hover,
+.cpa_tally_menu_action:focus {
+    color: #fff !important;
+    transform: translateY(1px);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 5px 0 rgba(22, 35, 53, 0.18),
+        0 12px 18px rgba(22, 35, 53, 0.12);
+}
+
+.cpa_tally_menu_panel_accounting .cpa_tally_menu_action,
+.cpa_tally_menu_panel_reports .cpa_tally_menu_action {
+    background: linear-gradient(180deg, #4a6c81 0%, #344d5f 100%) !important;
+}
+
+.cpa_tally_menu_panel_inventory .cpa_tally_menu_action,
+.cpa_tally_menu_panel_reportviews .cpa_tally_menu_action {
+    background: linear-gradient(180deg, #58a360 0%, #3c8550 100%) !important;
+}
+
+.cpa_tally_menu_panel_utilities .cpa_tally_menu_action,
+.cpa_tally_menu_panel_tools .cpa_tally_menu_action {
+    background: linear-gradient(180deg, #b16d53 0%, #8f4e37 100%) !important;
+}
+
+.cpa_tally_menu_panel_back .cpa_tally_menu_action {
+    background: linear-gradient(180deg, #c78b45 0%, #a65836 100%) !important;
+}
+
+@media (max-width: 991.98px) {
+    .cpa_tally_menu_title {
+        font-size: 28px;
+    }
+
+    .cpa_tally_menu_panel_head h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 767.98px) {
+    .cpa_tally_menu_shell {
+        padding: 14px;
+        border-radius: 18px;
+    }
+
+    .cpa_tally_menu_banner {
+        padding: 18px;
+        border-radius: 18px;
+    }
+
+    .cpa_tally_menu_title {
+        font-size: 24px;
+    }
+
+    .cpa_tally_menu_subtitle {
+        font-size: 14px;
+    }
+
+    .cpa_tally_menu_action {
+        font-size: 15px;
+        min-height: 46px;
+    }
+}
+
+/* Tally Ledger Vouchers + List of Ledgers */
+.o_tally_ledger_form .o_form_sheet_bg {
+    background: #b7d9a8 !important;
+}
+.o_tally_ledger_form .o_form_sheet {
+    background: #c5e4b4 !important;
+    max-width: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 8px 12px 16px !important;
+}
+.o_tally_ledger_form .o_field_tally_readonly_html,
+.o_tally_ledger_form .cpa_tally_readonly_html {
+    width: 100%;
+    display: block;
+}
+.cpa_tally_ledger_toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    padding: 4px 6px;
+    background: #1f7a68;
+    color: #fff;
+    border-radius: 2px;
+}
+.cpa_tally_ledger_toolbar .o_group {
+    margin-bottom: 0 !important;
+}
+.o_main_navbar .o_switch_company_menu .dropdown-toggle,
+.o_main_navbar .o_switch_company_menu .oe_topbar_name {
+    font-size: 12px !important;
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    display: inline-block;
+    vertical-align: middle;
+}
+.cpa_tally_ledger_toolbar .cpa_tally_period_toggle {
+    display: flex;
+    align-items: center;
+    min-height: 32px;
+}
+.cpa_tally_ledger_toolbar .cpa_tally_period_toggle button,
+.cpa_tally_ledger_toolbar .cpa_tally_period_toggle .btn {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 12px;
+    white-space: nowrap;
+    background: #fff;
+    color: #1f7a68;
+    border: 0;
+}
+.cpa_tally_ledger_toolbar_btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 8px 6px;
+}
+
+.cpa_tally_ledger_search {
+    min-height: 62vh;
+    display: flex;
+    justify-content: center;
+    padding-top: 24px;
+    background: #dce8d4;
+}
+.cpa_tally_ledger_search_panel {
+    width: 500px;
+    max-width: 96vw;
+    background: #d4f0c4;
+    border: 1px solid #2f6b3c;
+    box-shadow: 4px 6px 0 rgba(20, 40, 20, 0.18);
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+}
+.cpa_tally_ledger_search_name_title {
+    padding: 8px 10px 4px;
+    text-align: center;
+    font-weight: 700;
+    text-decoration: underline;
+    color: #111;
+}
+.cpa_tally_ledger_search_input {
+    display: block;
+    width: calc(100% - 20px);
+    margin: 0 10px 8px;
+    padding: 3px 6px;
+    border: 1px solid #222;
+    background: #fff;
+    font-size: 14px;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+.cpa_tally_ledger_list_head {
+    background: #1a6b3c;
+    color: #fff;
+    text-align: center;
+    font-weight: 700;
+    padding: 4px 8px;
+}
+.cpa_tally_ledger_list_wrap {
+    display: flex;
+    align-items: stretch;
+    max-height: 52vh;
+}
+.cpa_tally_ledger_list {
+    flex: 1 1 auto;
+    max-height: 52vh;
+    overflow: auto;
+    background: #d4f0c4;
+}
+.cpa_tally_ledger_arrows {
+    display: flex;
+    flex-direction: column;
+    width: 22px;
+    border-left: 1px solid #2f6b3c;
+    background: #c5e6b4;
+}
+.cpa_tally_ledger_arrow_up,
+.cpa_tally_ledger_arrow_down {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    font-size: 11px;
+    line-height: 1;
+    color: #1a6b3c;
+}
+.cpa_tally_ledger_arrow_up:hover,
+.cpa_tally_ledger_arrow_down:hover {
+    background: #8a8a8a;
+    color: #fff;
+}
+.cpa_tally_ledger_item {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 10px;
+    cursor: pointer;
+    color: #111;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.cpa_tally_ledger_item_name {
+    flex: 1 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: visible;
+}
+.cpa_tally_ledger_item_company {
+    flex: 0 0 90px;
+    color: #555;
+    font-size: 11px;
+    font-style: italic;
+    text-align: center;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+.cpa_tally_ledger_item_tag {
+    flex: 0 0 auto;
+    color: #4d6b4d;
+    font-size: 11px;
+    font-style: italic;
+}
+.cpa_tally_ledger_item.is-active,
+.cpa_tally_ledger_item:hover {
+    background: #8a8a8a;
+    color: #fff;
+}
+.cpa_tally_ledger_item.is-active .cpa_tally_ledger_item_company,
+.cpa_tally_ledger_item:hover .cpa_tally_ledger_item_company,
+.cpa_tally_ledger_item.is-active .cpa_tally_ledger_item_tag,
+.cpa_tally_ledger_item:hover .cpa_tally_ledger_item_tag {
+    color: #eee;
+}
+
+.cpa_tally_ledger_vouchers {
+    font-family: Tahoma, Verdana, Arial, sans-serif;
+    background: #bfe3b0;
+    color: #16301c;
+    border: 1px solid #2f6b3c;
+}
+.cpa_tally_ledger_vch_head {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    align-items: center;
+    background: #1f7a68;
+    color: #fff;
+    padding: 6px 10px;
+    font-weight: 700;
+}
+.cpa_tally_ledger_vch_head_right {
+    text-align: right;
+    font-size: 13px;
+}
+.cpa_tally_ledger_vch_sub {
+    padding: 6px 10px;
+    background: #d4f0c4;
+    border-bottom: 1px solid #7aaa70;
+}
+.cpa_tally_ledger_vch_sub_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+.cpa_tally_master_ref {
+    margin-left: 8px;
+    color: #0b4d3c;
+    font-size: 12px;
+}
+.cpa_tally_ledger_vch_sub_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.cpa_tally_table_toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-left: 12px;
+    width: calc(100% - 12px);
+}
+.cpa_tally_table_toolbar_btn {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 2px solid #a33;
+    background: #fdeaea;
+    color: #8a1f1f;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.cpa_tally_table_toolbar_btn.cpa_tally_table_toolbar_primary {
+    border-color: #1a6b3c;
+    background: #1a6b3c;
+    color: #fff;
+}
+.cpa_tally_table_toolbar_btn:hover {
+    opacity: 0.9;
+    text-decoration: none;
+}
+.cpa_tally_related_fold_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 6px;
+}
+.cpa_tally_related_fold_ledgers {
+    flex: 1 1 auto;
+    min-width: 240px;
+}
+.cpa_tally_vch_fold_toggle {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    flex: 0 0 auto;
+    min-width: 120px;
+    align-self: flex-start;
+}
+.cpa_tally_vch_fold_btn {
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid #2f6b3c;
+    background: #eef8e8;
+    color: #16301c;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+.cpa_tally_vch_fold_btn.is-active {
+    background: #1a6b3c;
+    color: #fff;
+    border-color: #0b4d3c;
+}
+.cpa_tally_vch_fold_btn:hover {
+    background: #9ecf8e;
+}
+.cpa_tally_vch_fold_btn.is-active:hover {
+    background: #145c32;
+}
+.cpa_tally_period_fold_toggle {
+    margin-left: 4px;
+    padding: 4px 10px;
+    border: 1px solid #0b4d3c;
+    border-radius: 4px;
+    background: #fff;
+    color: #0b4d3c;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cpa_tally_period_fold_toggle:hover {
+    background: #e8f5e0;
+}
+.cpa_tally_branch_wise_btn {
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid #2f6b3c;
+    background: #eef8e8;
+    color: #16301c;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+.cpa_tally_branch_wise_btn.is-active {
+    background: #1a6b3c;
+    color: #fff;
+    border-color: #0b4d3c;
+}
+.cpa_tally_branch_wise_btn:hover {
+    background: #9ecf8e;
+}
+.cpa_tally_branch_wise_btn.is-active:hover {
+    background: #145c32;
+}
+.cpa_tally_few_ledgers_btn {
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid #2f6b3c;
+    background: #eef8e8;
+    color: #16301c;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+.cpa_tally_few_ledgers_btn.is-active {
+    background: #1a6b3c;
+    color: #fff;
+    border-color: #0b4d3c;
+}
+.cpa_tally_few_ledgers_btn:hover {
+    background: #9ecf8e;
+}
+.cpa_tally_few_ledgers_btn.is-active:hover {
+    background: #145c32;
+}
+.cpa_tally_branch_section {
+    margin-bottom: 18px;
+    border: 1px solid #b8dfa8;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.cpa_tally_branch_title {
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: #1a6b3c;
+}
+.cpa_tally_ledger_tables_branch .cpa_tally_matrix_table {
+    margin-bottom: 0;
+}
+.cpa_tally_combo_inline {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-left: 12px;
+    vertical-align: middle;
+    position: relative;
+}
+.cpa_tally_combo_label {
+    font-size: 11px;
+    font-weight: 700;
+    color: #0b4d3c;
+    text-transform: uppercase;
+}
+.cpa_tally_combo_tags {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    max-width: 420px;
+}
+.cpa_tally_combo_tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 6px;
+    background: #d4f0c4;
+    border: 1px solid #7cb87a;
+    border-radius: 4px;
+    font-size: 11px;
+    color: #16301c;
+}
+.cpa_tally_combo_tag_remove {
+    border: none;
+    background: transparent;
+    color: #0b4d3c;
+    cursor: pointer;
+    font-size: 14px;
+    line-height: 1;
+    padding: 0 2px;
+}
+.cpa_tally_combo_search_input {
+    min-width: 140px;
+    padding: 3px 8px;
+    border: 1px solid #7cb87a;
+    border-radius: 4px;
+    font-size: 12px;
+}
+.cpa_tally_combo_suggest {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    z-index: 20;
+    min-width: 260px;
+    max-height: 200px;
+    overflow: auto;
+    background: #fff;
+    border: 1px solid #7cb87a;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+.cpa_tally_combo_suggest_item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: #fff;
+    padding: 6px 10px;
+    font-size: 12px;
+    cursor: pointer;
+}
+.cpa_tally_combo_suggest_item:hover {
+    background: #e8f5e0;
+}
+.cpa_tally_combo_suggest_empty {
+    padding: 8px 10px;
+    font-size: 11px;
+    color: #666;
+}
+.cpa_tally_combo_count {
+    font-size: 11px;
+    color: #2f6b3c;
+    font-weight: 600;
+}
+.cpa_tally_combo_clear {
+    padding: 3px 10px;
+    border: 1px solid #0b4d3c;
+    border-radius: 4px;
+    background: #fff;
+    color: #0b4d3c;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.cpa_tally_combo_clear:hover {
+    background: #e8f5e0;
+}
+.cpa_tally_related_ledgers_head {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0b4d3c;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+.cpa_tally_related_ledgers {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+    max-height: 120px;
+    overflow: auto;
+}
+.cpa_tally_related_ledger {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 120px;
+    max-width: 220px;
+    padding: 4px 8px;
+    border: 1px solid #2f6b3c;
+    background: #eef8e8;
+    color: #16301c;
+    cursor: pointer;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.25;
+}
+.cpa_tally_related_ledger.is-active {
+    background: #1a6b3c;
+    color: #fff;
+    border-color: #0b4d3c;
+}
+.cpa_tally_related_ledger.is-master {
+    border-style: dashed;
+}
+.cpa_tally_related_name {
+    white-space: normal;
+    word-break: break-word;
+    font-weight: 700;
+}
+.cpa_tally_related_amt {
+    font-size: 10px;
+    opacity: 0.9;
+    margin-top: 2px;
+    white-space: normal;
+    line-height: 1.2;
+}
+.cpa_tally_related_ledger.is-active .cpa_tally_related_amt {
+    color: #e8ffe0;
+}
+.cpa_tally_ledger_change {
+    margin-left: 16px;
+    color: #0b4d3c;
+    font-weight: 700;
+    text-decoration: underline;
+}
+.cpa_tally_ledger_vch_table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #c5e8b6;
+}
+.cpa_tally_ledger_vch_table th {
+    text-align: left;
+    padding: 5px 8px;
+    border-bottom: 1px solid #2f6b3c;
+    font-weight: 700;
+}
+.cpa_tally_ledger_vch_table th:nth-child(5),
+.cpa_tally_ledger_vch_table th:nth-child(6),
+.cpa_tally_ledger_vch_table th:nth-child(7) {
+    text-align: right;
+}
+.cpa_tally_ledger_vch_table td {
+    padding: 2px 8px;
+    white-space: nowrap;
+    font-size: 13px;
+}
+.cpa_tally_ledger_vch_table td.o-tally-part {
+    max-width: 320px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+.cpa_tally_ledger_vch_table td.o-tally-amt {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+.cpa_tally_ledger_vch_table td.o-tally-bal {
+    font-weight: 700;
+    min-width: 110px;
+}
+.cpa_tally_ca_exp {
+    padding: 12px;
+    background: #c5e8b6;
+}
+.cpa_tally_ca_exp_title {
+    padding: 7px 10px;
+    background: #1a6b3c;
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+}
+.cpa_tally_ca_exp_note {
+    padding: 7px 10px;
+    color: #16301c;
+    font-size: 12px;
+}
+.cpa_tally_ca_exp_table th:nth-child(3),
+.cpa_tally_ca_exp_table th:nth-child(4),
+.cpa_tally_ca_exp_table th:nth-child(5),
+.cpa_tally_ca_exp_table th:nth-child(6) {
+    text-align: right;
+}
+.cpa_tally_ca_exp_table td:nth-child(2),
+.cpa_tally_ca_exp_table td:nth-child(8) {
+    width: 24%;
+    white-space: normal;
+    text-align: left;
+}
+.cpa_tally_ca_exp_table th:nth-child(2),
+.cpa_tally_ca_exp_table th:nth-child(8) {
+    text-align: left;
+}
+.cpa_tally_ca_exp_table th:nth-child(1),
+.cpa_tally_ca_exp_table td:nth-child(1),
+.cpa_tally_ca_exp_table th:nth-child(7),
+.cpa_tally_ca_exp_table td:nth-child(7) {
+    width: 42px;
+    min-width: 42px;
+    text-align: center;
+}
+.cpa_tally_ca_exp_controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 2px 10px 10px;
+}
+.cpa_tally_ca_exp_controls button {
+    border: 1px solid #16715f;
+    background: #132021;
+    color: #13c6d3;
+    padding: 6px 12px;
+    font-weight: 600;
+}
+.cpa_tally_ca_exp_controls button.is-active {
+    background: #00a8b5;
+    color: #fff;
+}
+.cpa_tally_ca_exp_controls .cpa_tally_ca_pass_monthly_jv {
+    margin-left: auto;
+    background: #1a6b3c;
+    color: #fff;
+}
+.cpa_tally_ca_exp_list_tools {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-right: 8px;
+}
+.cpa_tally_ca_exp_list_tools .cpa_tally_ca_exp_list_btn {
+    margin-right: 0;
+}
+.cpa_tally_ca_exp_period {
+    margin-bottom: 14px;
+}
+.cpa_tally_ca_exp_period_title {
+    padding: 5px 8px;
+    background: #39734a;
+    color: #fff;
+    font-weight: 700;
+}
+.cpa_tally_ca_exp_period_title:empty {
+    display: none;
+}
+.cpa_tally_ca_exp_table tfoot th {
+    padding: 6px 8px;
+    border-top: 2px solid #2f6b3c;
+}
+.cpa_tally_ca_exp_table tbody tr {
+    background: linear-gradient(
+        90deg,
+        rgba(205, 235, 216, 0.92) 0%,
+        rgba(239, 247, 224, 0.92) 49%,
+        rgba(220, 239, 245, 0.92) 100%
+    );
+}
+.cpa_tally_ca_exp_table tbody tr:nth-child(even) {
+    background: linear-gradient(
+        90deg,
+        rgba(186, 222, 202, 0.94) 0%,
+        rgba(226, 241, 207, 0.94) 49%,
+        rgba(202, 229, 238, 0.94) 100%
+    );
+}
+.cpa_tally_ca_exp_table tbody tr > td {
+    background: transparent !important;
+    color: #173a2b;
+    border-top-color: rgba(49, 101, 68, 0.35);
+    border-bottom-color: rgba(49, 101, 68, 0.35);
+}
+.cpa_tally_ca_exp_table tbody tr:hover {
+    background: linear-gradient(
+        90deg,
+        rgba(157, 211, 180, 0.98) 0%,
+        rgba(211, 235, 174, 0.98) 49%,
+        rgba(176, 218, 231, 0.98) 100%
+    );
+}
+.cpa_tally_ca_exp_unmatched {
+    color: #8a1f1f;
+    font-style: italic;
+}
+.cpa_tally_ca_exp_ledger_link,
+.cpa_tally_ca_exp_amount_link {
+    color: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.cpa_tally_ca_exp_amount_link {
+    display: block;
+}
+.cpa_tally_ca_exp_ledger_link:hover,
+.cpa_tally_ca_exp_amount_link:hover {
+    color: #0b4d3c;
+    text-decoration: underline;
+}
+.cpa_tally_ca_exp_empty {
+    padding: 18px !important;
+    text-align: center;
+}
+.cpa_tally_ledger_tables {
+    padding: 8px 10px 14px;
+}
+.cpa_tally_matrix_wrap {
+    margin-bottom: 16px;
+    overflow-x: auto;
+    max-width: 100%;
+}
+.cpa_tally_matrix_title {
+    background: #1a6b3c;
+    color: #fff;
+    font-weight: 700;
+    padding: 5px 10px;
+    font-size: 13px;
+}
+.cpa_tally_matrix_table {
+    table-layout: fixed;
+    width: 100%;
+    min-width: 0;
+}
+.cpa_tally_matrix_table col.cpa_tally_col_sr {
+    width: 34px;
+}
+.cpa_tally_matrix_table col.cpa_tally_col_type {
+    width: 78px;
+}
+.cpa_tally_matrix_table col.cpa_tally_col_name {
+    width: 150px;
+}
+.cpa_tally_matrix_table col.cpa_tally_col_merge {
+    width: 44px;
+}
+.cpa_tally_matrix_table col.cpa_tally_col_cvn {
+    width: 36px;
+}
+.cpa_tally_matrix_table col.cpa_tally_col_del {
+    width: 36px;
+}
+.cpa_tally_matrix_table col.cpa_tally_col_month {
+    width: calc(
+        (100% - var(--cpa-tally-fixed-cols, 466px)) / var(--cpa-tally-month-cols, 12)
+    );
+}
+.cpa_tally_matrix_table col.cpa_tally_col_total {
+    width: 88px;
+}
+.cpa_tally_matrix_table th,
+.cpa_tally_matrix_table td {
+    font-size: 13px;
+    padding: 4px 5px;
+}
+.cpa_tally_matrix_table th.o-tally-amt,
+.cpa_tally_matrix_table td.o-tally-amt {
+    width: calc(
+        (100% - var(--cpa-tally-fixed-cols, 466px)) / var(--cpa-tally-month-cols, 12)
+    );
+    min-width: 0;
+    max-width: calc(
+        (100% - var(--cpa-tally-fixed-cols, 466px)) / var(--cpa-tally-month-cols, 12)
+    );
+    overflow: visible;
+    text-overflow: clip;
+    white-space: nowrap;
+    text-align: right;
+}
+.cpa_tally_matrix_table thead th.o-tally-amt:last-child,
+.cpa_tally_matrix_table tbody td.o-tally-amt:last-child,
+.cpa_tally_matrix_table col.cpa_tally_col_total {
+    width: 88px;
+    min-width: 88px;
+    max-width: 88px;
+}
+.cpa_tally_matrix_table th:nth-child(1),
+.cpa_tally_matrix_table td:nth-child(1) {
+    width: 34px;
+    max-width: 34px;
+}
+.cpa_tally_matrix_table th:nth-child(2),
+.cpa_tally_matrix_table td:nth-child(2) {
+    width: 78px;
+    max-width: 78px;
+}
+.cpa_tally_matrix_table th:nth-child(3),
+.cpa_tally_matrix_table td:nth-child(3) {
+    width: 150px;
+    max-width: 150px;
+}
+.cpa_tally_matrix_table th:nth-child(4),
+.cpa_tally_matrix_table td:nth-child(4) {
+    width: 44px;
+    max-width: 44px;
+}
+.cpa_tally_matrix_table th:nth-child(5),
+.cpa_tally_matrix_table td:nth-child(5) {
+    width: 36px;
+    max-width: 36px;
+}
+.cpa_tally_matrix_table th:nth-child(6),
+.cpa_tally_matrix_table td:nth-child(6) {
+    width: 36px;
+    max-width: 36px;
+}
+.cpa_tally_matrix_table th.cpa_tally_table_merge,
+.cpa_tally_matrix_table td.cpa_tally_table_merge {
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    text-align: center;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+.cpa_tally_matrix_table th.cpa_tally_table_cvn,
+.cpa_tally_matrix_table td.cpa_tally_table_cvn {
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    text-align: center;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+.cpa_tally_matrix_table th.cpa_tally_table_sel,
+.cpa_tally_matrix_table td.cpa_tally_table_sel {
+    width: 36px;
+    min-width: 36px;
+    max-width: 36px;
+    text-align: center;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+.cpa_tally_matrix_table tr.cpa_tally_table_parent {
+    cursor: pointer;
+}
+.cpa_tally_matrix_table tr.cpa_tally_table_parent:hover {
+    background: #9ecf8e;
+}
+.cpa_tally_matrix_table tr.cpa_tally_table_parent.is-expanded {
+    background: #1a6b3c;
+    color: #fff;
+}
+.cpa_tally_table_actions {
+    display: flex;
+    gap: 8px;
+    margin: 0 0 8px 2px;
+}
+.cpa_tally_table_delete_selected,
+.cpa_tally_table_create_jv {
+    margin: 0;
+    padding: 5px 10px;
+    border: 1px solid #2f6b3c;
+    background: #eef8e8;
+    color: #16301c;
+    cursor: pointer;
+    font-size: 11px;
+    font-weight: 700;
+}
+.cpa_tally_table_delete_selected {
+    border-color: #a33;
+    color: #8a1f1f;
+    background: #fdeaea;
+}
+.cpa_tally_table_delete_selected:hover,
+.cpa_tally_table_create_jv:hover {
+    background: #9ecf8e;
+}
+.cpa_tally_table_delete_selected:hover {
+    background: #f5c4c4;
+}
+.cpa_tally_table_toolbar_btn.cpa_tally_table_undo_last {
+    margin-left: auto;
+    border-color: #c47a12;
+    color: #7a4a00;
+    background: #fff4e0;
+}
+.cpa_tally_table_toolbar_btn.cpa_tally_table_undo_last:hover {
+    background: #ffd89a;
+}
+.cpa_tally_matrix_table th .cpa_tally_table_sel_all {
+    margin: 0 auto;
+}
+.cpa_tally_table_sel_all {
+    display: inline-block;
+    width: 22px;
+    height: 22px;
+    line-height: 20px;
+    border: 2px solid #b42318;
+    border-radius: 3px;
+    background: #fff;
+    color: #b42318;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 900;
+    text-align: center;
+    text-decoration: none;
+}
+.cpa_tally_table_sel_all:hover {
+    background: #b42318;
+    color: #fff;
+    text-decoration: none;
+}
+.cpa_tally_table_sel_all.is-all-selected {
+    background: #1a6b3c;
+    border-color: #1a6b3c;
+    color: #fff;
+}
+.cpa_tally_matrix_table tr.cpa_tally_table_parent.is-expanded .cpa_tally_table_sel_all.is-all-selected {
+    background: #fff;
+    color: #1a6b3c;
+    border-color: #fff;
+}
+.cpa_tally_matrix_table td.cpa_tally_table_merge input.cpa_tally_merge_check {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    margin: 0;
+    vertical-align: middle;
+}
+.cpa_tally_matrix_table td.cpa_tally_table_merge {
+    cursor: pointer;
+}
+.cpa_tally_matrix_table td.cpa_tally_table_sel {
+    cursor: pointer;
+}
+.cpa_tally_vch_check {
+    width: 14px;
+    height: 14px;
+    margin: 0;
+    cursor: pointer;
+    vertical-align: middle;
+}
+.cpa_tally_table_toolbar_btn.cpa_tally_no_bill_jv_passed {
+    background: #f4c77a !important;
+    border-color: #c48a28 !important;
+    color: #5a3208 !important;
+    font-weight: 700;
+}
+.cpa_tally_matrix_table td.cpa_tally_table_name {
+    font-weight: 700;
+    white-space: nowrap;
+    min-width: 0;
+    text-decoration: underline;
+}
+.cpa_tally_matrix_table td.cpa_tally_table_vch_name {
+    padding-left: 8px;
+    font-weight: 400;
+    white-space: nowrap;
+    min-width: 0;
+}
+.cpa_tally_matrix_table tr.cpa_tally_table_vch {
+    background: #e8f5e0;
+    cursor: pointer;
+    font-weight: 400;
+}
+.cpa_tally_matrix_table tr.cpa_tally_table_vch.o-tally-fold-collapsed {
+    display: none;
+}
+.cpa_tally_matrix_table tr.cpa_tally_table_vch:hover {
+    background: #9ecf8e;
+}
+.cpa_tally_table_notes {
+    margin: 8px 2px 12px;
+    padding: 8px 12px;
+    background: #eef8e8;
+    border: 1px solid #2f6b3c;
+    color: #16301c;
+    font-size: 13px;
+    line-height: 1.45;
+}
+.cpa_tally_table_notes ul {
+    margin: 0;
+    padding-left: 18px;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-fold {
+    cursor: default;
+    font-weight: 700;
+    background: #d4f0c4;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-branch-fold {
+    cursor: pointer;
+    background: #1a6b3c;
+    color: #fff;
+    font-weight: 700;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-branch-fold:hover {
+    background: #145c32;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-branch-fold.is-expanded {
+    background: #0b4d3c;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-branch-detail.o-tally-branch-collapsed {
+    display: none;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-fold-month {
+    cursor: pointer;
+    background: #c5e6b4;
+    color: #0b4d3c;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-fold-month:hover {
+    background: #b8dfa8;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-fold-month.is-expanded {
+    background: #1a6b3c;
+    color: #fff;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-fold-detail {
+    background: #e8f5e0;
+    font-weight: 400;
+    cursor: pointer;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-fold-detail.o-tally-fold-collapsed {
+    display: none;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-fold-detail:hover {
+    background: #9ecf8e;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-opening {
+    font-weight: 700;
+    background: #d4f0c4;
+    cursor: default;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-vch {
+    cursor: pointer;
+}
+.cpa_tally_ledger_vch_table tr.o-tally-vch:hover {
+    background: #9ecf8e;
+}
+.cpa_tally_vch_pmt_toolbar {
+    margin: 6px 0 8px;
+}
+.cpa_tally_vch_pmt_sel,
+.cpa_tally_vch_pmt_sel_all {
+    width: 28px;
+    text-align: center;
+}
+.cpa_tally_ledger_vch_table .o-tally-pmt {
+    text-align: center;
+    font-weight: 600;
+    white-space: nowrap;
+}
+.cpa_tally_pmt_paid {
+    color: #1a6b3c;
+}
+.cpa_tally_pmt_unpaid {
+    color: #b42318;
+}
+.cpa_tally_ledger_vch_table tfoot td {
+    border-top: 1px solid #2f6b3c;
+    padding: 4px 8px;
+    font-weight: 700;
+}
+.cpa_tally_ledger_vch_table .o-tally-foot-label {
+    text-align: left;
+    padding-left: 8px;
+    padding-right: 12px;
+}
+.cpa_tally_ledger_vch_table .o-tally-empty {
+    text-align: center;
+    padding: 18px 8px;
+    font-style: italic;
+}
+.cpa_tally_ledger_vch_table .o-tally-grand td {
+    border-top: 2px solid #2f6b3c;
+    background: #c6e0b4;
+    color: #375623;
+}
+
+.cpa_tally_gl_layout {
+    margin-top: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    max-width: 100%;
+    overflow-x: auto;
+}
+.cpa_tally_gl_view {
+    flex: 0 0 auto;
+    min-width: 0;
+}
+.cpa_tally_gl_view_head {
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #1f7a68;
+    font-size: 12px;
+}
+.cpa_tally_gl_matrix {
+    width: auto;
+    max-width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: 12px;
+}
+.cpa_tally_gl_matrix th,
+.cpa_tally_gl_matrix td {
+    border: 1px solid #ccc;
+    padding: 2px 6px;
+    white-space: normal;
+}
+.cpa_tally_gl_matrix thead th {
+    background: #1f7a68;
+    color: #fff;
+    text-align: center;
+    font-size: 11px;
+}
+.cpa_tally_gl_name_col,
+.cpa_tally_gl_name {
+    text-align: left;
+    width: 160px;
+    min-width: 120px;
+    max-width: 180px;
+    white-space: normal !important;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+.cpa_tally_gl_matrix .o-tally-amt {
+    text-align: right;
+    width: 72px;
+    min-width: 58px;
+    max-width: 90px;
+}
+.cpa_tally_gl_matrix thead .o-tally-amt {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+    line-height: 1.15;
+}
+.cpa_tally_gl_matrix tbody .o-tally-amt {
+    white-space: nowrap;
+}
+.cpa_tally_gl_monthly {
+    flex: 0 0 405px;
+    max-width: 405px;
+}
+.cpa_tally_gl_vch_type {
+    flex: 0 0 auto;
+    min-width: 280px;
+    max-width: 640px;
+}
+.cpa_tally_gl_monthly_table {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 11px;
+}
+.cpa_tally_gl_monthly_table th,
+.cpa_tally_gl_monthly_table td {
+    border: 1px solid #ccc;
+    padding: 3px 5px;
+}
+.cpa_tally_gl_monthly_table thead th {
+    background: #1f7a68;
+    color: #fff;
+    white-space: normal;
+    line-height: 1.15;
+    text-align: center;
+}
+.cpa_tally_gl_monthly_table th:nth-child(1),
+.cpa_tally_gl_monthly_table td:nth-child(1) {
+    width: 34px;
+    text-align: center;
+}
+.cpa_tally_gl_monthly_table th:nth-child(2),
+.cpa_tally_gl_monthly_table td:nth-child(2) {
+    width: 76px;
+    text-align: left;
+}
+.cpa_tally_gl_monthly_table .o-tally-amt {
+    text-align: right;
+    white-space: nowrap;
+}
+.cpa_tally_gl_monthly_table tfoot th {
+    font-weight: 700;
+    border-top: 2px solid #2f6b3c;
+}
+.cpa_tally_gl_vch_type_table {
+    width: auto;
+    min-width: 280px;
+}
+@media (max-width: 1050px) {
+    .cpa_tally_gl_layout {
+        flex-wrap: wrap;
+    }
+    .cpa_tally_gl_monthly,
+    .cpa_tally_gl_vch_type {
+        flex-basis: 100%;
+        max-width: 640px;
+    }
+}
+.cpa_tally_gl_grand td,
+.cpa_tally_gl_total {
+    font-weight: bold;
+    background: #f9f9f9;
+}
+.cpa_tally_gl_net_nil {
+    background: #fff3cd !important;
+    text-align: center;
+}
+.cpa_tally_gl_opening td {
+    font-weight: 600;
+    background: #f0f7ff;
+}
+.cpa_tally_gl_closing td {
+    font-weight: 600;
+    background: #fff8e6;
+}
+.cpa_tally_gl_branch_fold td {
+    background: #dcefd4;
+    cursor: pointer;
+    font-weight: 600;
+}
+.cpa_tally_gl_branch_fold.is-expanded td {
+    background: #c6e0b4;
+}
+.cpa_tally_gl_branch_detail td {
+    background: #f4faf2;
+}
+.cpa_tally_gl_branch_detail.o-tally-branch-collapsed {
+    display: none;
+}
+
+.cpa_tally_table_toolbar_btn.cpa_tally_ji_delete_selected {
+    border-color: #a33;
+    color: #8a1f1f;
+    background: #fdeaea;
+}
+.cpa_tally_table_toolbar_btn.cpa_tally_ji_delete_selected:hover {
+    background: #f5c4c4;
+}
+    margin: 6px 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+}
+.cpa_tally_ji_search_wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+}
+.cpa_tally_ji_search_label {
+    font-weight: 600;
+    font-size: 12px;
+    color: #1f4d2e;
+    white-space: nowrap;
+}
+.cpa_tally_ji_search_input {
+    min-width: 220px;
+    max-width: 360px;
+    padding: 4px 8px;
+    border: 1px solid #9cb89a;
+    border-radius: 3px;
+    font-size: 12px;
+}
+.cpa_tally_ji_dr_cr_toggle {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+.cpa_tally_ji_dr_cr_btn {
+    border: 1px solid #c0392b;
+    background: #fff;
+    color: #c0392b;
+    padding: 4px 10px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 3px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.cpa_tally_ji_dr_cr_btn.is-active {
+    background: #c0392b;
+    color: #fff;
+}
+.cpa_tally_ji_dr_cr_btn:hover {
+    background: #fdecea;
+}
+.cpa_tally_ji_dr_cr_btn.is-active:hover {
+    background: #a93226;
+}
+.cpa_tally_doc_fold_toggle {
+    border: 1px solid #1f7a68;
+    background: #fff;
+    color: #1f7a68;
+    padding: 4px 10px;
+    font-size: 11px;
+    border-radius: 3px;
+    cursor: pointer;
+}
+.cpa_tally_doc_fold_toggle.is-expanded {
+    background: #1f7a68;
+    color: #fff;
+}
+tr.cpa_tally_ji_hidden {
+    display: none !important;
+}
+tr.cpa_tally_doc_line.cpa_tally_ji_match {
+    background: #fff9e6;
+}
+.cpa_tally_ji_table,
+.cpa_tally_doc_table {
+    margin-top: 4px;
+}
+.cpa_tally_ji_table th.cpa_tally_ji_sel,
+.cpa_tally_ji_table td.cpa_tally_ji_sel,
+.cpa_tally_doc_table th.cpa_tally_ji_sel,
+.cpa_tally_doc_table td.cpa_tally_ji_sel {
+    width: 28px;
+    text-align: center;
+    padding: 2px 4px;
+}
+.cpa_tally_ji_table td.cpa_tally_ji_sel input,
+.cpa_tally_doc_table td.cpa_tally_ji_sel input {
+    cursor: pointer;
+    margin: 0;
+}
+.cpa_tally_doc_parent td {
+    background: #dcefd4;
+    cursor: pointer;
+}
+.cpa_tally_doc_parent.is-expanded td {
+    background: #c6e0b4;
+}
+.cpa_tally_doc_parent .cpa_tally_doc_desc b,
+.cpa_tally_doc_parent .cpa_tally_doc_total b {
+    color: #1f4d2e;
+}
+.cpa_tally_doc_line td {
+    background: #f4faf2;
+    font-size: 11px;
+}
+.cpa_tally_doc_line.o-tally-fold-collapsed {
+    display: none;
+}
+.cpa_tally_ji_acct {
+    max-width: 220px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+.cpa_tally_ji_partner {
+    max-width: 140px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 11px;
+}
+
+.cpa_verif_table {
+    width: 100%;
+    table-layout: auto;
+}
+.cpa_verif_table th,
+.cpa_verif_table td {
+    vertical-align: middle;
+}
+.cpa_verif_table .cpa_verif_col_sr {
+    width: 3rem;
+    text-align: center !important;
+}
+.cpa_verif_table .cpa_verif_col_month {
+    min-width: 8rem;
+    text-align: left !important;
+}
+.cpa_verif_table .cpa_verif_col_page {
+    min-width: 6rem;
+    text-align: left !important;
+}
+.cpa_verif_table .cpa_verif_col_amt,
+.cpa_verif_table th.text-right,
+.cpa_verif_table td.text-right {
+    text-align: right !important;
+    white-space: nowrap;
+}
+.cpa_verif_table tfoot td.cpa_verif_col_label {
+    text-align: right !important;
+    font-weight: bold;
+}
+.cpa_verif_table a.cpa_verif_drill {
+    color: #007bff;
+    text-decoration: underline;
+    cursor: pointer;
+}
+.cpa_verif_table a.cpa_verif_drill:hover {
+    color: #0056b3;
+}
+
+/* Verification wizard: wrap company tags + notebook tabs inside margins */
+.o_form_view.cpa_verif_wizard_form,
+.o_form_view .cpa_verif_wizard_form,
+form.cpa_verif_wizard_form {
+    max-width: 100%;
+}
+.cpa_verif_wizard_form .o_group,
+.cpa_verif_wizard_form .o_notebook,
+.cpa_verif_company_wrap {
+    max-width: 100%;
+    width: 100%;
+    box-sizing: border-box;
+}
+.cpa_verif_company_wrap {
+    display: block !important;
+    overflow: hidden;
+}
+.cpa_verif_wizard_form .o_field_many2manytags,
+.cpa_verif_company_wrap .o_field_many2manytags,
+.cpa_verif_wizard_form div[name="company_ids"],
+.cpa_verif_company_wrap div[name="company_ids"] {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    white-space: normal !important;
+}
+.cpa_verif_wizard_form .o_field_many2manytags .badge,
+.cpa_verif_company_wrap .o_field_many2manytags .badge,
+.cpa_verif_wizard_form div[name="company_ids"] .badge,
+.cpa_verif_company_wrap div[name="company_ids"] .badge {
+    white-space: normal !important;
+    word-break: break-word;
+    overflow-wrap: anywhere;
+    max-width: 12rem;
+    line-height: 1.25;
+    margin: 2px 4px 2px 0;
+}
+.cpa_verif_wizard_form .o_notebook > ul.nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 100%;
+}
+.cpa_verif_wizard_form .o_notebook > ul.nav-tabs > li > a {
+    white-space: normal;
+    word-break: break-word;
+    max-width: 12rem;
+    line-height: 1.2;
+}
+.o_cpa_verif_drill_btn {
+    margin-right: 4px;
+}
+.cpa_verif_club_wrap {
+    max-width: 100%;
+}
+.cpa_verif_club {
+    border: 1px solid #dee2e6;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    padding: 4px 8px;
+    background: #fff;
+}
+.cpa_verif_club > summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    padding: 6px 4px;
+    font-weight: 600;
+}
+.cpa_verif_club_title {
+    margin-right: 12px;
+}
+.cpa_verif_club_tot {
+    font-weight: 500;
+    color: #495057;
+    font-size: 13px;
+}
+.cpa_verif_club_child td:first-child {
+    padding-left: 1.5rem;
+}

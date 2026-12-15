@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_task_change_stage_wizard_form" model="ir.ui.view">
+        <field name="name">project.task.change.stage.wizard.form</field>
+        <field name="model">project.task.change.stage.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Change Status">
+                <group>
+                    <field name="task_ids" invisible="1"/>
+                    <field name="status" invisible="1"/>
+                    <field name="task_count" string="Selected" readonly="1"/>
+                    <field name="stage_id" string="Status"
+                           domain="[('name','in',['1. To Do','In Progress','Done','Cancelled'])]"
+                           options="{'no_create': True, 'no_create_edit': True, 'no_open': True}"/>
+                </group>
+                <footer>
+                    <button name="action_apply" string="Apply" type="object" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_project_task_change_stage_wizard" model="ir.actions.act_window">
+        <field name="name">Change Status</field>
+        <field name="res_model">project.task.change.stage.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,755 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_project_task_form_hide_duplicate_tid_extend" model="ir.ui.view">
+        <field name="name">project.task.form.hide.duplicate.tid.extend</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.project_view_task_form2_inherit_project_extend"/>
+        <field name="priority">600</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='task_seq'][@copy='false']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_project_form_inherit_erp_service" model="ir.ui.view">
+        <field name="name">project.project.form.erp.service</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='settings']//field[@name='user_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='settings']//field[@name='partner_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='settings']//field[@name='partner_phone']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//page[@name='settings']//field[@name='partner_email']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Cont. Details" name="erp_service_cont_details">
+                    <group string="CPT Flow">
+                        <button name="action_cpt_create_task_step" type="object" string="CPT - Create Task" class="oe_highlight"/>
+                        <button name="action_regenerate_all_task_tid" type="object" string="Regenerate all Task IDs (TID)" class="btn-secondary"/>
+                    </group>
+                    <group col="2">
+                        <group string="Contract">
+                            <field name="service_contract_id"/>
+                            <field name="crm_id" string="CRM"/>
+                            <field name="service_location_id" options="{'no_create_edit': False}"/>
+                            <field name="project_state_id" options="{'no_create_edit': False}"/>
+                        </group>
+                        <group string="Amounts">
+                            <field name="service_monthly_amount" string="Monthly amount"/>
+                            <field name="service_quarterly_amount" string="Quarterly amount"/>
+                            <field name="service_yearly_amount" string="Yearly amount"/>
+                            <field name="service_amount" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Activity Control">
+                        <field name="activity_close_until_date"/>
+                        <button name="action_close_activities_until_date" type="object" string="Close Activities" class="btn-secondary"/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_project_tree_view" model="ir.ui.view">
+        <field name="name">project.project.tree.erp.service</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <tree string="Active Projects" default_order="erp_service_project_category_id, name" decoration-muted="not active">
+                <header>
+                    <button name="%(co_erp_tally.erp_service_task_wizard_action)d"
+                            type="action" string="Task Wizard" class="oe_highlight"/>
+                </header>
+                <field name="active" invisible="1"/>
+                <field name="erp_service_project_category_id" optional="show"/>
+                <field name="name"/>
+                <field name="partner_id" optional="show"/>
+                <field name="customer_group_id" optional="show"/>
+                <field name="project_state_id" optional="show"/>
+                <field name="user_id" optional="show"/>
+                <field name="task_count" optional="show"/>
+                <field name="service_amount_due" string="Due" optional="hide"/>
+                <button name="action_erp_service_delete" type="object" icon="fa-trash" title="Delete"/>
+                <button name="action_erp_service_archive" type="object" icon="fa-archive" title="Archive"/>
+                <button name="action_erp_service_close" type="object" icon="fa-check" title="Closed"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_project_tree_task_wizard" model="ir.ui.view">
+        <field name="name">project.project.tree.task.wizard</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <header>
+                    <button name="%(co_erp_tally.erp_service_task_wizard_action)d"
+                            type="action" string="Task Wizard" class="oe_highlight"/>
+                </header>
+            </xpath>
+            <!-- Keep Name column at a fixed width so the list never squeezes it -->
+            <xpath expr="//field[@name='name']" position="attributes">
+                <attribute name="width">240px</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_tree_inherit_erp_service" model="ir.ui.view">
+        <field name="name">project.task.tree.erp.service</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <header>
+                    <button name="%(co_erp_tally.erp_service_task_wizard_action)d"
+                            type="action" string="Task Wizard" class="oe_highlight"/>
+                    <button name="action_change_status" type="object" string="Change Status To" class="btn-secondary"/>
+                    <button name="action_change_scope" type="object" string="Change Scope" class="btn-secondary"/>
+                    <button name="action_reset_frequency" type="object" string="Reset Frequency" class="btn-secondary"/>
+                    <button name="action_reset_due_date" type="object" string="Reset Due Date" class="btn-secondary"/>
+                    <button name="action_see_archived" type="object" string="See Archived" class="btn-secondary"/>
+                </header>
+            </xpath>
+            <xpath expr="//tree/field[@name='stage_id']" position="attributes">
+                <attribute name="string">Status</attribute>
+                <attribute name="domain">[]</attribute>
+                <attribute name="options">{'no_create_edit': False, 'no_open': False}</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='name']" position="after">
+                <field name="contract_scope_id" string="Scope" optional="show"/>
+                <field name="stage_id" string="Status" optional="show"
+                       options="{'no_create_edit': False, 'no_open': False}"/>
+                <field name="cpabooks_shell_invoice_frequency" string="Inv. Frequency" optional="show"/>
+                <field name="stagger_type" string="Stagger / Serv Freq" optional="hide"/>
+            </xpath>
+            <xpath expr="//tree/field[@name='project_id']" position="after">
+                <field name="service_amount" string="Cont. Amount" optional="show" sum="Total"/>
+                <field name="service_amount_paid" string="Paid" optional="show" sum="Total"/>
+                <field name="service_amount_due" string="Due" optional="show" sum="Total"/>
+                <field name="service_monthly_amount" string="Monthly Amnt" optional="hide" sum="Total"/>
+                <field name="service_quarterly_amount" string="Quarterly Amnt" optional="hide" sum="Total"/>
+                <field name="service_yearly_amount" string="Yearly Amnt" optional="hide" sum="Total"/>
+                <field name="service_contract_id" string="CPT Number" optional="hide"/>
+                <field name="linked_cpt_ids" widget="many2many_tags" string="All CPTs" optional="hide" options="{'no_create_edit': True}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_tree_erp_service_column_cleanup" model="ir.ui.view">
+        <field name="name">project.task.tree.erp.service.column.cleanup</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_tree_inherit_erp_service"/>
+        <field name="priority">930</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']/preceding-sibling::field[@name='task_seq'][1]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//tree" position="attributes">
+                <attribute name="default_order">task_seq desc, create_date desc, id desc</attribute>
+                <attribute name="expand">1</attribute>
+                <attribute name="groups_limit">80</attribute>
+                <attribute name="class" add="o_cpabooks_task_list_compact" separator=" "/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="task_list_serial" string="Sr." optional="show"/>
+                <field name="task_seq" string="TID" optional="show" readonly="1"/>
+                <!-- Order: TID → Project → Task Name → Partner's Partner (2 words / 10 chars) → Scope… -->
+                <field name="project_id" string="Project" optional="show"/>
+                <field name="task_list_name" string="Task Name" optional="show"/>
+                <field name="erp_partners_partner_list_name" string="Partner's Partner" optional="show"/>
+                <field name="erp_partners_partner_group_label" invisible="1" optional="hide"/>
+                <field name="erp_tid_month_group" invisible="1" optional="hide"/>
+            </xpath>
+            <!-- Hide stock Task name / Project after name (ours sit after TID). -->
+            <xpath expr="//tree/field[@name='name']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='name']/following-sibling::field[@name='project_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='partner_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='parent_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='user_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='company_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='activity_ids']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='activity_count']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='date_deadline']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='tag_ids']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='stage_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+                <attribute name="string">Status</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='crm_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='progress']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='effective_hours']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='planned_hours']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='remaining_hours']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='state']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='priority_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='frequency_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='remarks']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='date_start']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='date_end']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='aging_days']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='amount']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='period']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='amount_monthly_value']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='amount_quarterly_value']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='amount_per_year']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='invoice_value']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='amount_paid']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+            <xpath expr="//tree/field[@name='amount_due']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_tree_hide_activity_dashboard_columns" model="ir.ui.view">
+        <field name="name">project.task.tree.hide.activity.dashboard.columns</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.activity_task_tree_inherit_dashboard"/>
+        <field name="priority">940</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='activity_category_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+                <attribute name="string">Project Category</attribute>
+            </xpath>
+            <xpath expr="//field[@name='scope_group_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+                <attribute name="string">Scope Group</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_inherit_erp_service" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <data>
+<xpath expr="//field[@name='stage_id']" position="attributes">
+                <attribute name="domain">[]</attribute>
+                <attribute name="options">{'no_create_edit': False, 'no_open': False}</attribute>
+            </xpath>
+            <xpath expr="//field[@name='project_id']" position="before">
+                <label for="task_seq" string="TID"/>
+                <div class="o_row">
+                    <field name="task_seq" nolabel="1" readonly="1" class="oe_inline"/>
+                    <button name="action_regenerate_task_tid" type="object" string="Reload TID" class="btn-link oe_inline"/>
+                </div>
+                <field name="service_contract_id" string="Primary CPT" readonly="1" force_save="1" options="{'no_create': True}"/>
+                <field name="linked_cpt_ids" widget="many2many_tags" string="All CPTs" readonly="1" force_save="1" options="{'no_create_edit': True}"/>
+                <button name="action_open_service_contract" type="object" string="Open primary CPT" class="btn-link" attrs="{'invisible': [('service_contract_id', '=', False)]}"/>
+                <button name="action_open_forecast_income_line" type="object" string="Open CPT" class="btn-link"/>
+            </xpath>
+            <xpath expr="//button[@name='action_subtask']" position="replace"/>
+            <xpath expr="//field[@name='partner_id'][1]" position="after">
+                <field name="customer_group_id" string="Customer Group Name" options="{'no_create_edit': False}" context="{'form_view_ref': 'co_erp_tally.erp_service_customer_group_form_view_shell'}"/>
+                <field name="customer_group_name" invisible="1"/>
+            </xpath>
+            <xpath expr="//sheet" position="inside">
+                <field name="is_registration_scope" invisible="1"/>
+                <field name="subtask_count" invisible="1"/>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page string="Messaging Board" name="erp_service_messaging_board">
+                    <field name="erp_message_board_html" nolabel="1" widget="erp_readonly_html" readonly="1"/>
+                </page>
+                <page string="Doc Log" name="erp_service_documents">
+                    <field name="erp_document_line_ids" nolabel="1" widget="erp_task_doc_log_lines"
+                           context="{'default_task_id': id}">
+                        <tree editable="bottom" string="Doc Log" class="o_erp_task_doc_log_tree"
+                              create="true" delete="true">
+                            <field name="sequence" invisible="1"/>
+                            <field name="doc_sr" readonly="1" string="Doc Sr"/>
+                            <field name="name" string="Doc Name"/>
+                            <field name="attach_doc"
+                                   string="Attach Doc"
+                                   widget="erp_task_doc_clip_attach"
+                                   options="{'size': [48, 36]}"
+                                   filename="attach_doc_filename"/>
+                            <field name="attach_doc_filename" string="File Name" readonly="1" force_save="1"/>
+                            <field name="screenshot_log"
+                                   string="Screenshot"
+                                   widget="erp_task_doc_screenshot"
+                                   placeholder="Write text or paste text/image..."/>
+                            <field name="note" string="Remarks"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Stagger" name="erp_task_stagger_page"
+                      attrs="{'invisible': [('erp_is_vat_stagger', '=', False), ('cpabooks_shell_invoice_frequency', 'not in', ['stagger_1', 'stagger_2', 'stagger_3'])]}">
+                    <field name="erp_is_vat_stagger" invisible="1"/>
+                    <group col="2">
+                        <group string="This task">
+                            <field name="cpabooks_shell_invoice_frequency" string="Inv. Frequency"/>
+                            <field name="stagger_type" string="Serv Freq / Stagger"/>
+                            <field name="erp_task_stagger_coverage" string="VAT Coverage" readonly="1"/>
+                            <field name="erp_task_stagger_bill_months" string="Due Months" readonly="1"/>
+                        </group>
+                        <group string="Schedule">
+                            <field name="date_start" string="Start"/>
+                            <field name="erp_schedule_end_date" string="End"/>
+                            <field name="date_deadline" string="Due"/>
+                            <field name="erp_schedule_duration_days" string="Duration (days)" readonly="1"/>
+                            <field name="erp_schedule_duration_formula" string="Formula" readonly="1"/>
+                        </group>
+                    </group>
+                    <separator string="Stagger details"/>
+                    <field name="erp_task_stagger_info_html" nolabel="1" widget="erp_readonly_html" readonly="1"/>
+                </page>
+                <page string="Doc Status" name="erp_service_registration_checklist"
+                      attrs="{'invisible': [('is_registration_scope', '=', False)]}">
+                    <group>
+                        <field name="registration_progress" widget="progressbar" readonly="1"/>
+                    </group>
+                    <group string="Doc Status">
+                        <field name="registration_document_line_ids" nolabel="1"
+                               context="{'default_task_id': id}">
+                            <tree editable="bottom" string="Doc Status" class="o_erp_registration_checklist_tree"
+                                  create="true" delete="true">
+                                <field name="sequence" widget="handle" string="Sr."/>
+                                <field name="name" string="Document / Actions"/>
+                                <field name="is_received" string="Received / Done"/>
+                                <button name="action_open_attachments" type="object" icon="fa-paperclip" string=""/>
+                                <field name="attachment_count" string="Files" readonly="1"/>
+                                <field name="time_minutes" string="TiM"/>
+                                <field name="note"/>
+                            </tree>
+                        </field>
+                    </group>
+                </page>
+                <page string="Document Received" name="erp_service_document_received"
+                      attrs="{'invisible': [('vat_document_received_visible', '=', False)]}">
+                    <field name="vat_document_received_visible" invisible="1"/>
+                    <field name="vat_document_received_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    <group>
+                        <field name="vat_registration_label" string="Linked VAT / DT" readonly="1"/>
+                    </group>
+                    <div>
+                        <button name="action_open_vat_registration_docs" type="object"
+                                string="Open VAT Regi details" class="btn-primary"/>
+                        <button name="action_open_vat_source_dt" type="object"
+                                string="Open Source DT-Log" class="btn-secondary"/>
+                    </div>
+                </page>
+                <page string="Processflow Table" name="erp_task_processflow">
+                    <div class="o_erp_pf_toolbar" style="margin:0 0 8px 0;text-align:left;">
+                        <button name="action_erp_pf_create_pending_steps"
+                                type="object"
+                                string="Revise Pending Steps"
+                                class="oe_highlight"/>
+                        <button name="action_erp_generate_all_steps"
+                                type="object"
+                                string="Generate All Steps"
+                                class="btn-secondary"
+                                style="margin-left:8px;"/>
+                    </div>
+                    <field name="erp_processflow_html" widget="erp_readonly_html" nolabel="1"/>
+                </page>
+                <page string="Activities" name="erp_service_task_activities">
+                    <field name="all_activity_ids" nolabel="1" readonly="1">
+                        <tree create="false" edit="false" delete="false" default_order="date_deadline">
+                            <field name="summary"/>
+                            <field name="act_id" string="ACT ID"/>
+                            <field name="activity_type_id"/>
+                            <field name="res_name" string="Source"/>
+                            <field name="date_deadline"/>
+                            <field name="cpabooks_activity_stagger_type" string="Stagger"/>
+                            <field name="user_id"/>
+                            <field name="state"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+            </data>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_inherit_erp_service_summary_dedupe" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.summary.dedupe</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_form_inherit_erp_service"/>
+        <field name="priority">450</field>
+        <field name="arch" type="xml">
+            <!-- Main sheet groups only (summary banner lives under sheet/div, not sheet/group). Exclude notebook/trees. -->
+            <xpath expr="//sheet/group//field[@name='date_deadline'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='date_start'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='date_end'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='aging_days'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='amount'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='period'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='amount_monthly_value'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='amount_quarterly_value'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='amount_per_year'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='invoice_value'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='amount_paid'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/group//field[@name='amount_due'][not(ancestor::notebook)]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_erp_service_simplify_header" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.simplify.header</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">9990</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="attributes">
+                <attribute name="invisible">0</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='stage_id']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="string">State</attribute>
+                <attribute name="widget">statusbar</attribute>
+                <attribute name="statusbar_visible">todo,in_progress,done,cancelled</attribute>
+                <attribute name="options">{'clickable': '1'}</attribute>
+                <attribute name="attrs">{}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_erp_service_cleanup" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.cleanup</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">2750</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[@name='button_box']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//button[@name='action_open_project_from_task']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_erp_service_hide_checklist" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.hide.checklist</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.inherit_project_task_form_description_page"/>
+        <field name="priority">50</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='description_lines_page']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_erp_service_hide_activities_tab" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.hide.activities.tab</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_form_inherit_erp_service"/>
+        <field name="priority">460</field>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='erp_service_task_activities']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_hide_header_state_erp_service" model="ir.ui.view">
+        <field name="name">project.task.form.hide.header.state.erp.service</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.project_view_task_form2_inherit_project_extend"/>
+        <field name="priority">500</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header/field[@name='state']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_project_search_view" model="ir.ui.view">
+        <field name="name">project.project.search.erp.service</field>
+        <field name="model">project.project</field>
+        <field name="arch" type="xml">
+            <search string="Projects">
+                <field name="name" string="Search" filter_domain="['|','|','|','|','|',('name','ilike',self),('partner_id','ilike',self),('customer_group_id','ilike',self),('service_contract_id','ilike',self),('crm_lead_id','ilike',self),('project_state_id','ilike',self)]"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="customer_group_id" string="Customer Group"/>
+                <field name="service_contract_id" string="CPT"/>
+                <field name="crm_lead_id" string="CRM"/>
+                <field name="project_state_id" string="Project State"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_project_category" string="Project Category" context="{'group_by': 'erp_service_project_category_id'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_customer_group" string="Customer Group" context="{'group_by': 'customer_group_id'}"/>
+                    <filter name="group_state" string="Project State" context="{'group_by': 'project_state_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_project_task_search_inherit_erp_service" model="ir.ui.view">
+        <field name="name">project.task.search.erp.service</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='activities_overdue']" position="replace">
+                <filter invisible="1" string="Late Activities" name="activities_overdue" domain="[]"/>
+            </xpath>
+            <xpath expr="//filter[@name='activities_today']" position="replace">
+                <filter invisible="1" string="Today Activities" name="activities_today" domain="[]"/>
+            </xpath>
+            <xpath expr="//filter[@name='activities_upcoming_all']" position="replace">
+                <filter invisible="1" string="Future Activities" name="activities_upcoming_all" domain="[]"/>
+            </xpath>
+            <xpath expr="//search/field[1]" position="replace">
+                <field name="name" string="Search" filter_domain="['|','|','|','|','|',('name','ilike',self),('project_id','ilike',self),('partner_id','ilike',self),('customer_group_id','ilike',self),('contract_scope_id','ilike',self),('service_contract_id','ilike',self)]"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <field name="customer_group_id" string="Customer Group"/>
+                <field name="contract_scope_id" string="Scope"/>
+                <filter name="group_customer_group" string="Customer Group" context="{'group_by': 'customer_group_id'}"/>
+                <filter name="group_scope" string="Scope" context="{'group_by': 'contract_scope_id'}"/>
+                <filter name="group_partners_partner" string="Partner's Partner" context="{'group_by': 'erp_partners_partner_group_label'}"/>
+                <filter name="group_tid_month" string="TID Month" context="{'group_by': 'erp_tid_month_group'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_partner_unrestricted_erp_service" model="ir.ui.view">
+        <field name="name">project.task.partner.unrestricted.erp.service</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">2500</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_id']" position="attributes">
+                <attribute name="readonly">0</attribute>
+                <attribute name="required">0</attribute>
+                <attribute name="attrs">{}</attribute>
+                <attribute name="domain">[]</attribute>
+                <attribute name="options">{'always_reload': True, 'no_create_edit': False, 'no_create': False, 'no_open': False}</attribute>
+                <attribute name="context">{'show_address': 1}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_cpt_verify_embed" model="ir.ui.view">
+        <field name="name">project.task.form.cpt.verify.embed</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_partner_unrestricted_erp_service"/>
+        <field name="priority">2600</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="attributes">
+                <attribute name="string">Task Verify</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_mail_activity_registration_checklist_view_form" model="ir.ui.view">
+        <field name="name">mail.activity.registration.checklist.form</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='note']" position="after">
+                <group string="Doc Status" attrs="{'invisible': [('registration_task_id', '=', False)]}">
+                    <field name="registration_task_id" invisible="1"/>
+                    <field name="registration_document_line_ids" nolabel="1">
+                        <tree editable="bottom" string="Doc Status" class="o_erp_registration_checklist_tree">
+                            <field name="sequence" widget="handle" string="Sr."/>
+                            <field name="name" string="Document / Actions"/>
+                            <field name="is_received" string="Received / Done"/>
+                            <button name="action_open_attachments" type="object" icon="fa-paperclip" string=""/>
+                            <field name="attachment_count" string="Files" readonly="1"/>
+                            <field name="time_minutes" string="TiM"/>
+                            <field name="note"/>
+                        </tree>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_project_task_tree_shell_link_picker" model="ir.ui.view">
+        <field name="name">project.task.tree.shell.link.picker</field>
+        <field name="model">project.task</field>
+        <field name="priority">500</field>
+        <field name="arch" type="xml">
+            <tree string="Tasks" create="0" edit="0" delete="0" class="o_erp_cpt_contract_tasks_list">
+                <field name="erp_cpt_list_sr" string="Sr." readonly="1"/>
+                <field name="name" string="Task Name"/>
+                <field name="contract_scope_id" string="Scope"/>
+                <field name="stage_id" string="Status"/>
+                <field name="cpabooks_cpt_inv_frequency" string="Inv. Freq." readonly="1"/>
+                <field name="currency_id" invisible="1"/>
+                <field name="service_monthly_amount" string="Monthly Amt" widget="float"
+                       digits="[16, 2]" sum="Total" class="o_list_number"/>
+                <field name="service_quarterly_amount" string="Quarterly Amt" widget="float"
+                       digits="[16, 2]" sum="Total" class="o_list_number"/>
+                <field name="service_yearly_amount" string="Yearly Amount" widget="float"
+                       digits="[16, 2]" sum="Total" class="o_list_number"/>
+                <field name="cpabooks_task_ia" string="Task IA"/>
+                <field name="service_amount" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_project_task_search_shell_link_picker" model="ir.ui.view">
+        <field name="name">project.task.search.shell.link.picker</field>
+        <field name="model">project.task</field>
+        <field name="priority">500</field>
+        <field name="arch" type="xml">
+            <search string="Tasks">
+                <field name="name" string="Task Name"
+                       filter_domain="['|', '|', '|', ('name', 'ilike', self), ('contract_scope_id', 'ilike', self), ('stagger_type', 'ilike', self), ('task_seq', 'ilike', self)]"/>
+                <field name="contract_scope_id" string="Scope"/>
+                <field name="project_id" string="Project"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="stagger_type" string="Inv. Frequency"/>
+                <field name="service_monthly_amount" string="Monthly Amt"/>
+                <field name="service_quarterly_amount" string="Quarterly Amt"/>
+                <field name="service_yearly_amount" string="Yearly Amount"/>
+                <filter string="Archived" name="inactive" domain="[('active', '=', False)]"/>
+                <separator/>
+                <filter string="All (incl. archived)" name="all_tasks" domain="['|', ('active', '=', True), ('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="view_project_task_form_stage_create_edit" model="ir.ui.view">
+        <field name="name">project.task.form.stage.create.edit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="priority">960</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='stage_id']" position="attributes">
+                <attribute name="string">Status</attribute>
+                <attribute name="domain">[]</attribute>
+                <attribute name="context">{}</attribute>
+                <attribute name="options">{'no_create_edit': False, 'no_open': False}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_type_tree_hide_projects_erp_service" model="ir.ui.view">
+        <field name="name">project.task.type.tree.hide.projects.erp.service</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_task_type_form_hide_projects_erp_service" model="ir.ui.view">
+        <field name="name">project.task.type.form.hide.projects.erp.service</field>
+        <field name="model">project.task.type</field>
+        <field name="inherit_id" ref="project.task_type_edit"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_ids']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Action menu: Reset Frequency (before Reset Due Date) -->
+    <record id="action_server_project_task_reset_frequency" model="ir.actions.server">
+        <field name="name">Reset Frequency</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="sequence">48</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_reset_frequency()</field>
+    </record>
+
+    <!-- Action menu: Reset Due Date (AMC +1y, VAT Filing +3m, CT Filing +1y when expired) -->
+    <record id="action_server_project_task_reset_due_date" model="ir.actions.server">
+        <field name="name">Reset Due Date</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="binding_model_id" ref="project.model_project_task"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="sequence">49</field>
+        <field name="state">code</field>
+        <field name="code">action = records.action_reset_due_date()</field>
+    </record>
+
+</odoo>

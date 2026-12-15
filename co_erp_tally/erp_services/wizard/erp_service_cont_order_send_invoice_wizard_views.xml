@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_erp_service_cont_order_send_invoice_wizard_form" model="ir.ui.view">
+        <field name="name">erp.service.cont.order.send.invoice.wizard.form</field>
+        <field name="model">erp.service.cont.order.send.invoice.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send invoice">
+                <group>
+                    <field name="contract_line_id" invisible="1"/>
+                    <field name="step" invisible="1"/>
+                    <field name="partner_id"/>
+                    <field name="email" required="1"
+                           attrs="{'readonly': [('step', '!=', 'email')]}"/>
+                    <field name="invoice_id"
+                           attrs="{'invisible': [('invoice_id', '=', False)]}"/>
+                </group>
+                <group>
+                    <field name="step_note" nolabel="1" readonly="1"/>
+                </group>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                    <button name="action_continue" type="object" string="Continue"
+                            class="btn-primary"
+                            attrs="{'invisible': [('step', '!=', 'email')]}"/>
+                    <button name="action_send" type="object" string="Send"
+                            class="btn-primary"
+                            attrs="{'invisible': [('step', '!=', 'send')]}"/>
+                    <button name="action_done" type="object" string="Done"
+                            class="btn-primary"
+                            attrs="{'invisible': [('step', '!=', 'done')]}"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

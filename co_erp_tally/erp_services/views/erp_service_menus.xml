@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="erp_service_root_menu" name="ERP Services" sequence="20"
+              action="co_erp_tally.erp_service_dashboard_server_action"
+              groups="base.group_user" web_icon="co_erp_tally,static/description/icon.png"/>
+
+    <record id="erp_service_activity_tree_view" model="ir.ui.view">
+        <field name="name">mail.activity.task.activities.tree.erp.service</field>
+        <field name="model">mail.activity</field>
+        <field name="arch" type="xml">
+            <tree string="Task Activities" create="false" default_order="date_deadline asc, id asc">
+                <field name="summary"/>
+                <field name="erp_task_id" string="Task"/>
+                <field name="erp_project_id" string="Project"/>
+                <field name="erp_customer_id" string="Customer"/>
+                <field name="erp_customer_group_id" string="Customer Group"/>
+                <field name="erp_contract_scope_id" string="Scope"/>
+                <field name="act_id" string="ACT ID"/>
+                <field name="activity_type_id"/>
+                <field name="date_deadline"/>
+                <field name="cpabooks_activity_stagger_type" string="Stagger"/>
+                <field name="user_id"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_activity_search_view" model="ir.ui.view">
+        <field name="name">mail.activity.task.activities.search.erp.service</field>
+        <field name="model">mail.activity</field>
+        <field name="arch" type="xml">
+            <search string="Task Activities">
+                <field name="summary" string="Search" filter_domain="['|','|','|','|','|','|',('summary','ilike',self),('act_id','ilike',self),('erp_task_id','ilike',self),('erp_project_id','ilike',self),('erp_customer_id','ilike',self),('erp_customer_group_id','ilike',self),('erp_contract_scope_id','ilike',self)]"/>
+                <field name="erp_project_id" string="Project"/>
+                <field name="erp_customer_id" string="Customer"/>
+                <field name="erp_customer_group_id" string="Customer Group"/>
+                <field name="erp_contract_scope_id" string="Scope"/>
+                <field name="erp_task_id" string="Task"/>
+                <field name="activity_type_id"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_project" string="Project" context="{'group_by': 'erp_project_id'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'erp_customer_id'}"/>
+                    <filter name="group_customer_group" string="Customer Group" context="{'group_by': 'erp_customer_group_id'}"/>
+                    <filter name="group_scope" string="Scope" context="{'group_by': 'erp_contract_scope_id'}"/>
+                    <filter name="group_task" string="Task" context="{'group_by': 'erp_task_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_activity_action" model="ir.actions.act_window">
+        <field name="name">Task Activities</field>
+        <field name="res_model">mail.activity</field>
+        <field name="view_mode">kanban,tree,form</field>
+        <field name="search_view_id" ref="erp_service_activity_search_view"/>
+        <field name="domain">[('res_model', '=', 'project.task')]</field>
+    </record>
+
+    <record id="erp_service_activity_action_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="co_erp_tally.mail_activity_view_kanban"/>
+        <field name="act_window_id" ref="erp_service_activity_action"/>
+    </record>
+
+    <record id="erp_service_activity_action_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="erp_service_activity_tree_view"/>
+        <field name="act_window_id" ref="erp_service_activity_action"/>
+    </record>
+
+    <record id="erp_service_contract_register_load_action" model="ir.actions.server">
+        <field name="name">Load Sample Data</field>
+        <field name="model_id" ref="model_erp_service_contract"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_load_sample_data_global()</field>
+    </record>
+
+    <record id="erp_service_contract_register_clear_action" model="ir.actions.server">
+        <field name="name">Clear Sample Data</field>
+        <field name="model_id" ref="model_erp_service_contract"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_clear_sample_data_global()</field>
+    </record>
+
+    <menuitem id="erp_service_workspace_menu" name="Workspace" parent="erp_service_root_menu" sequence="10"/>
+    <menuitem id="erp_service_create_group_menu" name="Create" parent="erp_service_workspace_menu" sequence="1"/>
+    <menuitem id="erp_service_top_create_crm_menu" name="L1 Create CRM" parent="erp_service_create_group_menu"
+              action="co_erp_tally.erp_service_create_from_wizard_action_crm" sequence="1"/>
+    <menuitem id="erp_service_top_create_project_menu" name="L2 Create Project" parent="erp_service_create_group_menu"
+              action="co_erp_tally.erp_service_create_from_wizard_action_project" sequence="2"/>
+    <menuitem id="erp_service_top_create_task_menu" name="L3 Create Task" parent="erp_service_create_group_menu"
+              action="co_erp_tally.erp_service_create_from_wizard_action_task" sequence="3"/>
+    <menuitem id="erp_service_top_task_wizard_menu" name="Task Wizard" parent="erp_service_create_group_menu"
+              action="co_erp_tally.erp_service_task_wizard_action" sequence="4"/>
+    <menuitem id="erp_service_top_create_cpt_register_menu" name="L4 Create Cont. Regi (AMC)" parent="erp_service_create_group_menu"
+              action="co_erp_tally.erp_service_create_from_wizard_action_cpt_register" sequence="5"/>
+    <menuitem id="erp_service_top_create_cont_order_menu" name="L5 Create Cont. Order" parent="erp_service_create_group_menu"
+              action="co_erp_tally.erp_service_create_from_wizard_action_cont_order" sequence="6"/>
+    <menuitem id="erp_service_top_create_activity_menu" name="L6 Create Activity" parent="erp_service_create_group_menu"
+              action="co_erp_tally.erp_service_create_from_wizard_action_activity" sequence="7"/>
+    <menuitem id="erp_service_top_create_invoice_menu" name="Create Invoice" parent="erp_service_create_group_menu"
+              action="co_erp_tally.erp_service_create_from_wizard_action_invoice" sequence="8"/>
+
+    <menuitem id="erp_service_dashboard_group_menu" name="Dashboard" parent="erp_service_workspace_menu" sequence="5"/>
+    <menuitem id="erp_service_dashboard_menu" name="My Dashboard" parent="erp_service_dashboard_group_menu"
+              action="co_erp_tally.erp_service_dashboard_server_action" sequence="1"/>
+    <menuitem id="erp_service_all_activity_dashboard_menu" name="All Activity Dashboard" parent="erp_service_dashboard_group_menu"
+              action="co_erp_tally.erp_service_all_activity_dashboard_server_action" sequence="2"/>
+    <menuitem id="erp_service_payment_followup_menu" name="Receivable Follow up" parent="erp_service_dashboard_group_menu"
+              action="co_erp_tally.erp_service_payment_followup_open_action" sequence="3"/>
+    <menuitem id="erp_service_expense_payment_schedule_menu" name="Payable Follow up" parent="erp_service_dashboard_group_menu"
+              action="co_erp_tally.erp_service_expense_payment_schedule_open_action" sequence="4"/>
+
+    <menuitem id="erp_service_workspace_activity_menu" name="Activity" parent="erp_service_workspace_menu" sequence="10"/>
+    <menuitem id="erp_service_workspace_activity_my_menu" name="My Activity" parent="erp_service_workspace_activity_menu" action="co_erp_tally.mail_activity_my_action" sequence="1"/>
+    <menuitem id="erp_service_workspace_activity_all_menu" name="All Activity" parent="erp_service_workspace_activity_menu" action="co_erp_tally.mail_activity_all_action" sequence="2"/>
+    <menuitem id="erp_service_activity_menu" name="Task Activities" parent="erp_service_workspace_activity_menu" action="co_erp_tally.erp_service_activity_action" sequence="3"/>
+    <menuitem id="erp_service_workspace_activity_done_menu" name="Done Activity" parent="erp_service_workspace_activity_menu" action="co_erp_tally.done_mail_activity_all_action" sequence="4"/>
+    <menuitem id="erp_service_activity_log_menu" name="Activity Logs" parent="erp_service_workspace_activity_menu" action="co_erp_tally.erp_service_activity_log_action" sequence="5"/>
+    <menuitem id="erp_service_bulk_activity_menu" name="Generate Bulk Activities" parent="erp_service_workspace_activity_menu" action="co_erp_tally.erp_service_bulk_activity_wizard_action" sequence="6"/>
+
+    <menuitem id="erp_service_workspace_tasks_menu" name="Task" parent="erp_service_workspace_menu" sequence="20"/>
+    <menuitem id="erp_service_tasks_menu" name="Task List" parent="erp_service_workspace_tasks_menu" action="project.action_view_all_task" sequence="1"/>
+    <menuitem id="erp_service_task_in_progress_menu" name="Task in Progress" parent="erp_service_workspace_tasks_menu" action="co_erp_tally.erp_service_task_in_progress_action" sequence="2"/>
+    <menuitem id="erp_service_backlog_correct_scope_menu" name="Backlog - Correct Scope" parent="erp_service_workspace_tasks_menu" action="co_erp_tally.erp_service_backlog_correct_scope_wizard_action" sequence="3"/>
+
+    <menuitem id="erp_service_workspace_projects_menu" name="Project" parent="erp_service_workspace_menu" sequence="30"/>
+    <menuitem id="erp_service_workspace_projects_all_menu" name="Projects" parent="erp_service_workspace_projects_menu" action="project.open_view_project_all" sequence="1"/>
+    <menuitem id="erp_service_projects_menu" name="Project Overview" parent="erp_service_workspace_projects_menu" action="co_erp_tally.erp_service_planning_overview_action" sequence="2"/>
+    <menuitem id="erp_service_contracts_menu" name="Project Register" parent="erp_service_workspace_projects_menu" sequence="3"/>
+    <menuitem id="erp_service_all_contracts_menu" name="Active Projects" parent="erp_service_contracts_menu" action="co_erp_tally.erp_service_projects_action" sequence="1"/>
+    <menuitem id="erp_service_active_contracts_menu" name="Closed Projects" parent="erp_service_contracts_menu" action="co_erp_tally.erp_service_closed_projects_action" sequence="2"/>
+    <menuitem id="erp_service_inactive_contracts_menu" name="Inactive Projects" parent="erp_service_contracts_menu" action="co_erp_tally.erp_service_inactive_projects_action" sequence="3"/>
+
+    <menuitem id="erp_service_crm_workspace_menu" name="CRM" parent="erp_service_workspace_menu" sequence="35"/>
+    <menuitem id="erp_service_crm_pipeline_menu" name="Pipeline" parent="erp_service_crm_workspace_menu" action="co_erp_tally.erp_service_crm_pipeline_action" sequence="10"/>
+    <menuitem id="erp_service_crm_leads_menu" name="Leads" parent="erp_service_crm_workspace_menu" action="co_erp_tally.erp_service_crm_leads_action" sequence="20"/>
+    <menuitem id="erp_service_crm_opportunities_menu" name="All Opportunities" parent="erp_service_crm_workspace_menu" action="co_erp_tally.erp_service_crm_all_opportunities_action" sequence="30"/>
+    <menuitem id="erp_service_crm_monthly_target_menu" name="Monthly CRM Table" parent="erp_service_crm_workspace_menu" action="co_erp_tally.erp_service_crm_monthly_target_open_action" sequence="40" active="False"/>
+    <menuitem id="erp_service_crm_teams_menu" name="Sales Teams" parent="erp_service_crm_workspace_menu" action="co_erp_tally.erp_service_crm_teams_action" sequence="50"/>
+    <menuitem id="erp_service_crm_activity_types_menu" name="Activity Types" parent="erp_service_crm_workspace_menu" action="co_erp_tally.erp_service_crm_activity_types_action" sequence="60"/>
+
+    <menuitem id="erp_service_quotation_workspace_menu" name="Sales Quotation" parent="erp_service_workspace_menu" sequence="36"/>
+    <menuitem id="erp_service_crm_quotations_menu" name="Quotations" parent="erp_service_quotation_workspace_menu" action="sale.action_quotations" sequence="10"/>
+    <menuitem id="erp_service_quotation_sales_orders_menu" name="Sales Orders" parent="erp_service_quotation_workspace_menu" action="sale.action_orders" sequence="20"/>
+    <menuitem id="erp_service_quotation_monthly_sheet_menu" name="Monthly Quotation Table" parent="erp_service_quotation_workspace_menu" action="co_erp_tally.erp_service_quotation_monthly_sheet_open_action" sequence="30" active="False"/>
+
+    <record id="erp_service_expiring_contracts_menu" model="ir.ui.menu">
+        <field name="name">Expiring CPT</field>
+        <field name="active" eval="False"/>
+    </record>
+
+    <menuitem id="erp_service_profile_contracts_menu" name="CPT INCOME" parent="erp_service_workspace_menu" sequence="40"/>
+    <menuitem id="erp_service_cpt_register_menu" name="L1 CPT Cont. Regi (AMC)" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_contract_register_action" sequence="1"/>
+    <menuitem id="erp_service_cpt_cont_order_menu" name="L2 CPT Cont. Order" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_cpt_cont_order_action" sequence="2"/>
+    <menuitem id="erp_service_cpt_invoices_menu" name="L3 CPT Invoice" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_cpt_invoices_open_action" sequence="3"/>
+    <menuitem id="erp_service_cpt_receipts_menu" name="L4 CPT Receipt" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_cpt_receipts_open_action" sequence="4"/>
+    <menuitem id="erp_service_create_cpt_menu" name="Create CPT" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_contract_create_form_action" sequence="10" active="False"/>
+    <menuitem id="erp_service_generate_cpt_menu" name="Generate CPT from Tasks" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_generate_cpt_wizard_action" sequence="11"/>
+    <menuitem id="erp_service_cpt_group_register_menu" name="CPT Cont. Register - Group" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_contract_group_register_sync_open_action" sequence="12" active="False"/>
+    <menuitem id="erp_service_cpt_global_billing_menu" name="CPT - Global Billing" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_global_billing_wizard_action" sequence="13"/>
+    <menuitem id="erp_service_cpt_billing_review_menu" name="CPT - Invoice Review" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_billing_review_open_action" sequence="14" active="False"/>
+    <menuitem id="erp_service_contract_register_open_menu" name="CPT - Unpaid" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_contract_line_action" sequence="15"/>
+    <menuitem id="erp_service_monthly_invoice_table_menu" name="Monthly Invoice Table" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_monthly_invoice_open_action" sequence="16" active="False"/>
+    <menuitem id="erp_service_monthly_contract_table_menu" name="Monthly Contract Table" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_monthly_contract_open_action" sequence="17" active="False"/>
+    <menuitem id="erp_service_monthly_payment_pending_menu" name="Monthly Payment Pending Table" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_monthly_unpaid_open_action" sequence="18" active="False"/>
+    <menuitem id="erp_service_spt_register_menu" name="L1 SPT Register (Fixed Exp)" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_spt_register_action" sequence="20"/>
+    <menuitem id="erp_service_spt_cont_order_menu" name="L2 SPT Cont. Order (SPO)" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_spt_cont_order_open_action" sequence="21"/>
+    <menuitem id="erp_service_spt_bills_menu" name="L3 SPT Bills" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_spt_bills_open_action" sequence="22"/>
+    <menuitem id="erp_service_spt_payments_menu" name="L4 SPT Payments" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_spt_payments_open_action" sequence="23"/>
+    <menuitem id="erp_service_monthly_expenses_table_menu" name="Monthly Expenses Table" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_monthly_expenses_open_action" sequence="30" active="False"/>
+    <menuitem id="erp_service_monthly_allocations_table_menu" name="Allocations" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_monthly_allocations_open_action" sequence="31" active="False"/>
+    <menuitem id="erp_service_spt_generate_menu" name="Generate SPT from Register" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_spt_generate_wizard_action" sequence="32"/>
+    <menuitem id="erp_service_spt_global_billing_menu" name="SPT - Global Billing" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_spt_global_billing_wizard_action" sequence="33"/>
+    <menuitem id="erp_service_spt_review_menu" name="SPT - Billing Review" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_spt_review_open_action" sequence="34" active="False"/>
+    <menuitem id="erp_service_spt_forecast_menu" name="SPT - Unpaid" parent="erp_service_profile_contracts_menu" action="co_erp_tally.erp_service_spt_forecast_action" sequence="35"/>
+    <!-- Budget menu lives in views/erp_budget_views.xml (ERP-owned, not Tally). -->
+
+    <menuitem id="erp_service_workspace_customers_menu" name="Customer" parent="erp_service_workspace_menu" sequence="32"/>
+    <menuitem id="erp_service_customers_menu" name="Customers" parent="erp_service_workspace_customers_menu" action="contacts.action_contacts" sequence="1"/>
+
+    <menuitem id="erp_service_reports_menu" name="Reports" parent="erp_service_workspace_menu" sequence="60"/>
+    <record id="erp_service_create_vat_activity_action" model="ir.actions.server">
+        <field name="name">L5 Create Activity</field>
+        <field name="model_id" ref="mail.model_mail_activity"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_create_erp_vat_activity()</field>
+    </record>
+    <menuitem id="erp_service_create_vat_activity_menu" name="L5 Create Activity" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_create_vat_activity_action" sequence="1"/>
+    <menuitem id="erp_service_vat_returns_menu" name="VAT Returns" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_vat_returns_open_action" sequence="2"/>
+    <menuitem id="erp_service_ct_filing_menu" name="CT Filing" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_ct_filing_open_action" sequence="25"/>
+    <menuitem id="erp_service_amc_schedule_menu" name="Schedule for AMC Billing" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_amc_schedule_open_action" sequence="26"/>
+    <menuitem id="erp_service_other_scopes_activities_menu" name="Activities - Other Scopes" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_other_scopes_activities_open_action" sequence="27"/>
+    <menuitem id="erp_service_report_summary_menu" name="CPT Summary" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_contract_summary_action" sequence="3"/>
+    <menuitem id="erp_service_report_billing_menu" name="Billing Schedule" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_billing_schedule_report_action" sequence="4"/>
+    <menuitem id="erp_service_report_monthly_contract_table_menu" name="Monthly Contract Table" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_monthly_contract_open_action" sequence="5" active="False"/>
+    <menuitem id="erp_service_report_monthly_invoice_table_menu" name="Monthly Invoice Table" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_monthly_invoice_open_action" sequence="6" active="False"/>
+    <menuitem id="erp_service_report_monthly_payment_pending_menu" name="Monthly Payment Pending Table" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_monthly_unpaid_open_action" sequence="7" active="False"/>
+    <menuitem id="erp_service_report_renewal_menu" name="Renewal / Expiry Report" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_renewal_report_action" sequence="7"/>
+    <menuitem id="erp_service_report_activity_menu" name="Activity Summary" parent="erp_service_reports_menu" action="co_erp_tally.erp_service_activity_summary_action" sequence="8"/>
+
+    <menuitem id="erp_service_configuration_menu" name="Settings" parent="erp_service_workspace_menu" sequence="70" groups="base.group_user"/>
+    <menuitem id="erp_service_workspace_activity_types_menu" name="Activity Types" parent="erp_service_configuration_menu" action="co_erp_tally.action_activity_type_configuration" sequence="1"/>
+    <menuitem id="erp_service_configuration_scope_menu" name="Scope Policy" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_contract_scope_action" sequence="2"/>
+    <menuitem id="erp_service_configuration_customer_group_menu" name="Customer Groups" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_customer_group_action" sequence="3"/>
+    <menuitem id="erp_service_configuration_category_menu" name="Project Category" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_project_category_action" sequence="4"/>
+    <menuitem id="erp_service_configuration_state_menu" name="Project State" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_project_state_action" sequence="5"/>
+    <menuitem id="erp_service_configuration_tags_menu" name="Service Tags" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_tag_action" sequence="6"/>
+    <menuitem id="erp_service_configuration_location_menu" name="Locations" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_location_action" sequence="7"/>
+    <menuitem id="erp_service_configuration_sync_contracts_menu" name="Auto Create Contracts from Tasks" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_contract_sync_from_tasks_action" sequence="8"/>
+    <menuitem id="erp_service_ui_configuration_menu" name="Settings" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_ui_configuration_action" sequence="9" groups="base.group_system"/>
+    <menuitem id="erp_service_sidebar_menu_config_menu" name="Re-arrange Sidebar Menus" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_sidebar_menu_config_action" sequence="10" groups="base.group_system"/>
+    <menuitem id="erp_service_expense_type_menu" name="SPT Expense Types" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_expense_type_action" sequence="11" groups="base.group_user"/>
+    <menuitem id="erp_service_approval_matrix_menu" name="Approval Matrix" parent="erp_service_configuration_menu" action="co_erp_tally.erp_service_approval_matrix_action" sequence="12" groups="base.group_user"/>
+
+    <record id="erp_service_spt_load_demo_data_action" model="ir.actions.server">
+        <field name="name">Load Demo Data</field>
+        <field name="model_id" ref="model_erp_service_spt"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_load_spt_demo_data_global()</field>
+    </record>
+    <record id="erp_service_spt_clear_demo_data_action" model="ir.actions.server">
+        <field name="name">Clean Demo Data</field>
+        <field name="model_id" ref="model_erp_service_spt"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_clear_spt_demo_data_global()</field>
+    </record>
+    <menuitem id="erp_service_spt_load_demo_data_menu" name="Load Demo Data" parent="erp_service_configuration_menu"
+              action="co_erp_tally.erp_service_spt_load_demo_data_action" sequence="12" groups="base.group_user"/>
+    <menuitem id="erp_service_spt_clear_demo_data_menu" name="Clean Demo Data" parent="erp_service_configuration_menu"
+              action="co_erp_tally.erp_service_spt_clear_demo_data_action" sequence="13" groups="base.group_user"/>
+
+    <menuitem id="erp_service_others_menu" name="Others" parent="erp_service_workspace_menu" sequence="80"/>
+    <menuitem id="erp_service_planning_menu" name="Planning" parent="erp_service_others_menu" sequence="1"/>
+    <menuitem id="erp_service_contract_overdues_menu" name="Contract Overdues" parent="erp_service_planning_menu" action="co_erp_tally.erp_service_planning_contract_action" sequence="2"/>
+    <menuitem id="erp_service_project_overdues_menu" name="Project Overdues" parent="erp_service_planning_menu" action="co_erp_tally.erp_service_planning_project_action" sequence="3"/>
+    <menuitem id="erp_service_task_overdues_menu" name="Task Overdues" parent="erp_service_planning_menu" action="co_erp_tally.erp_service_planning_task_action" sequence="4"/>
+    <menuitem id="erp_service_activity_overdues_menu" name="Activity Overdues" parent="erp_service_planning_menu" action="co_erp_tally.erp_service_planning_activity_action" sequence="5"/>
+    <menuitem id="erp_service_timesheet_overdues_menu" name="Timesheet Overdues" parent="erp_service_planning_menu" action="co_erp_tally.erp_service_planning_timesheet_action" sequence="6"/>
+    <menuitem id="erp_service_attendance_overdues_menu" name="Attendance Overdues" parent="erp_service_planning_menu" action="co_erp_tally.erp_service_planning_attendance_action" sequence="7"/>
+    <menuitem id="erp_service_workspace_activity_tags_menu" name="Activity Tags" parent="erp_service_others_menu" action="co_erp_tally.activity_tag_action" sequence="20"/>
+    <menuitem id="erp_service_workspace_activity_reporting_menu" name="Activity Reporting" parent="erp_service_others_menu" action="co_erp_tally.activity_reporting_action" sequence="30"/>
+    <menuitem id="erp_service_workspace_activity_history_menu" name="Activity History" parent="erp_service_others_menu" action="co_erp_tally.mail_activity_history_action" sequence="40"/>
+    <menuitem id="erp_service_workspace_issue_list_menu" name="Issue List" parent="erp_service_others_menu" action="co_erp_tally.action_cpa_issue" sequence="50"/>
+    <menuitem id="erp_service_contract_register_menu" name="Sample Data Tools" parent="erp_service_others_menu" sequence="60"/>
+    <menuitem id="erp_service_contract_register_load_menu" name="Load Sample Data" parent="erp_service_contract_register_menu" action="co_erp_tally.erp_service_contract_register_load_action" sequence="1"/>
+    <menuitem id="erp_service_contract_register_clear_menu" name="Clear Sample Data" parent="erp_service_contract_register_menu" action="co_erp_tally.erp_service_contract_register_clear_action" sequence="2"/>
+    <menuitem id="erp_service_legacy_profile_menu" name="Legacy Profile Contracts" parent="erp_service_others_menu" action="co_erp_tally.erp_service_profile_contract_action" sequence="90" groups="base.group_system"/>
+
+    <!-- Legacy XML IDs kept for sidebar config / DB references (hidden duplicates). -->
+    <menuitem id="erp_service_monthly_billing_table_menu"
+              name="Monthly Billing Table"
+              parent="erp_service_profile_contracts_menu"
+              action="co_erp_tally.erp_service_monthly_contract_open_action"
+              sequence="85"
+              active="False"/>
+    <menuitem id="erp_service_monthly_unpaid_table_menu"
+              name="Monthly Unpaid Amount Table"
+              parent="erp_service_profile_contracts_menu"
+              action="co_erp_tally.erp_service_monthly_unpaid_open_action"
+              sequence="86"
+              active="False"/>
+    <menuitem id="erp_service_report_monthly_billing_table_menu"
+              name="Monthly Billing Table"
+              parent="erp_service_reports_menu"
+              action="co_erp_tally.erp_service_monthly_contract_open_action"
+              sequence="45"
+              active="False"/>
+    <menuitem id="erp_service_report_monthly_unpaid_table_menu"
+              name="Monthly Unpaid Amount Table"
+              parent="erp_service_reports_menu"
+              action="co_erp_tally.erp_service_monthly_unpaid_open_action"
+              sequence="46"
+              active="False"/>
+</odoo>

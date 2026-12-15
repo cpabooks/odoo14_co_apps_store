@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_fta_vat_report_multico_wizard_line_tree" model="ir.ui.view">
+            <field name="name">fta.vat.report.multico.wizard.line.tree</field>
+            <field name="model">fta.vat.report.multico.wizard.line</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="has_detail" invisible="1"/>
+                    <field name="line_code"/>
+                    <field name="description"/>
+                    <field name="amount" sum="Grand Total"/>
+                    <field name="vat_amount" sum="Grand Total"/>
+                    <field name="adjustment" sum="Grand Total"/>
+                    <button name="action_open_details" string="Drill Down" type="object" class="oe_link" attrs="{'invisible': [('has_detail', '=', False)]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fta_vat_report_multico_wizard_company_line_tree" model="ir.ui.view">
+            <field name="name">fta.vat.report.multico.wizard.company.line.tree</field>
+            <field name="model">fta.vat.report.multico.wizard.company.line</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="has_detail" invisible="1"/>
+                    <field name="company_id"/>
+                    <field name="line_code"/>
+                    <field name="description"/>
+                    <field name="amount" sum="Total"/>
+                    <field name="vat_amount" sum="Total"/>
+                    <field name="adjustment" sum="Total"/>
+                    <button name="action_open_details" string="Documents" type="object" class="oe_link" attrs="{'invisible': [('has_detail', '=', False)]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fta_vat_report_multico_detail_tree" model="ir.ui.view">
+            <field name="name">fta.vat.report.multico.wizard.detail.tree</field>
+            <field name="model">fta.vat.report.multico.wizard.detail</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="source_line_id" invisible="1"/>
+                    <field name="move_id" invisible="1"/>
+                    <field name="sequence"/>
+                    <field name="line_code"/>
+                    <field name="move_id"/>
+                    <field name="description"/>
+                    <field name="company_id"/>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                    <field name="amount" sum="Total"/>
+                    <field name="vat_amount" sum="Total"/>
+                    <button name="action_open_source_report" string="Open Source" type="object" class="oe_link" attrs="{'invisible': ['&amp;', ('source_line_id', '=', False), ('move_id', '=', False)]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fta_vat_report_multico_wizard_form" model="ir.ui.view">
+            <field name="name">fta.vat.report.multico.wizard.form</field>
+            <field name="model">fta.vat.report.multico.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Run FTA VAT Report (Multico)" edit="true" delete="false">
+                    <header>
+                        <button name="action_refresh_report" string="Run FTA VAT Report (Multico)" type="object" class="oe_highlight"/>
+                        <button name="action_open_details" string="Open Details" type="object"/>
+                        <button name="action_export_excel" string="Export Excel" type="object"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <span class="o_form_label">VAT Reports</span>
+                            <h1><field name="report_title" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="company_ids" widget="many2many_tags" options="{'no_create': True}"/>
+                            </group>
+                            <group>
+                                <field name="cycle_year" widget="date"/>
+                                <field name="quarter"/>
+                                <field name="period_label" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="preview_html" widget="html" nolabel="1" readonly="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Summary Lines">
+                                <field name="line_ids" nolabel="1" readonly="1"/>
+                            </page>
+                            <page string="Company Breakdown">
+                                <field name="company_line_ids" nolabel="1" readonly="1"/>
+                            </page>
+                            <page string="Details">
+                                <field name="detail_ids" nolabel="1" readonly="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fta_vat_report_multico_detail_lines" model="ir.actions.act_window">
+            <field name="name">FTA VAT Report (Multico) Details</field>
+            <field name="res_model">fta.vat.report.multico.wizard.detail</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_fta_vat_report_multico_detail_tree"/>
+            <field name="target">current</field>
+        </record>
+
+        <record id="action_run_fta_vat_report_multico_server" model="ir.actions.server">
+            <field name="name">Run FTA VAT Report (Multico)</field>
+            <field name="model_id" ref="model_fta_vat_report_multico_wizard"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_open_wizard()</field>
+        </record>
+
+        <menuitem id="menu_run_fta_vat_report_multico"
+                  name="Run FTA VAT Report (Multico)"
+                  parent="menu_vat_reports_root"
+                  action="action_run_fta_vat_report_multico_server"
+                  sequence="41"/>
+    </data>
+</odoo>

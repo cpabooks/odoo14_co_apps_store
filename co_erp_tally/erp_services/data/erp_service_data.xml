@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="erp_service_scope_vat_registration" model="erp.service.contract.scope">
+        <field name="name">VAT Registration</field>
+    </record>
+    <record id="erp_service_scope_ct_registration" model="erp.service.contract.scope">
+        <field name="name">CT Registration</field>
+    </record>
+    <record id="erp_service_scope_bookkeeping" model="erp.service.contract.scope">
+        <field name="name">Bookkeeping</field>
+    </record>
+    <record id="erp_service_scope_vat" model="erp.service.contract.scope">
+        <field name="name">VAT Filing</field>
+    </record>
+    <record id="erp_service_scope_ct" model="erp.service.contract.scope">
+        <field name="name">CT Filing</field>
+    </record>
+    <record id="erp_service_scope_erp_impl" model="erp.service.contract.scope"><field name="name">ERP Implementation</field></record>
+    <record id="erp_service_scope_erp_amc" model="erp.service.contract.scope"><field name="name">ERP AMC</field></record>
+    <record id="erp_service_scope_cfo" model="erp.service.contract.scope"><field name="name">CFO Services</field></record>
+    <record id="erp_service_scope_audit" model="erp.service.contract.scope"><field name="name">Audit Support</field></record>
+    <record id="erp_service_scope_various" model="erp.service.contract.scope"><field name="name">Various Works</field></record>
+
+    <record id="erp_service_project_category_implementation" model="erp.service.project.category"><field name="name">Implementation</field></record>
+    <record id="erp_service_project_category_support" model="erp.service.project.category"><field name="name">Support</field></record>
+    <record id="erp_service_project_category_compliance" model="erp.service.project.category"><field name="name">Compliance</field></record>
+
+    <record id="erp_service_project_state_planning" model="erp.service.project.state">
+        <field name="name">Planning</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="erp_service_project_state_running" model="erp.service.project.state">
+        <field name="name">Running</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="erp_service_project_state_hold" model="erp.service.project.state">
+        <field name="name">Hold</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="erp_service_project_state_closed" model="erp.service.project.state">
+        <field name="name">Closed</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <record id="erp_service_tag_urgent" model="erp.service.tag">
+        <field name="name">Urgent</field>
+        <field name="color">1</field>
+    </record>
+    <record id="erp_service_tag_renewal" model="erp.service.tag">
+        <field name="name">Renewal</field>
+        <field name="color">2</field>
+    </record>
+    <record id="erp_service_tag_implementation" model="erp.service.tag">
+        <field name="name">Implementation</field>
+        <field name="color">3</field>
+    </record>
+    <record id="erp_service_tag_amc" model="erp.service.tag">
+        <field name="name">AMC</field>
+        <field name="color">4</field>
+    </record>
+</odoo>

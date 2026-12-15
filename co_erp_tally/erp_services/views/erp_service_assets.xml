@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="assets_common_auto_more_guard" inherit_id="web.assets_common" name="ERP Services Auto More Guard">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_auto_more_guard.js"/>
+        </xpath>
+    </template>
+    <template id="erp_services_assets_backend" inherit_id="web.assets_backend" name="ERP Services Backend Assets">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_auto_more_guard.js"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_service_backend.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_task_doc_log.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_service_dashboard.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_service_dashboard_skin.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_processflow.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_budget.css"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/field_wrapper_commit_guard.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_readonly_html.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_sidebar.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_dashboard_form.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_dashboard_skin.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/monthly_table_links.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_monthly_nav.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_register_convert.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_cpt_cont_order_list.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_spt_cont_order_list.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_activity_create.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_done_time_chatter.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_ticket_done_time.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/monthly_master_table_interactions.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/list_view_group_toggle.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/list_renderer_group_pager_guard.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/task_wizard_list_button.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/task_in_progress_keyword_search.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_budget_tab_tools.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/number_trim.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/tally_readonly_html.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_month_order.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_section_movable.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_amc_search.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_cell_notes.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/forecast_list_renderer.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/forecast_payment_plan_task_open.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/mis_budget_form_state.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_line_actions.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_task_doc_log_fields.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_task_doc_log_lines.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/scope_policy_edit.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/cpt_form_dialog_save.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/cpt_task_select.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_token_share.js"/>
+        </xpath>
+    </template>
+    <template id="webclient_bootstrap_sidebar_assets" inherit_id="web.webclient_bootstrap" name="ERP Services Sidebar Bootstrap Assets">
+        <xpath expr="//t[@t-call-assets='web.assets_backend'][@t-css='false']" position="after">
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_service_backend.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_task_doc_log.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_budget.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_service_dashboard.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_service_dashboard_skin.css"/>
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_processflow.css"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_auto_more_guard.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/field_wrapper_commit_guard.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_readonly_html.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_sidebar.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_dashboard_form.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_dashboard_skin.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/monthly_table_links.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_monthly_nav.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_register_convert.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_cpt_cont_order_list.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_spt_cont_order_list.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_activity_create.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/monthly_master_table_interactions.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/list_view_group_toggle.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/list_renderer_group_pager_guard.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/task_wizard_list_button.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/task_in_progress_keyword_search.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_budget_tab_tools.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/number_trim.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/tally_readonly_html.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_month_order.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_section_movable.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_amc_search.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_cell_notes.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/forecast_list_renderer.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/forecast_payment_plan_task_open.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/mis_budget_form_state.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/budget_line_actions.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_task_doc_log_fields.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_task_doc_log_lines.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/scope_policy_edit.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/cpt_form_dialog_save.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/cpt_task_select.js"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_token_share.js"/>
+        </xpath>
+    </template>
+</odoo>

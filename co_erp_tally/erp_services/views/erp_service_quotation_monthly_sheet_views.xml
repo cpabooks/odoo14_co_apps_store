@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_quotation_monthly_sheet_form_view" model="ir.ui.view">
+        <field name="name">erp.service.quotation.monthly.sheet.wizard.form</field>
+        <field name="model">erp.service.quotation.monthly.sheet.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Monthly Sheet" create="false" edit="true">
+                <header>
+                    <button name="action_apply" type="object" string="Apply" class="oe_highlight"/>
+                    <button name="action_reset_period" type="object" string="Reset Period"/>
+                    <button name="action_fold_lines" type="object" string="Lines Fold"
+                            attrs="{'invisible': [('lines_folded', '=', True)]}"/>
+                    <button name="action_unfold_lines" type="object" string="Lines Unfold"
+                            attrs="{'invisible': [('lines_folded', '=', False)]}"/>
+                    <button name="action_export_table" type="object" string="Export Table"/>
+                </header>
+                <sheet>
+                    <group col="4">
+                        <field name="period_start"/>
+                        <field name="sheet_mode" invisible="1"/>
+                        <field name="lines_folded" invisible="1"/>
+                    </group>
+                    <field name="report_html" widget="erp_readonly_html" readonly="1" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_monthly_cont_order_sheet_open_action" model="ir.actions.server">
+        <field name="name">Monthly Cont. Order Table</field>
+        <field name="model_id" ref="model_erp_service_quotation_monthly_sheet_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_monthly_cont_order_sheet()</field>
+    </record>
+
+    <record id="erp_service_monthly_sales_quotation_sheet_open_action" model="ir.actions.server">
+        <field name="name">Monthly Sales Quotation Table</field>
+        <field name="model_id" ref="model_erp_service_quotation_monthly_sheet_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_monthly_sales_quotation_sheet()</field>
+    </record>
+
+    <record id="erp_service_quotation_monthly_sheet_open_action" model="ir.actions.server">
+        <field name="name">Monthly Cont. Order Table</field>
+        <field name="model_id" ref="model_erp_service_quotation_monthly_sheet_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_monthly_cont_order_sheet()</field>
+    </record>
+</odoo>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_pending_print_wizard_form" model="ir.ui.view">
+        <field name="name">erp.pending.print.wizard.form</field>
+        <field name="model">erp.pending.print.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Print Pending Task" class="o_erp_pending_print_popup" style="text-align:left;">
+                <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;margin:-4px 0 14px;border-radius:10px;background:linear-gradient(135deg,#15803d,#0f766e);color:#fff;">
+                    <span style="display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.2);font-size:20px;">
+                        <i class="fa fa-print" style="color:#fff;"/>
+                    </span>
+                    <div>
+                        <div style="font-size:17px;font-weight:700;line-height:1.2;color:#fff;">Pending Activity Report</div>
+                        <div style="font-size:12px;opacity:.9;color:#fff;">Pick the report date and the people to include.</div>
+                    </div>
+                </div>
+                <field name="dashboard_id" invisible="1"/>
+                <div style="padding:14px 16px;border:1px solid #d1d5db;border-radius:10px;">
+                    <div style="font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.4px;margin-bottom:4px;">
+                        <i class="fa fa-calendar" style="margin-right:6px;color:#15803d;"/>Report date
+                    </div>
+                    <field name="print_date" nolabel="1" style="width:100%;"/>
+                    <div style="font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.4px;margin:14px 0 4px;">
+                        <i class="fa fa-users" style="margin-right:6px;color:#15803d;"/>Users
+                    </div>
+                    <field name="user_ids" widget="many2many_tags" nolabel="1" placeholder="Leave empty to print all users"
+                           options="{'no_create': True, 'no_open': True}" style="width:100%;"/>
+                </div>
+                <div style="margin-top:12px;padding:8px 12px;border-left:4px solid #15803d;border-radius:6px;background:rgba(21,128,61,.08);font-size:12px;">
+                    <i class="fa fa-info-circle" style="margin-right:6px;color:#15803d;"/>
+                    Today, Yesterday Done and the ages are counted from this date.
+                </div>
+                <footer>
+                    <button string="Close" icon="fa-times" class="btn-secondary o_erp_pp_close" special="cancel"/>
+                    <button name="action_print" type="object" string="Print" icon="fa-print" class="btn-primary o_erp_pp_print"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

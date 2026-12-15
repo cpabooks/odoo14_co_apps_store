@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_other_scopes_activities_tree_view" model="ir.ui.view">
+        <field name="name">mail.activity.erp.service.other.scopes.tree</field>
+        <field name="model">mail.activity</field>
+        <field name="arch" type="xml">
+            <tree string="Activities - Other Scopes"
+                  expand="0"
+                  create="false"
+                  default_order="date_deadline,id desc">
+                <field name="summary"/>
+                <field name="erp_l4_cpt_cont_label" string="L4 CPT Cont."/>
+                <field name="erp_contract_scope_id" string="Scope"/>
+                <field name="date_deadline" string="Due Date"/>
+                <field name="cpabooks_activity_stagger_type" string="Serv Freq / Stagger"/>
+                <field name="state"/>
+                <field name="task_id" string="Task Name" optional="hide"/>
+                <field name="project_id" string="Project Name" optional="hide"/>
+                <field name="erp_customer_id" string="Customer Name" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_other_scopes_activities_search_view" model="ir.ui.view">
+        <field name="name">mail.activity.erp.service.other.scopes.search</field>
+        <field name="model">mail.activity</field>
+        <field name="arch" type="xml">
+            <search string="Activities - Other Scopes">
+                <field name="summary"/>
+                <field name="seq"/>
+                <field name="activity_type_id"/>
+                <field name="task_id"/>
+                <field name="project_id"/>
+                <field name="erp_contract_scope_id" string="Scope"/>
+                <field name="cpabooks_activity_stagger_type" string="Serv Freq / Stagger"/>
+                <field name="state"/>
+                <filter name="other_scopes" string="Other Scopes"
+                        domain="[('erp_auto_generated', '!=', True), ('summary', 'not ilike', 'Contract renewal'), ('summary', 'not ilike', 'Auto Generated -%'), ('erp_vat_is_filing', '!=', True), ('erp_ct_is_filing', '!=', True)]"/>
+                <filter name="focus_six_months" string="Due Date: Last Month + 6 Months"
+                        context="{'erp_other_scopes_six_month': 1}"/>
+                <filter name="all_due_dates" string="All Due Dates"
+                        context="{'erp_other_scopes_six_month': 0}"/>
+                <separator/>
+                <filter name="group_by_due_month" string="Due Date: Month"
+                        context="{'group_by': 'date_deadline:month'}"/>
+                <filter name="group_by_scope" string="Scope"
+                        context="{'group_by': 'erp_contract_scope_id'}"/>
+                <filter name="group_by_stagger" string="Serv Freq / Stagger"
+                        context="{'group_by': 'cpabooks_activity_stagger_type'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_other_scopes_activities_action" model="ir.actions.act_window">
+        <field name="name">Activities - Other Scopes</field>
+        <field name="res_model">mail.activity</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="erp_service_other_scopes_activities_tree_view"/>
+        <field name="search_view_id" ref="erp_service_other_scopes_activities_search_view"/>
+        <field name="domain">[('erp_vat_is_filing', '!=', True), ('erp_ct_is_filing', '!=', True)]</field>
+        <field name="context">{'search_default_other_scopes': 1, 'search_default_focus_six_months': 1, 'search_default_group_by_due_month': 1, 'erp_other_scopes_six_month': 1}</field>
+    </record>
+
+    <record id="erp_service_other_scopes_activities_open_action" model="ir.actions.server">
+        <field name="name">Activities - Other Scopes</field>
+        <field name="model_id" ref="mail.model_mail_activity"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_erp_other_scopes_activities()</field>
+    </record>
+</odoo>

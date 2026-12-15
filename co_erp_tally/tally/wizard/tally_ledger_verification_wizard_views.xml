@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tally_ledger_verification_wizard_form" model="ir.ui.view">
+        <field name="name">tally.ledger.verification.wizard.form</field>
+        <field name="model">tally.ledger.verification.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Verifications — Provisions vs Actual" create="0" delete="0"
+                  class="cpa_verif_wizard_form">
+                <header>
+                    <button name="action_open_selections" type="object" string="Add / Edit Ledgers"
+                            class="btn-secondary"/>
+                    <button name="action_refresh" type="object" string="Refresh"
+                            class="btn-primary"/>
+                    <button name="action_club_ledger" type="object" string="Show Ledger Wise"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('club_mode', '=', 'ledger')]}"/>
+                    <button name="action_club_ledger" type="object" string="Exit Ledger Wise"
+                            class="btn-primary"
+                            attrs="{'invisible': [('club_mode', '!=', 'ledger')]}"/>
+                    <button name="action_club_branch" type="object" string="Show Branch Wise"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('club_mode', '=', 'branch')]}"/>
+                    <button name="action_club_branch" type="object" string="Exit Branch Wise"
+                            class="btn-primary"
+                            attrs="{'invisible': [('club_mode', '!=', 'branch')]}"/>
+                </header>
+                <group>
+                    <field name="report_id" invisible="1"/>
+                    <field name="config_id" invisible="1"/>
+                    <field name="line_ids" invisible="1"/>
+                    <field name="club_mode" invisible="1"/>
+                    <div class="cpa_verif_company_wrap" colspan="2">
+                        <label for="company_ids" string="Companies"/>
+                        <field name="company_ids" widget="many2many_tags"
+                                  options="{'no_create': True}"
+                                  nolabel="1"
+                                  placeholder="Select companies..."/>
+                    </div>
+                </group>
+                <group col="4">
+                    <field name="year"/>
+                    <field name="date_from" readonly="1"/>
+                    <field name="date_to" readonly="1"/>
+                </group>
+                <p class="text-muted">
+                    Select Companies above, then click Refresh.
+                    Add / Edit Ledgers: Page + Expenses + Provisions. Same page name merges into one tab.
+                    Click amounts to drill down.
+                </p>
+                <notebook>
+                    <page string="Salary" name="verif_salary">
+                        <field name="salary_html" widget="tally_readonly_html" nolabel="1" readonly="1"/>
+                    </page>
+                    <page string="Utility — Water &amp; Electricity" name="verif_utility">
+                        <field name="utility_html" widget="tally_readonly_html" nolabel="1" readonly="1"/>
+                    </page>
+                    <page string="Telephone &amp; Internet" name="verif_tel">
+                        <field name="tel_html" widget="tally_readonly_html" nolabel="1" readonly="1"/>
+                    </page>
+                    <page string="Meta / Facebook Ads" name="verif_meta">
+                        <field name="meta_html" widget="tally_readonly_html" nolabel="1" readonly="1"/>
+                    </page>
+                    <page string="Top 5 Ledgers" name="verif_top5">
+                        <field name="top5_html" widget="tally_readonly_html" nolabel="1" readonly="1"/>
+                    </page>
+                    <page string="Custom Pages" name="verif_custom">
+                        <field name="custom_html" widget="tally_readonly_html" nolabel="1" readonly="1"/>
+                    </page>
+                </notebook>
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Level 1: amount drill — Month → Branch → Ledger -->
+    <record id="view_account_move_line_verif_ledger_tree" model="ir.ui.view">
+        <field name="name">account.move.line.verif.ledger.tree</field>
+        <field name="model">account.move.line</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree string="Verification Ledger Lines" create="0" delete="0" edit="0"
+                  decoration-info="debit &gt; 0" decoration-danger="credit &gt; 0"
+                  class="cpa_verif_aml_tree">
+                <field name="date"/>
+                <field name="company_id" optional="show"/>
+                <field name="move_id"/>
+                <field name="account_id"/>
+                <field name="debit" sum="Total Debit"/>
+                <field name="credit" sum="Total Credit"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Level 2: journal items — Branch → Ledger → Month (no Partner/Label/Matching) -->
+    <record id="view_account_move_line_verif_journal_items_tree" model="ir.ui.view">
+        <field name="name">account.move.line.verif.journal.items.tree</field>
+        <field name="model">account.move.line</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree string="Verification Journal Items" create="0" delete="0" edit="0"
+                  decoration-info="debit &gt; 0" decoration-danger="credit &gt; 0"
+                  class="cpa_verif_aml_tree">
+                <field name="date"/>
+                <field name="company_id" optional="hide"/>
+                <field name="move_id"/>
+                <field name="account_id"/>
+                <field name="debit" sum="Total Debit"/>
+                <field name="credit" sum="Total Credit"/>
+            </tree>
+        </field>
+    </record>
+</odoo>

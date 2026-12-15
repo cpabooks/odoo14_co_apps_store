@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <function model="erp.service.sidebar.menu" name="action_sync_monthly_table_menus"/>
+    </data>
+</odoo>

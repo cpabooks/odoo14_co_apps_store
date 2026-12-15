@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_create_from_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.create.from.wizard.form</field>
+        <field name="model">erp.service.create.from.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Create document">
+                <group>
+                    <field name="target_type" readonly="1"/>
+                    <field name="source_document_id"
+                           placeholder="Optional — pick CRM, Project, Task, Cont. Register, Cont. Order, Invoice, or Activity to copy fields from"/>
+                </group>
+                <footer>
+                    <button name="action_create_from_source" type="object" string="Create" class="btn-primary"/>
+                    <button name="action_create_blank" type="object" string="Create blank" class="btn-secondary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_create_from_wizard_action_crm" model="ir.actions.act_window">
+        <field name="name">L1 Create CRM</field>
+        <field name="res_model">erp.service.create.from.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_target_type': 'crm'}</field>
+    </record>
+
+    <record id="erp_service_create_from_wizard_action_project" model="ir.actions.act_window">
+        <field name="name">Create Project</field>
+        <field name="res_model">erp.service.create.from.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_target_type': 'project'}</field>
+    </record>
+
+    <record id="erp_service_create_from_wizard_action_task" model="ir.actions.act_window">
+        <field name="name">L2 Create Task</field>
+        <field name="res_model">erp.service.create.from.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_target_type': 'task', 'skip_registration_documents': True}</field>
+    </record>
+
+    <record id="erp_service_create_from_wizard_action_cpt_register" model="ir.actions.act_window">
+        <field name="name">L2 Cont. Regi (AMC)</field>
+        <field name="res_model">erp.service.create.from.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_target_type': 'cpt_register'}</field>
+    </record>
+
+    <record id="erp_service_create_from_wizard_action_cont_order" model="ir.actions.act_window">
+        <field name="name">L4 Cont. Order (Sales Order)</field>
+        <field name="res_model">erp.service.create.from.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_target_type': 'cpt_cont_order'}</field>
+    </record>
+
+    <record id="erp_service_create_from_wizard_action_invoice" model="ir.actions.act_window">
+        <field name="name">Create Invoice</field>
+        <field name="res_model">erp.service.create.from.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_target_type': 'invoice'}</field>
+    </record>
+
+    <record id="erp_service_create_from_wizard_action_activity" model="ir.actions.act_window">
+        <field name="name">L5 Create Activity</field>
+        <field name="res_model">erp.service.create.from.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="context">{'default_target_type': 'activity'}</field>
+    </record>
+</odoo>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_crm_reset_closing_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.crm.reset.closing.date.wizard.form</field>
+        <field name="model">erp.service.crm.reset.closing.date.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reset Closing Date">
+                <group>
+                    <field name="closing_date"/>
+                    <field name="lead_count" readonly="1"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_crm_reset_closing_wizard_action" model="ir.actions.act_window">
+        <field name="name">Reset Closing Date</field>
+        <field name="res_model">erp.service.crm.reset.closing.date.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="crm.model_crm_lead"/>
+        <field name="binding_view_types">list</field>
+    </record>
+
+    <record id="crm_case_tree_view_oppor_inherit_reset_closing" model="ir.ui.view">
+        <field name="name">crm.lead.tree.opportunity.reset.closing</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="inside">
+                <header>
+                    <button name="%(erp_service_crm_reset_closing_wizard_action)d"
+                            type="action"
+                            string="Reset Closing Date"
+                            class="btn-secondary"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

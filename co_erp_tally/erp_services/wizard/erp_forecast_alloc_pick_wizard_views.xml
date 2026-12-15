@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_erp_forecast_alloc_pick_wizard_form" model="ir.ui.view">
+        <field name="name">erp.forecast.alloc.pick.wizard.form</field>
+        <field name="model">erp.forecast.alloc.pick.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Load Partner Name" class="cpa_forecast_alloc_pick_form">
+                <field name="forecast_id" invisible="1"/>
+                <field name="target_line_id" invisible="1"/>
+                <field name="source_side" invisible="1"/>
+                <field name="wizard_mode" invisible="1"/>
+                <field name="show_unallocated" invisible="1"/>
+                <div class="cpa_alloc_pick_toolbar">
+                    <div class="cpa_alloc_pick_toolbar_left">
+                        <span class="cpa_alloc_pick_label">Allocate on</span>
+                        <field name="target_task_id" nolabel="1" readonly="1" class="cpa_alloc_pick_task"/>
+                        <span class="cpa_alloc_pick_label">Month</span>
+                        <field name="month_label" nolabel="1" readonly="1" class="cpa_alloc_pick_month"/>
+                    </div>
+                    <div class="cpa_alloc_pick_toolbar_right">
+                        <field name="search_text" nolabel="1" placeholder="Search partner or task..."
+                                 class="cpa_alloc_pick_search"/>
+                        <button name="action_filter" type="object" string="Search" class="btn-secondary"/>
+                        <button name="action_open_create" type="object" string="Create" class="btn-primary"/>
+                        <button name="action_toggle_unallocated" type="object" string="Show Unallocated"
+                                class="btn-primary cpa_alloc_pick_unalloc_btn"
+                                attrs="{'invisible': [('show_unallocated', '=', False)]}"/>
+                        <button name="action_toggle_unallocated" type="object" string="Show All"
+                                class="btn-secondary cpa_alloc_pick_unalloc_btn"
+                                attrs="{'invisible': [('show_unallocated', '=', True)]}"/>
+                    </div>
+                </div>
+                <field name="line_ids" nolabel="1" widget="forecast_alloc_pick_one2many" class="cpa_alloc_pick_lines">
+                    <tree create="0" delete="0" editable="bottom" default_order="sequence, id" limit="10"
+                          class="cpa_forecast_income_tree cpa_alloc_pick_tree_compact">
+                        <field name="sequence" invisible="1"/>
+                        <field name="display_type" invisible="1"/>
+                        <field name="source_line_id" invisible="1"/>
+                        <field name="task_id" invisible="1"/>
+                        <field name="target_partner_name" invisible="1"/>
+                        <field name="line_sr" string="Sr." readonly="1" width="36px"/>
+                        <field name="selected"/>
+                        <field name="line_label" string="Task Name" readonly="1"/>
+                        <field name="invoice_frequency" string="Freq" readonly="1" width="70px"/>
+                        <field name="est_hours_freq" string="Hrs" readonly="1" sum="Total" width="48px"/>
+                        <field name="contract_amount" string="Contract" readonly="1" sum="Total" width="72px"/>
+                        <field name="partner_id" string="Partner" readonly="1"/>
+                        <field name="amount_current" string="AUG" readonly="1" sum="Total" width="64px"/>
+                        <field name="amount_month" invisible="1"/>
+                        <field name="amount_allocated" string="Allocated" sum="Total" width="72px"/>
+                        <field name="alloc_partner_label" string="Allocated from" readonly="1"/>
+                        <field name="amount_due" string="Balance" readonly="1" sum="Total" width="72px"/>
+                        <field name="amount_balance" invisible="1"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_apply" type="object" string="Use Selected Task" class="btn-primary"
+                            attrs="{'invisible': [('wizard_mode', '=', 'edit')]}"/>
+                    <button name="action_apply" type="object" string="Save Allocations" class="btn-primary"
+                            attrs="{'invisible': [('wizard_mode', '!=', 'edit')]}"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_alloc_create_wizard_form" model="ir.ui.view">
+        <field name="name">erp.forecast.alloc.create.wizard.form</field>
+        <field name="model">erp.forecast.alloc.create.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add and Allocate">
+                <field name="pick_wizard_id" invisible="1"/>
+                <field name="forecast_id" invisible="1"/>
+                <field name="target_line_id" invisible="1"/>
+                <field name="source_side" invisible="1"/>
+                <group>
+                    <group>
+                        <field name="target_task_id" string="Allocate on" readonly="1"/>
+                        <field name="month_label" string="Month" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="task_id"
+                                 options="{'no_create_edit': True}"
+                                 domain="[('erp_task_type', '=', source_side)]"/>
+                        <field name="partner_id"/>
+                        <field name="amount_month"/>
+                        <field name="amount_allocated"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_create_and_allocate" type="object"
+                            string="Create &amp; Allocate" class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

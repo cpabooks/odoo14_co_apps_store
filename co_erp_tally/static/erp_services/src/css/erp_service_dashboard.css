@@ -1,0 +1,949 @@
+/* My Activity Dashboard — hero, cards, compact toolbar (works with dark + light ERP shell) */
+
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view .o_form_sheet.o_erp_dashboard_sheet_tight {
+    padding: 2px 12px 14px !important;
+    margin-top: 0 !important;
+}
+
+body.o_erp_services_light_shell .o_form_view .o_form_sheet.o_erp_dashboard_sheet_tight {
+    padding: 2px 12px 14px !important;
+    margin-top: 0 !important;
+}
+
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view .o_form_sheet_bg:has(.o_erp_dashboard_sheet_tight) {
+    padding: 6px 16px 18px !important;
+    min-height: 0 !important;
+}
+
+body.o_erp_services_light_shell .o_form_view .o_form_sheet_bg:has(.o_erp_dashboard_sheet_tight) {
+    padding: 6px 16px 18px !important;
+    min-height: 0 !important;
+}
+
+/* Fallback when :has is unavailable — form class is copied onto .o_form_view in backend */
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_form_sheet_bg,
+body.o_erp_services_light_shell .o_form_view.o_erp_my_activity_dashboard_form .o_form_sheet_bg {
+    padding: 6px 16px 18px !important;
+    min-height: 0 !important;
+}
+
+.o_erp_my_activity_dashboard_form .o_form_sheet {
+    padding-top: 2px;
+    padding-bottom: 16px;
+    max-width: 100%;
+}
+
+.o_erp_my_activity_dashboard_form .o_erp_dashboard_hero {
+    margin: 0 0 10px 0;
+    padding: 2px 2px 0;
+}
+
+.o_erp_dashboard_hero_row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px 16px;
+}
+
+.o_erp_dashboard_hero_titles {
+    flex: 1 1 220px;
+    min-width: 0;
+}
+
+.o_erp_dashboard_create_activity_btn {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.o_erp_dashboard_hero.o_erp_dashboard_hero_tabs_only {
+    margin-bottom: 4px;
+}
+
+.o_erp_my_activity_dashboard_form .o_erp_dashboard_hero_title {
+    margin: 0;
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    -webkit-text-fill-color: unset;
+    color: #e8c547;
+}
+
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_my_activity_dashboard_form .o_erp_dashboard_hero_title {
+    color: #f4e08e;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+}
+
+body.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_erp_dashboard_hero_title {
+    color: #b45309;
+}
+
+.o_erp_my_activity_dashboard_form .o_erp_dashboard_hero_sub {
+    margin: 6px 0 0;
+    font-size: 0.85rem;
+    opacity: 0.75;
+    font-weight: 500;
+}
+
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_my_activity_dashboard_form .o_erp_dashboard_hero_sub {
+    color: #b8c9db;
+}
+
+body.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_erp_dashboard_hero_sub {
+    color: #475569;
+}
+
+.o_erp_dashboard_sections_host {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.o_erp_dashboard_section {
+    border-radius: 10px;
+    overflow: hidden;
+    transition: box-shadow 0.15s ease;
+}
+
+.o_erp_dashboard_section.o_erp_dashboard_section_dragging {
+    opacity: 0.92;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.o_erp_dashboard_section_head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 8px 6px 4px;
+    min-height: 28px;
+}
+
+.o_erp_dashboard_section_drag {
+    cursor: grab;
+    user-select: none;
+    font-size: 14px;
+    line-height: 1;
+    opacity: 0.45;
+    padding: 4px 6px;
+    border-radius: 6px;
+    flex-shrink: 0;
+}
+
+.o_erp_dashboard_section_drag:active {
+    cursor: grabbing;
+}
+
+.o_erp_dashboard_section_drag:hover {
+    opacity: 0.9;
+    background: rgba(127, 127, 127, 0.12);
+}
+
+.o_erp_dashboard_section_label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    opacity: 0.55;
+}
+
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_dashboard_section_label {
+    color: #dbe7f0;
+}
+
+body.o_erp_services_light_shell .o_erp_dashboard_section_label {
+    color: #334155;
+}
+
+.o_erp_dashboard_card {
+    border-radius: 10px;
+    padding: 10px 12px;
+    border: 1px solid rgba(120, 140, 160, 0.22);
+}
+
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_dashboard_card {
+    background: linear-gradient(145deg, rgba(22, 32, 42, 0.95) 0%, rgba(15, 22, 30, 0.98) 100%);
+    border-color: rgba(100, 130, 155, 0.28);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.22);
+}
+
+body.o_erp_services_light_shell .o_erp_dashboard_card {
+    background: #fff;
+    border-color: rgba(15, 23, 42, 0.08);
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+}
+
+.o_erp_dashboard_filters_grid {
+    display: grid;
+    grid-template-columns: minmax(140px, 1fr) minmax(180px, 1.4fr) auto auto;
+    gap: 10px 12px;
+    align-items: end;
+}
+
+@media (max-width: 992px) {
+    .o_erp_dashboard_filters_grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 576px) {
+    .o_erp_dashboard_filters_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.o_erp_dashboard_filter_cell .o_field_widget {
+    width: 100%;
+}
+
+.o_erp_dashboard_mini_label {
+    display: block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 2px;
+    opacity: 0.55;
+}
+
+.o_erp_dashboard_filter_actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: flex-end;
+    padding-bottom: 2px;
+}
+
+.o_erp_dashboard_kpi_row {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 768px) {
+    .o_erp_dashboard_kpi_row {
+        grid-template-columns: 1fr;
+    }
+}
+
+.o_erp_dashboard_kpi_row .oe_stat_button {
+    width: 100%;
+    justify-content: flex-start;
+    border-radius: 8px !important;
+    padding: 8px 10px !important;
+    min-height: auto !important;
+}
+
+.o_erp_dashboard_metrics_grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 992px) {
+    .o_erp_dashboard_metrics_grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+.o_erp_dashboard_metric_tile {
+    border-radius: 8px;
+    padding: 10px 12px;
+    border: 1px solid rgba(120, 140, 160, 0.2);
+}
+
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_dashboard_metric_tile {
+    background: rgba(10, 18, 26, 0.55);
+}
+
+body.o_erp_services_light_shell .o_erp_dashboard_metric_tile {
+    background: #f8fafc;
+    border-color: rgba(15, 23, 42, 0.06);
+}
+
+.o_erp_dashboard_metric_tile .o_form_label,
+.o_erp_dashboard_metric_tile label {
+    font-size: 10px !important;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    opacity: 0.6;
+    margin-bottom: 0 !important;
+}
+
+.o_erp_dashboard_metric_tile .o_field_widget {
+    font-weight: 700;
+    font-size: 1.05rem;
+}
+
+.o_erp_dashboard_work_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+@media (max-width: 576px) {
+    .o_erp_dashboard_work_grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.o_erp_dashboard_work_tile {
+    border-radius: 8px;
+    padding: 10px 12px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border: 1px solid rgba(120, 140, 160, 0.2);
+}
+
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_dashboard_work_tile {
+    background: rgba(10, 18, 26, 0.45);
+}
+
+body.o_erp_services_light_shell .o_erp_dashboard_work_tile {
+    background: #f1f5f9;
+    border-color: rgba(15, 23, 42, 0.06);
+}
+
+.o_erp_dashboard_work_tile .btn {
+    flex-shrink: 0;
+}
+
+.o_erp_dashboard_work_tile .o_field_widget {
+    font-weight: 800;
+    font-size: 1.15rem;
+    margin-bottom: 0 !important;
+}
+
+/* Overview tab (HTML field) — match main dashboard title */
+.o_erp_dashboard_overview_heading {
+    margin: 0 0 14px;
+    font-size: 1.45rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    background: linear-gradient(105deg, #22d3ee 0%, #a78bfa 40%, #f472b6 70%, #fbbf24 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+/* Fallback when background-clip unsupported / light shell needs solid contrast */
+body.o_erp_services_light_shell .o_erp_dashboard_overview_heading {
+    background: none;
+    -webkit-background-clip: unset;
+    background-clip: unset;
+    color: #0f172a;
+}
+
+/* Dashboard form: keep any title/input readable (never white-on-white) */
+.o_erp_my_activity_dashboard_form .oe_title h1,
+.o_erp_my_activity_dashboard_form .oe_title h1 input,
+.o_erp_my_activity_dashboard_form .oe_title .o_field_widget {
+    color: #0f172a;
+}
+
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_my_activity_dashboard_form .oe_title h1,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_my_activity_dashboard_form .oe_title h1 input,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_my_activity_dashboard_form .oe_title .o_field_widget {
+    color: #f8fafc !important;
+    background: rgba(15, 23, 32, 0.92) !important;
+}
+
+.o_erp_dashboard_user_bar,
+.o_erp_dash_user_bar {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    margin: 0 0 8px;
+}
+
+.o_cp_top_right .o_erp_dashboard_user_bar {
+    margin: 0 8px 0 0;
+}
+
+.o_erp_dashboard_user_bar label,
+.o_erp_dash_user_bar label {
+    margin: 0;
+    font-weight: 700;
+    white-space: nowrap;
+    color: #0f172a;
+}
+
+.o_erp_dash_user_select,
+.o_erp_dashboard_user_select {
+    min-width: 220px;
+    height: 30px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    background: #fff !important;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    padding: 2px 8px;
+}
+
+.o_erp_dash_user_bar select.o_erp_dash_user_select:disabled,
+.o_form_view.o_form_readonly .o_erp_dash_user_bar select.o_erp_dash_user_select {
+    background: #e2e8f0 !important;
+    color: #475569 !important;
+    -webkit-text-fill-color: #475569 !important;
+    pointer-events: none !important;
+}
+
+.o_erp_dash_user_bar.o_erp_dash_user_bar_locked {
+    cursor: not-allowed;
+}
+
+.o_erp_live_projects_table th,
+.o_erp_live_projects_table td {
+    vertical-align: top;
+    padding: 4px 6px;
+    font-size: 12px;
+}
+
+.o_erp_live_projects_table thead th {
+    background: #e2e8f0;
+    color: #0f172a;
+    font-weight: 700;
+}
+
+.o_erp_live_projects_table .o_erp_col_sr {
+    text-align: center;
+    width: 4%;
+}
+
+.o_erp_my_activity_dashboard_form .o_notebook .o_erp_dashboard_user_bar {
+    display: none !important;
+}
+
+/* Payment sits beside tabs but outside ul.nav-tabs (keeps Odoo tab index restore working). */
+.o_erp_my_activity_dashboard_form .o_notebook_headers.o_erp_dashboard_headers_with_payment {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 0;
+}
+
+.o_erp_my_activity_dashboard_form .o_notebook_headers.o_erp_dashboard_headers_with_payment > .nav-tabs {
+    flex: 1 1 auto;
+    padding-left: 0;
+    flex-wrap: wrap;
+    margin-bottom: 0;
+}
+
+/* Solid high-contrast notebook tabs (readable on light + dark shells). */
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item > .nav-link,
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-link {
+    margin: 0 3px 0 0 !important;
+    border-radius: 0.35rem 0.35rem 0 0 !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    line-height: 1.35 !important;
+    padding: 0.45rem 0.75rem !important;
+    border: 1px solid rgba(15, 23, 42, 0.18) !important;
+    -webkit-text-fill-color: currentColor !important;
+}
+
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(1) > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(1) > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(1) > .nav-link,
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(1) > .nav-link { background: #0f766e !important; color: #ffffff !important; }
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(2) > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(2) > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(2) > .nav-link,
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(2) > .nav-link { background: #1d4ed8 !important; color: #ffffff !important; }
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(3) > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(3) > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(3) > .nav-link,
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(3) > .nav-link { background: #6d28d9 !important; color: #ffffff !important; }
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(4) > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(4) > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(4) > .nav-link,
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(4) > .nav-link { background: #c2410c !important; color: #ffffff !important; }
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(5) > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(5) > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(5) > .nav-link,
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(5) > .nav-link { background: #047857 !important; color: #ffffff !important; }
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(6) > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(6) > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(6) > .nav-link,
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(6) > .nav-link { background: #be123c !important; color: #ffffff !important; }
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(7) > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(7) > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(7) > .nav-link,
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(7) > .nav-link { background: #0369a1 !important; color: #ffffff !important; }
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(8) > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(8) > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(8) > .nav-link,
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(8) > .nav-link { background: #4338ca !important; color: #ffffff !important; }
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(9) > .nav-link,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(9) > .nav-link,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(9) > .nav-link,
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(9) > .nav-link { background: #a21caf !important; color: #ffffff !important; }
+
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item > .nav-link.active,
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item > .nav-link.active,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_notebook .nav-link.active {
+    box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.85) !important;
+    filter: brightness(1.08);
+}
+
+.o_erp_my_activity_dashboard_form .o_erp_dashboard_payment_tab,
+body.o_erp_services_dark_shell .o_erp_my_activity_dashboard_form .o_erp_dashboard_payment_tab,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .o_form_view.o_erp_my_activity_dashboard_form .o_erp_dashboard_payment_tab {
+    position: static !important;
+    top: auto !important;
+    left: auto !important;
+    display: inline-block !important;
+    box-shadow: none !important;
+    text-decoration: none !important;
+    line-height: 1.35 !important;
+    margin: 0 3px 0 0 !important;
+    padding: 0.45rem 0.75rem !important;
+    border-radius: 0.35rem 0.35rem 0 0 !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+    border: 1px solid rgba(15, 23, 42, 0.18) !important;
+    background: #0f766e !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+    cursor: pointer;
+}
+
+/* Keep EDIT + CREATE ACTIVITY + Print PDF on one control-panel row. */
+.o_action:has(.o_erp_my_activity_dashboard_form) .o_cp_buttons,
+.o_action:has(.o_erp_my_activity_dashboard_form) .o_cp_left {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 8px !important;
+}
+
+.o_action:has(.o_erp_my_activity_dashboard_form) .o_cp_buttons .o_erp_dash_header_btn,
+.o_cp_buttons button[name="action_create_activity"],
+.o_cp_buttons button[name="action_print_pdf"] {
+    margin: 0 !important;
+    white-space: nowrap;
+}
+
+.o_erp_my_activity_dashboard_form .o_form_statusbar .o_statusbar_buttons button[name="action_create_activity"],
+.o_erp_my_activity_dashboard_form .o_form_statusbar .o_statusbar_buttons button[name="action_print_pdf"] {
+    /* Hidden once JS moves them next to EDIT; fallback row if JS fails. */
+}
+
+.o_erp_my_activity_dashboard_form.o_erp_dash_header_btns_moved .o_form_statusbar {
+    display: none !important;
+}
+
+.o_cp_buttons .o_erp_dashboard_user_bar,
+.o_cp_buttons .o_erp_dash_user_bar,
+.o_cp_top_right .o_erp_dash_user_bar {
+    display: inline-flex;
+    align-items: center;
+    margin: 0 0 0 12px;
+}
+
+body.o_erp_services_dark_shell .erp_readonly_html summary.o_erp_due_bucket_summary,
+body.o_erp_services_dark_shell .erp_readonly_html summary.o_erp_due_bucket_summary span,
+body.o_erp_services_dark_shell .erp_readonly_html summary.o_erp_due_bucket_summary strong,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_field_erp_readonly_html summary.o_erp_due_bucket_summary,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_field_erp_readonly_html summary.o_erp_due_bucket_summary span,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .o_field_erp_readonly_html summary.o_erp_due_bucket_summary strong,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .erp_readonly_html summary.o_erp_due_bucket_summary,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .erp_readonly_html summary.o_erp_due_bucket_summary span,
+body.o_erp_services_dark_shell.o_erp_services_light_shell .erp_readonly_html summary.o_erp_due_bucket_summary strong,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .erp_readonly_html summary.o_erp_due_bucket_summary,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .erp_readonly_html summary.o_erp_due_bucket_summary span,
+body.o_erp_services_dark_shell:not(.o_erp_services_light_shell) .erp_readonly_html summary.o_erp_due_bucket_summary strong {
+    color: #ffffff !important;
+    background: #20485b !important;
+}
+
+
+
+/* ERP dash print date + preview */
+.o_erp_dash_print_date_wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 8px;
+    vertical-align: middle;
+    font-size: 13px;
+    font-weight: 600;
+    color: #0f172a;
+}
+.o_erp_dash_print_date_wrap label {
+    margin: 0;
+    white-space: nowrap;
+}
+.o_erp_dash_print_date_input {
+    min-width: 140px;
+    height: 30px;
+    padding: 2px 8px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    background: #fff;
+}
+.o_control_panel .o_erp_dash_print_date_wrap {
+    color: inherit;
+}
+.o_erp_print_preview {
+    padding: 8px 4px 16px;
+    font-size: 12px;
+}
+.o_erp_print_preview_banner {
+    background: #b45309;
+    color: #fff;
+    font-weight: 700;
+    padding: 6px 10px;
+    border-radius: 4px;
+    margin-bottom: 10px;
+}
+.o_erp_print_preview_title {
+    color: #b45309;
+    margin: 0 0 6px;
+}
+.o_erp_print_preview_meta {
+    margin-bottom: 12px;
+    color: #334155;
+}
+.o_erp_print_preview_section {
+    margin-top: 14px;
+}
+.o_erp_print_preview_section h4 {
+    color: #0f172a;
+    border-bottom: 2px solid #b45309;
+    padding-bottom: 2px;
+    margin-bottom: 8px;
+}
+.o_erp_print_preview_bucket {
+    background: #20485b;
+    color: #ffffff;
+    font-weight: 700;
+    padding: 6px 8px;
+    margin-top: 8px;
+}
+.o_erp_print_preview_table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 8px;
+}
+.o_erp_print_preview_table th,
+.o_erp_print_preview_table td {
+    border: 1px solid #94a3b8;
+    padding: 3px 5px;
+    vertical-align: top;
+}
+.o_erp_print_preview_table thead th {
+    background: #e2e8f0;
+}
+.o_erp_print_preview_empty {
+    font-style: italic;
+    color: #64748b;
+    margin: 4px 0 8px;
+}
+.o_erp_print_preview_controls {
+    margin-bottom: 8px;
+}
+
+.o_erp_my_activity_dashboard_form .o_form_statusbar .o_erp_dash_print_date,
+.o_erp_my_activity_dashboard_form.o_erp_dash_header_btns_moved .o_form_statusbar .o_field_widget[name="print_date"] {
+    display: none !important;
+}
+
+/* o_erp_to_approve_tab */
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(10) > .nav-link { background: #1f2937 !important; color: #f8fafc !important; }
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(10) > .nav-link.active { background: #111827 !important; color: #ffffff !important; }
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(11) > .nav-link { background: #fecaca !important; color: #7f1d1d !important; }
+.o_erp_my_activity_dashboard_form .o_notebook .nav-tabs > .nav-item:nth-child(11) > .nav-link.active { background: #b91c1c !important; color: #ffffff !important; }
+
+/* To Check (tab 9, amber) before To Approve (tab 10, purple as before). Strong selectors win over the
+   theme rules above (dark / light shell). */
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(9) > .nav-link {
+    background: #b45309 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(10) > .nav-link {
+    background: #a21caf !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* My DT + My Activity tabs after My Pipeline (2026-12-02): tab 1 = Payment, 2 = My Pipeline,
+   3 = My DT, 4 = My Activity, then the old tabs keep their old colors one by one. */
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(2) > .nav-link {
+    background: #1d4ed8 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(3) > .nav-link {
+    background: #7c3aed !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(4) > .nav-link {
+    background: #0f766e !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(5) > .nav-link {
+    background: #6d28d9 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(6) > .nav-link {
+    background: #c2410c !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(7) > .nav-link {
+    background: #047857 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(8) > .nav-link {
+    background: #be123c !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(9) > .nav-link {
+    background: #0369a1 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(10) > .nav-link {
+    background: #4338ca !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(11) > .nav-link {
+    background: #b45309 !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2) .o_notebook .nav-tabs > .nav-item:nth-child(12) > .nav-link {
+    background: #a21caf !important;
+    color: #ffffff !important;
+    -webkit-text-fill-color: #ffffff !important;
+}
+
+/* My Activity Dashboard: sheet uses the full width so wide tables (My Projects ...) stay inside (2026-12-02). */
+html body .o_form_view.o_erp_my_activity_dashboard_form .o_form_sheet_bg > .o_form_sheet,
+html body .o_form_view .o_form_sheet_bg > .o_form_sheet.o_erp_dashboard_sheet_tight {
+    max-width: none !important;
+    width: auto !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+html body .o_erp_my_activity_dashboard_form .o_erp_activity_status_box {
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* Global keyword search next to Change User (2026-12-03) */
+.o_erp_dashboard_user_bar .o_erp_gs_wrap,
+.o_erp_dash_user_bar .o_erp_gs_wrap {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.o_erp_global_search {
+    width: 380px;
+    max-width: 50vw;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    background: #fff !important;
+    color: #0f172a !important;
+}
+.o_erp_global_search:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.18);
+}
+.o_erp_gs_info {
+    font-size: 12px;
+    font-weight: 700;
+    color: #1d4ed8;
+    white-space: nowrap;
+}
+.o_erp_my_activity_dashboard_form tr.o_erp_gs_hidden {
+    display: none !important;
+}
+.o_erp_my_activity_dashboard_form .o_notebook .nav-link .o_erp_gs_badge {
+    display: inline-block;
+    min-width: 18px;
+    margin-left: 6px;
+    padding: 0 5px;
+    border-radius: 9px;
+    background: #fde047;
+    color: #0f172a !important;
+    -webkit-text-fill-color: #0f172a !important;
+    font-size: 11px;
+    line-height: 16px;
+    text-align: center;
+}
+.o_erp_my_activity_dashboard_form .o_notebook .nav-link .o_erp_gs_badge.o_erp_gs_zero {
+    background: rgba(255, 255, 255, 0.55);
+    color: #64748b !important;
+    -webkit-text-fill-color: #64748b !important;
+}
+
+/* Activity form: quick summary buttons (Create FT account / Submit FT Application / Follow Up) */
+.o_field_radio.o_erp_quick_summary {
+    display: flex !important;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 0 !important;
+}
+.o_field_radio.o_erp_quick_summary .custom-control {
+    padding: 0 !important;
+    margin: 0 !important;
+}
+.o_field_radio.o_erp_quick_summary .custom-control-input {
+    position: absolute;
+    opacity: 0;
+}
+.o_field_radio.o_erp_quick_summary .custom-control-label {
+    display: inline-block;
+    padding: 3px 10px;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    background: #fff;
+    color: #0f172a;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.o_field_radio.o_erp_quick_summary .custom-control-label::before,
+.o_field_radio.o_erp_quick_summary .custom-control-label::after {
+    display: none !important;
+}
+.o_field_radio.o_erp_quick_summary .custom-control-label:hover {
+    border-color: #2563eb;
+    color: #1d4ed8;
+}
+.o_field_radio.o_erp_quick_summary .custom-control-input:checked ~ .custom-control-label {
+    background: #2563eb;
+    border-color: #2563eb;
+    color: #fff;
+}
+
+/* 14.0.1.2.835: tab colours by page name (stable when tabs are added). */
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_my_registrations"] > .nav-link { background: #1d4ed8 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_ct_regi"] > .nav-link { background: #0e7490 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_amendment"] > .nav-link { background: #9333ea !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_dereg"] > .nav-link { background: #be185d !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_my_activities"] > .nav-link { background: #6d28d9 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_my_dt"] > .nav-link { background: #047857 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_my_activity"] > .nav-link { background: #7c3aed !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_my_task"] > .nav-link { background: #c2410c !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_projects"] > .nav-link { background: #0f766e !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_overview"] > .nav-link { background: #be123c !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_messaging"] > .nav-link { background: #0369a1 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_timesheet"] > .nav-link { background: #4338ca !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_vtf"] > .nav-link { background: #b45309 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_ct_filing"] > .nav-link { background: #15803d !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_to_check"] > .nav-link { background: #d97706 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_to_approve"] > .nav-link { background: #a21caf !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+html body .o_form_view.o_erp_my_activity_dashboard_form:not(.o_erp_x1):not(.o_erp_x2):not(.o_erp_x3) .o_notebook .nav-tabs > .nav-item[name="erp_dashboard_my_ticket"] > .nav-link { background: #334155 !important; color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; }
+
+/* Change User: several users as chips, Only me resets. */
+.o_erp_dash_chips { display: inline-flex; flex-wrap: wrap; gap: 4px; max-width: 520px; }
+.o_erp_dash_chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 12px;
+    background: #dbeafe; color: #1e3a8a; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.o_erp_dash_chip_all { background: #0f766e; color: #fff; }
+.o_erp_dash_chip_x { cursor: pointer; display: none; color: #b91c1c; font-weight: 900; }
+.o_erp_dash_user_bar_editing .o_erp_dash_chip_x { display: inline; }
+.o_erp_dash_user_bar .o_erp_dash_user_select { min-width: 150px !important; }
+.o_erp_dash_only_me { background: #fff; border: 1px solid #94a3b8; color: #0f172a; font-weight: 700; }
+.o_erp_dash_user_bar_locked .o_erp_dash_only_me { opacity: .5; pointer-events: none; }
+.o_cpabooks_project_overview_btn { margin-left: 12px; }
+.o_erp_project_overview table th:first-child,
+.o_erp_project_overview table td:first-child {
+    text-align: left !important;
+}
+
+/* 14.0.1.2.836: Change User = one tag field (several users; empty = All users) + global search. */
+.o_erp_dash_users_row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 0 0 8px; }
+.o_erp_dash_users_row .o_erp_dash_users_label { margin: 0; font-weight: 700; white-space: nowrap; color: #0f172a; }
+.o_erp_dash_users_row .o_erp_dash_users_tags { flex: 1 1 320px; min-width: 260px; max-width: 560px; }
+.o_erp_dash_users_row > .o_field_widget[name="dashboard_user_bar_html"] { flex: 1 1 320px; }
+.o_erp_dash_users_row .o_erp_dash_all_users_btn { flex: 0 0 auto; white-space: nowrap; font-weight: 700; }
+.o_erp_dash_users_row .o_erp_dash_user_bar_search_only { margin: 0; justify-content: flex-start; }
+
+.o_erp_project_overview table th:first-child,
+.o_erp_project_overview table td:first-child {
+    text-align: left !important;
+}
+
+/* 2026-12-12 Responsive tab bar: tabs share each row evenly (no ragged 2nd row),
+   pill shape when wrapped, one scrollable row on phones. */
+html body .o_form_view.o_erp_my_activity_dashboard_form .o_erp_dashboard_notebook_wrap .o_notebook .nav-tabs {
+    /* Grid: every tab the same width, a short last row is not stretched. */
+    display: grid !important;
+    grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)) !important;
+    gap: 4px !important;
+    border-bottom: 0 !important;
+    padding: 0 0 6px 0 !important;
+    margin-bottom: 0 !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form .o_erp_dashboard_notebook_wrap .o_notebook .nav-tabs > .nav-item {
+    flex: 1 1 auto !important;
+    margin: 0 !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form .o_erp_dashboard_notebook_wrap .o_notebook .nav-tabs > .nav-item > .nav-link,
+html body .o_form_view.o_erp_my_activity_dashboard_form .o_erp_dashboard_notebook_wrap .o_erp_dashboard_payment_tab {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-align: center !important;
+    white-space: nowrap !important;
+    border-radius: 6px !important;
+    font-size: clamp(11px, 0.85vw, 13px) !important;
+    padding: 0.4rem clamp(0.4rem, 0.7vw, 0.75rem) !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form .o_erp_dashboard_notebook_wrap .o_notebook .nav-tabs > .nav-item > .nav-link.active {
+    box-shadow: inset 0 -3px 0 rgba(255, 255, 255, 0.9), 0 0 0 2px rgba(15, 23, 42, 0.35) !important;
+}
+/* Header buttons (CREATE ... / PRINT ...): even wrap with a small gap. */
+html body .o_form_view.o_erp_my_activity_dashboard_form .o_form_statusbar .o_statusbar_buttons {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    gap: 4px !important;
+}
+html body .o_form_view.o_erp_my_activity_dashboard_form .o_form_statusbar .o_statusbar_buttons > .btn {
+    margin: 0 !important;
+    font-size: clamp(11px, 0.85vw, 13px) !important;
+    white-space: nowrap !important;
+}
+@media (max-width: 767.98px) {
+    html body .o_form_view.o_erp_my_activity_dashboard_form .o_erp_dashboard_notebook_wrap .o_notebook .nav-tabs {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+    html body .o_form_view.o_erp_my_activity_dashboard_form .o_erp_dashboard_notebook_wrap .o_notebook .nav-tabs > .nav-item {
+        flex: 0 0 auto !important;
+    }
+    html body .o_form_view.o_erp_my_activity_dashboard_form .o_form_statusbar .o_statusbar_buttons > .btn {
+        flex: 1 1 45% !important;
+    }
+}

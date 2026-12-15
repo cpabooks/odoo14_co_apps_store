@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_amc_schedule_tree_view" model="ir.ui.view">
+        <field name="name">project.task.erp.service.amc.schedule.tree</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <tree string="Schedule for AMC Billing"
+                  expand="0"
+                  create="false"
+                  default_order="date_deadline,id desc"
+                  decoration-info="erp_amc_serv_freq == 'yearly'"
+                  decoration-warning="erp_amc_serv_freq == 'quarterly'"
+                  decoration-muted="erp_amc_serv_freq == 'monthly'">
+                <field name="name" string="Summary"/>
+                <field name="erp_l4_cpt_cont_label" string="L4 CPT Cont."/>
+                <field name="amc_score" string="Score %"/>
+                <field name="date_deadline" string="Due Date"/>
+                <field name="erp_amc_serv_freq" string="Serv Freq / Stagger"/>
+                <field name="erp_amc_filing_year" string="AMC Year"/>
+                <field name="erp_amc_year_label" string="Year Bucket" optional="hide"/>
+                <field name="stage_name" string="Status"/>
+                <field name="amc_return_remarks" string="Remarks Update"/>
+                <field name="project_id" string="Project Name" optional="hide"/>
+                <field name="erp_amc_scope_name" string="Scope" optional="show"/>
+                <field name="parent_id" string="Parent Task" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_amc_schedule_search_view" model="ir.ui.view">
+        <field name="name">project.task.erp.service.amc.schedule.search</field>
+        <field name="model">project.task</field>
+        <field name="arch" type="xml">
+            <search string="Schedule for AMC Billing">
+                <field name="name" string="Summary"/>
+                <field name="project_id"/>
+                <field name="parent_id" string="Parent Task"/>
+                <field name="erp_amc_serv_freq" string="Serv Freq / Stagger"/>
+                <field name="erp_amc_filing_year" string="AMC Year"/>
+                <field name="erp_amc_scope_name" string="Scope"/>
+                <field name="stage_name" string="Status"/>
+                <filter name="amc_schedule" string="Schedule for AMC Billing" domain="[('erp_amc_is_schedule', '=', True)]"/>
+                <filter name="amc_parent_task" string="AMC Parent Tasks" domain="[('erp_amc_has_scope', '=', True), ('erp_amc_is_schedule', '=', False)]"/>
+                <filter name="serv_freq_yearly" string="Yearly" domain="[('erp_amc_serv_freq', '=', 'yearly')]"/>
+                <filter name="current_year" string="Current Year" domain="[('erp_amc_filing_year', '=', context_today().year)]"/>
+                <filter name="next_year" string="Next Year" domain="[('erp_amc_filing_year', '=', context_today().year + 1)]"/>
+                <separator/>
+                <filter name="group_by_due_year" string="Due Date: Year" context="{'group_by': 'date_deadline:year'}"/>
+                <filter name="group_by_status" string="Status" context="{'group_by': 'stage_name'}"/>
+                <filter name="group_by_serv_freq" string="Serv Freq / Stagger" context="{'group_by': 'erp_amc_serv_freq'}"/>
+                <filter name="group_by_scope" string="Scope" context="{'group_by': 'erp_amc_scope_name'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_amc_schedule_action" model="ir.actions.act_window">
+        <field name="name">Schedule for AMC Billing</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="erp_service_amc_schedule_tree_view"/>
+        <field name="search_view_id" ref="erp_service_amc_schedule_search_view"/>
+        <field name="domain">[('erp_amc_is_schedule', '=', True)]</field>
+        <field name="context">{'search_default_amc_schedule': 1, 'search_default_group_by_due_year': 1}</field>
+        <field name="views" eval="[(ref('erp_service_amc_schedule_tree_view'), 'tree'), (ref('co_erp_tally.view_project_task_form_cpabooks_unified_shell'), 'form')]"/>
+    </record>
+
+    <record id="erp_service_amc_schedule_open_action" model="ir.actions.server">
+        <field name="name">Schedule for AMC Billing</field>
+        <field name="model_id" ref="project.model_project_task"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_erp_amc_schedule()</field>
+    </record>
+
+    <record id="erp_service_amc_task_form_inherit" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.amc.schedule</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <field name="erp_amc_is_schedule" invisible="1"/>
+                <page string="AMC Schedule Score" name="erp_service_amc_schedule_score" attrs="{'invisible': [('erp_amc_is_schedule', '=', False)]}">
+                    <group>
+                        <group>
+                            <field name="amc_score" string="Score %" readonly="1"/>
+                            <field name="amc_progress_percent" string="Progress %" widget="progressbar" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="erp_amc_serv_freq" readonly="1"/>
+                            <field name="erp_amc_scope_name" readonly="1"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="amc_progress_graph_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    </group>
+                    <field name="amc_checklist_line_ids" nolabel="1" context="{'default_task_id': active_id}">
+                        <tree editable="bottom" string="AMC Score">
+                            <field name="sequence" invisible="1" widget="handle"/>
+                            <field name="step_sr" string="Sr." readonly="1"/>
+                            <field name="name" string="Step"/>
+                            <field name="time_minutes" string="Est. (mins)"/>
+                            <field name="is_done" string="Done" widget="boolean_toggle"/>
+                            <field name="remarks" string="Remarks"/>
+                        </tree>
+                        <form string="AMC Score">
+                            <group>
+                                <group>
+                                    <field name="step_sr" string="Sr." readonly="1"/>
+                                    <field name="sequence" string="Order"/>
+                                    <field name="name" string="Step"/>
+                                    <field name="time_minutes" string="Est. (mins)"/>
+                                </group>
+                                <group>
+                                    <field name="is_done" string="Done" widget="boolean_toggle"/>
+                                    <field name="remarks" string="Remarks"/>
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+                <page string="AMC Info" name="erp_service_amc_info" attrs="{'invisible': [('erp_amc_is_schedule', '=', False)]}">
+                    <group>
+                        <field name="erp_amc_info_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    </group>
+                    <group string="AMC Remarks">
+                        <field name="amc_return_remarks" nolabel="1" placeholder="Add remarks..."/>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_amc_unified_shell_parent_task_inherit" model="ir.ui.view">
+        <field name="name">project.task.form.erp.service.amc.parent.shell</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_form_cpabooks_unified_shell"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[contains(@class, 'o_cpabooks_ucard_schedule')]/.." position="after">
+                <field name="erp_amc_has_scope" invisible="1"/>
+                <div class="col-lg-6 col-md-6" attrs="{'invisible': [('erp_amc_has_scope', '=', False)]}">
+                    <div class="o_cpabooks_ucard o_cpabooks_ucard_parent">
+                        <div class="o_cpabooks_ucard_head">Parent task</div>
+                        <group col="1" class="o_cpabooks_ucard_body">
+                            <field name="parent_id" string="Parent Task"
+                                   domain="[('project_id', '=', project_id), ('id', '!=', active_id)]"
+                                   options="{'no_create': True}"/>
+                        </group>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

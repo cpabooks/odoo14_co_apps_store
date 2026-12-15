@@ -1,0 +1,1427 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_customer_group_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.customer.group.tree</field>
+        <field name="model">res.partner.category</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="partner_ids" widget="many2many_tags"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_customer_group_form_view" model="ir.ui.view">
+        <field name="name">erp.service.customer.group.form</field>
+        <field name="model">res.partner.category</field>
+        <field name="arch" type="xml">
+            <form string="Customer Group">
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="partner_ids" widget="many2many_tags"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_customer_group_action" model="ir.actions.act_window">
+        <field name="name">Customer Groups</field>
+        <field name="res_model">res.partner.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="erp_service_contract_search_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.search</field>
+        <field name="model">erp.service.contract</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" string="Search" filter_domain="['|','|','|','|','|','|',('name','ilike',self),('customer_id','ilike',self),('customer_group_id','ilike',self),('customer_group_name','ilike',self),('source_project_id','ilike',self),('contract_scope_id','ilike',self),('crm_lead_id','ilike',self)]"/>
+                <field name="source_project_id" string="Project"/>
+                <field name="customer_id" string="Customer"/>
+                <field name="customer_group_id" string="Customer Group"/>
+                <field name="assigned_user_id"/>
+                <field name="retainers"/>
+                <field name="contract_scope_id"/>
+                <filter name="active_contracts" string="Active" domain="[('contract_status', 'in', ('active', 'in_progress', 'on_going'))]"/>
+                <filter name="inactive_contracts" string="Inactive" domain="[('contract_status', 'in', ('inactive', 'cancelled'))]"/>
+                <filter name="auto_renewal" string="Auto Renewal" domain="[('renewal_type', '=', 'auto')]"/>
+                <filter name="manual_renewal" string="Manual Renewal" domain="[('renewal_type', '=', 'manual')]"/>
+                <filter name="monthly" string="Monthly" domain="[('invoice_frequency', '=', 'monthly')]"/>
+                <filter name="quarterly" string="Quarterly" domain="[('invoice_frequency', '=', 'quarterly')]"/>
+                <filter name="quarterly_4m" string="Quarterly (4 months)" domain="[('invoice_frequency', '=', 'quarterly_4m')]"/>
+                <filter name="my_contracts" string="My CPT" domain="[('assigned_user_id', '=', uid)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_start_year" string="Start Date: Year" context="{'group_by': 'contract_start_date:year'}"/>
+                    <filter name="group_start_month" string="Start Date: Month" context="{'group_by': 'contract_start_date:month'}"/>
+                    <filter name="group_project" string="Project" context="{'group_by': 'source_project_id'}"/>
+                    <filter name="group_customer" string="Customer" context="{'group_by': 'customer_id'}"/>
+                    <filter name="group_customer_group" string="Customer Group" context="{'group_by': 'customer_group_id'}"/>
+                    <filter name="group_retainers" string="Retainers" context="{'group_by': 'retainers'}"/>
+                    <filter name="group_scope" string="Scope Group" context="{'group_by': 'contract_scope_id'}"/>
+                    <filter name="group_frequency" string="Cont. Per" context="{'group_by': 'invoice_frequency'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'contract_status'}"/>
+                    <filter name="group_assigned" string="Assigned To" context="{'group_by': 'assigned_user_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.tree</field>
+        <field name="model">erp.service.contract</field>
+        <field name="arch" type="xml">
+            <tree string="CPT Cont. Register" default_order="contract_start_date asc, id asc"
+                  decoration-danger="overdue_invoice"
+                  decoration-warning="is_expiring_soon"
+                  decoration-info="contract_status == 'hold'"
+                  decoration-primary="contract_status in ('draft', 'in_progress', 'on_going')"
+                  decoration-success="contract_status == 'done'"
+                  decoration-muted="not active">
+                <field name="overdue_invoice" invisible="1"/>
+                <field name="is_expiring_soon" invisible="1"/>
+                <field name="active" invisible="1"/>
+                <field name="primary_project_id" string="Project"/>
+                <field name="customer_id" string="Customer"/>
+                <field name="erp_partners_partner_id" string="Partner's Partner"/>
+                <field name="name" string="Contract No."/>
+                <field name="contract_scope_id" string="Scope"/>
+                <field name="contract_amount" string="Contract Amount"/>
+                <field name="invoice_frequency" string="Invoice Frequency"/>
+                <field name="invoice_value" string="Invoice Value"/>
+                <field name="yearly_amount" string="Yearly Amount"/>
+                <field name="monthly_amount" string="Monthly Contract Value"/>
+                <field name="paid_amount" string="Paid Amount"/>
+                <field name="due_amount" string="Due Amount"/>
+                <field name="contract_start_date" string="Start Date"/>
+                <field name="contract_expiry_date" string="End Date"/>
+                <field name="renewal_date" string="Renewal"/>
+                <field name="contract_status" string="Status"/>
+                <field name="assigned_user_id" string="Assigned To"/>
+                <button name="action_open_tasks" type="object" string="Open" class="btn-link"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_register_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.register.tree</field>
+        <field name="model">erp.service.contract</field>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <tree string="CPT Cont. Register" default_order="contract_start_date asc, id asc"
+                  decoration-danger="overdue_invoice"
+                  decoration-warning="is_expiring_soon"
+                  decoration-info="contract_status == 'hold'"
+                  decoration-primary="contract_status in ('draft', 'in_progress', 'on_going')"
+                  decoration-success="contract_status == 'done'"
+                  decoration-muted="not active">
+                <header>
+                    <button name="action_sync_contracts_from_tasks_global" type="object" string="Auto Create from Tasks" class="oe_highlight"/>
+                    <button name="action_open_global_billing_wizard" type="object" string="CPT - Global Billing" class="oe_highlight"/>
+                    <button name="action_clean_cpt_register_global" type="object" string="Clean CPT Cont. Register" class="btn-secondary" confirm="This will delete all CPT records only. Linked projects and tasks were kept. Continue?"/>
+                    <button name="action_clean_task_contract_fields_global" type="object" string="Clean Task Fields" class="btn-secondary" confirm="This will clear task-side contract fields from ERP Services and keep task amount, Per, and task dates. Continue?"/>
+                    <button name="action_change_scope" type="object" string="Change Scope" class="btn-secondary"/>
+                    <button name="action_change_status" type="object" string="Change Status" class="btn-secondary"/>
+                </header>
+                <field name="overdue_invoice" invisible="1"/>
+                <field name="is_expiring_soon" invisible="1"/>
+                <field name="active" invisible="1"/>
+                <field name="cpt_register_sr" string="Sr."/>
+                <field name="retainers" string="Retainers"/>
+                <field name="primary_task_name" string="Task Name"/>
+                <field name="contract_amount" string="Contract Amount" sum="Total"/>
+                <field name="monthly_amount" string="Monthly Amount" sum="Total"/>
+                <field name="yearly_amount" string="Amount Per Year" sum="Total"/>
+                <field name="l2_monthly_amount" string="L5 Cont. Order" sum="Total"/>
+                <field name="name" string="Cont. No." optional="hide"/>
+                <field name="contract_start_date" string="Cont. Starting" optional="hide"/>
+                <field name="primary_project_id" string="Project Name" optional="hide"/>
+                <field name="customer_id" string="Customer Name" optional="hide"/>
+                <field name="erp_partners_partner_id" string="Partner's Partner" optional="show"/>
+                <field name="contract_status" string="State" optional="hide"/>
+                <field name="primary_task_frequency" string="Cont. Per" optional="hide"/>
+                <field name="contract_due_date" string="Due Date" optional="hide"/>
+                <field name="contract_expiry_date" string="Cont. Ending" optional="hide"/>
+                <field name="renewal_date" string="Cont. Renewal" optional="hide"/>
+                <field name="paid_amount" string="Paid Amount" optional="hide" sum="Paid"/>
+                <field name="due_amount" string="Due Amount" optional="hide" sum="Due"/>
+                <field name="contract_scope_id" string="Scope Group" optional="hide"/>
+                <field name="remarks_preview" string="Remarks" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_kanban_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.kanban</field>
+        <field name="model">erp.service.contract</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="contract_status" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="customer_id"/>
+                <field name="contract_expiry_date"/>
+                <field name="contract_amount"/>
+                <field name="due_amount"/>
+                <field name="assigned_user_id"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="o_kanban_record_top"><strong><field name="name"/></strong></div>
+                            <div><field name="customer_id"/></div>
+                            <div>Total: <field name="contract_amount"/></div>
+                            <div>Due: <field name="due_amount"/></div>
+                            <div>Expiry: <field name="contract_expiry_date"/></div>
+                            <div><field name="assigned_user_id"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_form_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.form</field>
+        <field name="model">erp.service.contract</field>
+        <field name="arch" type="xml">
+            <form string="CPT">
+                <header>
+                    <button name="action_sync_contracts_from_tasks" type="object" string="Auto Create from Tasks"/>
+                    <button name="action_generate_schedule" type="object" string="Generate Billing Schedule" class="oe_highlight" attrs="{'invisible': [('billing_line_count', '&gt;', 0)]}"/>
+                    <button name="action_regenerate_schedule" type="object" string="Regenerate Billing Schedule" attrs="{'invisible': [('billing_line_count', '=', 0)]}"/>
+                    <button name="action_create_contract_orders" type="object" string="Create-Cont.Order" class="oe_highlight"/>
+                    <button name="action_create_invoice" type="object" string="L6- Create Invoice" class="oe_highlight"/>
+                    <button name="action_create_payment" type="object" string="CPT-Create Payment"/>
+                    <button name="action_open_invoices" type="object" string="Open Invoices"/>
+                    <button name="action_create_activity" type="object" string="L6- Create Activity" class="btn-secondary"/>
+                    <button name="action_create_task_from_cpt" type="object" string="L3- Create Task" class="btn-secondary"/>
+                    <button name="action_cpabooks_cancel_all_archive" type="object" string="Cancel All &amp; Archive" class="btn-danger"/>
+                    <button name="action_cpabooks_cancel_all_delete" type="object" string="Cancel All &amp; Delete" class="btn-danger" confirm="Are you sure you want to cancel and delete this record and all downstream projects, tasks, contracts, and activities?"/>
+                    <field name="contract_status" widget="statusbar" statusbar_visible="draft,active,in_progress,on_going,hold,done,inactive,cancelled"/>
+                </header>
+                <sheet>
+                    <field name="company_id" invisible="1"/>
+                    <field name="sample_data_loaded" invisible="1"/>
+                    <field name="invoice_frequency" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_projects" type="object" class="oe_stat_button" icon="fa-folder-open">
+                            <field name="project_count" string="L1-Project" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="task_count" string="L2-Task" widget="statinfo"/>
+                        </button>
+                        <button name="action_cpabooks_shell_open_l2_register" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <span>L3-CPT Cont. Register</span>
+                        </button>
+                        <button name="action_open_billing_lines" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="billing_line_count" string="L4-CPT Cont. Order" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_activities" type="object" class="oe_stat_button" icon="fa-clock-o">
+                            <field name="activity_count" string="Activities" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group col="2">
+                        <group name="cpt_contract_details_group" string="Contract Details" col="1" style="min-width:380px;">
+                            <field name="customer_id" string="Customer Name" style="min-width:360px;"/>
+                            <field name="customer_group_id" options="{'no_open': False}" context="{'form_view_ref': 'co_erp_tally.erp_service_customer_group_form_view_shell'}" style="min-width:360px;"/>
+                            <field name="source_project_id" string="Project" colspan="2" style="min-width:360px;" placeholder="Select existing project"/>
+                            <field name="primary_task_id" string="Task Name" domain="[('project_id', '=', source_project_id)]" options="{'no_create_edit': True}" style="min-width:360px;"/>
+                            <field name="crm_lead_id" string="CRM Opportunity" style="min-width:360px;"/>
+                            <field name="contract_scope_id" string="Scope name" style="min-width:360px;"/>
+                            <field name="contract_status" string="Status" style="min-width:320px;"/>
+                            <field name="contract_initiated_date" string="Cont. Initiated" style="min-width:320px;"/>
+                            <field name="contract_start_date" string="Cont. Starting" style="min-width:320px;"/>
+                            <field name="contract_expiry_date" string="Cont. Ending" style="min-width:320px;"/>
+                            <field name="contract_due_date" string="Due Date" style="min-width:320px;"/>
+                            <field name="renewal_date" string="Cont. Renewal" style="min-width:320px;"
+                                   attrs="{'invisible': [('invoice_frequency', '=', 'one_time')]}"/>
+                            <field name="auto_generate_activities" string="Auto-generate activities" style="min-width:320px;"/>
+                            <field name="expiry_in_days" string="Contract Days Balance" readonly="1" style="min-width:320px;"/>
+                        </group>
+                        <group name="cpt_amount_details_group" string="Amount Details" col="1" style="min-width:360px;">
+                            <field name="linked_task_amount_total" string="Linked task total" readonly="1" style="min-width:320px;"/>
+                            <field name="monthly_amount" string="Monthly amount" style="min-width:320px;"/>
+                            <field name="quarterly_amount" string="Quarterly amount" style="min-width:320px;"/>
+                            <field name="yearly_amount" string="Yearly amount" style="min-width:320px;"/>
+                            <field name="contract_amount" string="Contract amount" style="min-width:320px;"/>
+                            <field name="invoice_value" string="Invoice value" readonly="1" style="min-width:320px;"/>
+                            <field name="assigned_user_id" string="Assigned To" style="min-width:320px;"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Overview" name="cpt_register_overview">
+                            <group col="1">
+                                <field name="profile_data_summary_html" widget="erp_readonly_html" nolabel="1"/>
+                                <group string="Contract Summary">
+                                    <field name="next_invoice_due" readonly="1"/>
+                                    <field name="remarks" nolabel="1" placeholder="Contract notes and remarks"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Contracts / Renewal History">
+                            <group col="2">
+                                <button name="action_refine_contracts" type="object" string="Refine Contracts" class="oe_highlight"/>
+                            </group>
+                            <field name="contract_ids" context="{'default_profile_id': id, 'default_customer_id': customer_id, 'default_crm_lead_id': crm_lead_id}">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="scope_id" string="Scope"/>
+                                    <field name="customer_id"/>
+                                    <field name="amount_total" string="Cont. Amount"/>
+                                    <field name="yearly_amount" string="Amount Per Year"/>
+                                    <field name="paid_amount"/>
+                                    <field name="due_amount"/>
+                                    <field name="active"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="CRM Amount">
+                            <group col="2">
+                                <button name="action_sync_crm_amount_lines" type="object" string="Import from CRM" class="oe_highlight"/>
+                                <field name="crm_lead_id" readonly="1"/>
+                            </group>
+                            <field name="crm_amount_line_ids" context="{'default_contract_id': id}">
+                                <tree editable="bottom">
+                                    <field name="sequence" string="Sr."/>
+                                    <field name="name"/>
+                                    <field name="partner_id" readonly="1"/>
+                                    <field name="invoice_due_date" string="Est. Date"/>
+                                    <field name="invoice_frequency" string="Cont. Per"/>
+                                    <field name="amount"/>
+                                    <field name="amount_per_year" readonly="1"/>
+                                    <button name="action_create_estimation_line" type="object" string="Create Estimation"/>
+                                    <field name="forecast_line_id" string="Estimation"/>
+                                    <field name="source_crm_lead_id"/>
+                                    <field name="remarks"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Estimation">
+                            <group col="2">
+                                <button name="action_sync_forecast_lines" type="object" string="Import from CRM" class="oe_highlight"/>
+                                <field name="crm_lead_id" readonly="1"/>
+                            </group>
+                            <field name="forecast_line_ids" context="{'default_contract_id': id}">
+                                <tree editable="bottom">
+                                    <field name="sequence" string="Sr."/>
+                                    <field name="name"/>
+                                    <field name="partner_id" readonly="1"/>
+                                    <field name="invoice_due_date" string="Est. Date"/>
+                                    <field name="invoice_frequency" string="Cont. Per"/>
+                                    <field name="amount"/>
+                                    <field name="amount_per_year" readonly="1"/>
+                                    <button name="action_convert_to_order" type="object" string="Convert to Order"/>
+                                    <field name="sale_order_id" string="Order"/>
+                                    <field name="source_crm_lead_id"/>
+                                    <field name="remarks"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Cont. Order">
+                            <group col="4">
+                                <field name="invoicing_day" string="Invoice Day"/>
+                                <button name="action_open_cpt_cont_order_wizard" type="object" string="L2-Create Cont. Order" class="btn-primary"/>
+                                <button name="action_create_contract_orders" type="object" string="Create-Cont.Order" class="btn-secondary"/>
+                                <button name="action_clear_contract_orders" type="object" string="Delete Orders" class="btn-secondary"/>
+                                <button name="action_revise_contract_order_amount" type="object" string="Revise order amount" class="btn-secondary"/>
+                            </group>
+                            <field name="billing_line_ids" context="{'default_contract_id': id}">
+                                <tree editable="bottom">
+                                    <field name="invoice_id" invisible="1"/>
+                                    <field name="sequence" string="Sr." readonly="1"/>
+                                    <field name="name" string="Contract Order No." readonly="1"/>
+                                    <field name="partner_id" readonly="1"/>
+                                    <field name="invoice_due_date" string="Est. Date"
+                                           attrs="{'readonly': [('invoice_id', '!=', False)]}"/>
+                                    <field name="next_invoice_date" string="Next Invoice" readonly="1"/>
+                                    <field name="invoice_frequency_label" string="Cont. Per" readonly="1"/>
+                                    <field name="amount" sum="Total"
+                                           attrs="{'readonly': [('invoice_id', '!=', False)]}"/>
+                                    <field name="invoice_status" string="State" readonly="1"/>
+                                    <button name="action_create_invoice" type="object" string="L6- Create Invoice" attrs="{'invisible': [('invoice_id', '!=', False)]}"/>
+                                    <field name="invoice_display_name" string="Invoice" readonly="1"/>
+                                    <button name="action_view_invoice" type="object" string="View Invoice" attrs="{'invisible': [('invoice_id', '=', False)]}"/>
+                                    <button name="action_register_payment" type="object" string="Create Payment" attrs="{'invisible': [('invoice_id', '=', False)]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="L2. cont orders" name="cpt_register_cont_orders">
+                            <group>
+                                <button name="action_open_cpt_cont_order_wizard" type="object"
+                                        string="L2-Create Cont. Order" class="oe_highlight"/>
+                            </group>
+                            <field name="billing_line_ids" nolabel="1" context="{'default_contract_id': id}">
+                                <tree create="0" delete="0" editable="bottom"
+                                      default_order="invoice_due_date asc, id asc">
+                                    <field name="sequence" string="Sr." readonly="1"/>
+                                    <field name="name" string="Contract Order No." readonly="1"/>
+                                    <field name="invoice_due_date" string="Est. Date"
+                                           attrs="{'readonly': [('invoice_id', '!=', False)]}"/>
+                                    <field name="period_end" string="Period End"
+                                           attrs="{'readonly': [('invoice_id', '!=', False)]}"/>
+                                    <field name="amount" string="Amount" sum="Total"
+                                           attrs="{'readonly': [('invoice_id', '!=', False)]}"/>
+                                    <field name="invoice_amount" string="Invoiced" sum="Invoiced" readonly="1"/>
+                                    <field name="payment_amount" string="Paid" sum="Paid" readonly="1"/>
+                                    <field name="invoice_status" string="State" readonly="1"/>
+                                    <field name="invoice_id" string="Invoice" optional="hide" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Invoice">
+                            <field name="invoice_ids" context="{'default_service_contract_id': id}">
+                                <tree create="false">
+                                    <field name="name"/>
+                                    <field name="invoice_date" string="Est. Date"/>
+                                    <field name="company_id" invisible="1"/>
+                                    <field name="partner_id"/>
+                                    <field name="amount_total"/>
+                                    <field name="state"/>
+                                    <field name="payment_state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Payment">
+                            <field name="invoice_ids" context="{'default_service_contract_id': id}">
+                                <tree create="false">
+                                    <field name="name" string="Invoice"/>
+                                    <field name="invoice_date" string="Est. Date"/>
+                                    <field name="partner_id"/>
+                                    <field name="amount_total" string="Invoice Amount"/>
+                                    <field name="amount_residual" string="Residual"/>
+                                    <field name="payment_state" string="Payment State"/>
+                                    <field name="state" string="Invoice State"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Projects">
+                            <group col="2">
+                                <field name="project_link_ids" widget="many2many_tags" options="{'no_create_edit': False}" placeholder="Projects auto-link from CRM or selected project"/>
+                                <button name="action_create_project" type="object" string="L2- Create Project" class="oe_highlight"/>
+                            </group>
+                            <field name="all_project_ids" context="{'default_service_contract_id': id, 'default_partner_id': customer_id}">
+                                <tree create="false">
+                                    <field name="name"/>
+                                    <field name="project_pid" optional="show"/>
+                                    <field name="user_id"/>
+                                    <field name="company_id" invisible="1"/>
+                                    <field name="service_contract_id" invisible="1"/>
+                                    <field name="partner_id"/>
+                                    <field name="service_location_id"/>
+                                    <field name="project_state_id" optional="show"/>
+                                    <field name="active"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="L2-Task">
+                            <group col="2">
+                                <field name="task_link_ids" widget="many2many_tags" options="{'no_create_edit': False}" placeholder="Tasks auto-drop here from linked projects or CRM"/>
+                                <button name="action_create_task" type="object" string="L3- Create Task" class="oe_highlight"/>
+                            </group>
+                            <field name="task_status_summary_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Activities">
+                            <group col="2">
+                                <button name="action_add_activity" type="object" string="Add Activity" class="oe_highlight"/>
+                                <field name="activity_count" readonly="1"/>
+                            </group>
+                            <field name="activity_status_summary_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Contracts">
+                            <field name="contract_ids" context="{'default_profile_id': id, 'default_customer_id': customer_id, 'default_crm_lead_id': crm_lead_id}">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="scope_id"/>
+                                    <field name="customer_id"/>
+                                    <field name="project_count"/>
+                                    <field name="task_count"/>
+                                    <field name="amount_total" string="Cont. Amount"/>
+                                    <field name="paid_amount"/>
+                                    <field name="due_amount"/>
+                                    <field name="active"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Remarks" name="cpt_register_remarks">
+                            <field name="remarks" nolabel="1" placeholder="Operational notes, instructions, and comments"/>
+                        </page>
+                        <page string="Task Verify" name="cpt_register_task_verify">
+                            <field name="all_task_ids" nolabel="1"
+                                   context="{'form_view_ref': 'co_erp_tally.view_project_task_form_cpt_verify_embed'}">
+                                <tree create="false" delete="false">
+                                    <field name="name"/>
+                                    <field name="project_id"/>
+                                    <field name="stage_id"/>
+                                    <field name="service_amount" string="Cont. Amount"/>
+                                    <field name="service_amount_due" string="Due"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_cpt_cont_order_register_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.cpt.cont.order.register.tree</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="priority">25</field>
+        <field name="arch" type="xml">
+            <tree string="CPT - Cont Order" default_order="invoice_due_date asc, id asc"
+                  decoration-danger="invoice_due_date &lt; context_today() and invoice_status in ('draft', 'open', 'manual')">
+                <field name="sequence" string="Sr." optional="hide"/>
+                <field name="contract_name" string="Cont. No." optional="hide"/>
+                <field name="project_id" string="Project Name" optional="hide"/>
+                <field name="partner_id" string="Customer Name"/>
+                <field name="contract_scope" string="Scope" optional="hide"/>
+                <field name="customer_group_id" string="Customer Group" optional="hide"/>
+                <field name="order_date" string="Service Date"/>
+                <field name="invoice_due_date" string="Due Date"/>
+                <field name="next_invoice_date" string="Next Invoice" optional="hide"/>
+                <field name="invoice_frequency_label" string="Cont. Per" optional="hide"/>
+                <field name="amount" string="Amount" sum="Total"/>
+                <field name="allocated_amount" string="Allocated" sum="Allocated" optional="hide"/>
+                <field name="pending_allocated_amount" string="Pending Allocated" sum="Pending Allocated" optional="hide"/>
+                <field name="esd_paid_total" string="Paid" sum="Paid" optional="hide"/>
+                <field name="esd_due_amount" string="Due" sum="Due"/>
+                <field name="invoice_status" string="State"/>
+                <field name="invoice_id" invisible="1"/>
+                <button name="action_open_cpt_form" type="object" string="Open CPT" class="btn-link"/>
+                <button name="action_create_invoice" type="object" string="Invoice" class="btn-link" attrs="{'invisible': [('invoice_id', '!=', False)]}"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_cpt_cont_order_search_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.cpt.cont.order.search</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="arch" type="xml">
+            <search string="CPT - Cont Order">
+                <field name="name" string="Search" filter_domain="['|','|','|','|','|','|','|',('name','ilike',self),('contract_name','ilike',self),('partner_id','ilike',self),('customer_group_id','ilike',self),('project_id','ilike',self),('contract_scope_id','ilike',self),('contract_scope','ilike',self),('contract_id','ilike',self)]"/>
+                <field name="name" string="Contract Order"/>
+                <field name="contract_name" string="Cont. No."/>
+                <field name="customer_group_id" string="Customer Group"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="project_id" string="Project"/>
+                <field name="order_date" string="Order date" optional="show"/>
+                <field name="invoice_due_date" string="Order Due date"/>
+                <field name="next_invoice_date" string="Next Invoice"/>
+                <field name="invoice_status" string="State"/>
+                <filter string="Draft" name="draft" domain="[('invoice_status', '=', 'draft')]"/>
+                <filter string="Open" name="open" domain="[('invoice_status', '=', 'open')]"/>
+                <filter string="Paid" name="paid" domain="[('invoice_status', '=', 'paid')]"/>
+                <filter string="Overdue" name="overdue" domain="[('invoice_due_date', '&lt;', context_today()), ('invoice_status', 'in', ['draft', 'open'])]"/>
+                <separator/>
+                <filter string="Since Last Month" name="since_last_month" domain="[('invoice_due_date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <group string="Last Month or This Month or Next Month">
+                    <filter string="Last Month" name="est_last_month" domain="[('invoice_due_date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d')), ('invoice_due_date', '&lt;', context_today().strftime('%Y-%m-01'))]"/>
+                    <filter string="This Month" name="est_this_month" domain="[('invoice_due_date', '&gt;=', context_today().strftime('%Y-%m-01')), ('invoice_due_date', '&lt;', (context_today() + relativedelta(months=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                    <filter string="Next Month" name="est_next_month" domain="[('invoice_due_date', '&gt;=', (context_today() + relativedelta(months=1, day=1)).strftime('%Y-%m-%d')), ('invoice_due_date', '&lt;', (context_today() + relativedelta(months=2, day=1)).strftime('%Y-%m-%d'))]"/>
+                </group>
+                <filter string="Est. Date" name="filter_est_date" date="invoice_due_date" default_period="this_year"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_est_year" string="Est. Date: Year" context="{'group_by': 'invoice_due_date:year'}"/>
+                    <filter name="group_est_month" string="Est. Date: Month" context="{'group_by': 'invoice_due_date:month'}"/>
+                    <filter name="group_scope" string="Scope" context="{'group_by': 'contract_scope_id'}"/>
+                    <filter string="Customer Group" name="group_customer_group" context="{'group_by': 'customer_group_id'}"/>
+                    <filter string="Customer" name="group_customer" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Cont. No." name="group_contract" context="{'group_by': 'contract_name'}"/>
+                    <filter string="State" name="group_status" context="{'group_by': 'invoice_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_cpt_cont_order_form_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.cpt.cont.order.form</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <form string="CPT Cont Order (Sales Order)" create="false">
+                <header>
+                    <button name="action_create_invoice" type="object" string="L3- Create Invoice" class="oe_highlight" attrs="{'invisible': [('invoice_id', '!=', False)]}"/>
+                    <button name="action_view_invoice" type="object" string="View Invoice" attrs="{'invisible': [('invoice_id', '=', False)]}"/>
+                    <button name="action_register_payment" type="object" string="Create Payment" attrs="{'invisible': [('invoice_id', '=', False)]}"/>
+                    <button name="action_payment_followup" type="object" string="Payment Follow Up" class="btn-secondary"/>
+                    <field name="erp_payment_followup_date" invisible="1"/>
+                    <button name="action_cpabooks_cancel_all_archive" type="object" string="Cancel All &amp; Archive" class="btn-danger"/>
+                    <button name="action_cpabooks_cancel_all_delete" type="object" string="Cancel All &amp; Delete" class="btn-danger" confirm="Are you sure you want to cancel and delete this record and all downstream projects, tasks, contracts, and activities?"/>
+                    <field name="invoice_status" widget="statusbar" statusbar_visible="draft,open,paid,cancelled"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="embed_task_id" invisible="1"/>
+                    <group col="2">
+                        <group string="CPT">
+                            <field name="contract_id"/>
+                            <field name="customer_group_id" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="project_id" readonly="1"/>
+                            <field name="contract_scope_id" string="Scope"
+                                   options="{'no_create_edit': False}"/>
+                        </group>
+                        <group string="Cont. Order">
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="order_date" string="Order date"/>
+                            <label for="invoice_due_date" string="Order Due date"/>
+                            <div class="o_row o_cpabooks_due_date_row">
+                                <field name="invoice_due_date" nolabel="1"/>
+                                <button name="action_reset_due_date_forward" type="object"
+                                        string="Reset due date" class="btn-secondary btn-sm"/>
+                                <button name="action_mark_paid" type="object"
+                                        string="Paid" class="btn-primary btn-sm"
+                                        attrs="{'invisible': [('invoice_status', '=', 'paid')]}"/>
+                                <button name="action_send_invoice" type="object"
+                                        string="Send invoice" class="btn-secondary btn-sm"/>
+                            </div>
+                            <field name="invoice_frequency"/>
+                            <field name="period_start" invisible="1"/>
+                            <field name="period_end" invisible="1"/>
+                            <field name="amount"/>
+                            <field name="invoice_status"/>
+                        </group>
+                    </group>
+                    <group col="2">
+                        <group string="Invoice">
+                            <field name="invoice_id" readonly="1"/>
+                            <field name="invoice_display_name" readonly="1"/>
+                            <field name="invoice_state" readonly="1"/>
+                            <field name="payment_state" readonly="1"/>
+                        </group>
+                        <group string="Allocation">
+                            <field name="allocated_expense_amount" readonly="1"/>
+                            <field name="unallocated_income_amount" readonly="1"/>
+                            <field name="remarks"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payment Plan" name="cpt_cont_order_payment_plan">
+                            <field name="payment_plan_line_ids" nolabel="1"
+                                   domain="[('is_open_plan', '=', True)]"
+                                   context="{'default_service_contract_line_id': active_id, 'default_esd_paid_amount': 0}"
+                                   form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                                <tree string="Payment Plan" editable="bottom">
+                                    <field name="sequence" string="Sr." widget="handle"/>
+                                    <field name="esd_payment_date" string="ESD Date"/>
+                                    <field name="esd_amount" string="ESD Amount"/>
+                                    <field name="expense_spt_line_id" string="SPT 2"
+                                           context="{'payment_plan_spt2_display': 1}"
+                                           options="{'no_create': True}"/>
+                                    <field name="expense_project_id" invisible="1"/>
+                                    <field name="esd_allocated_amount" string="Allocated"/>
+                                    <field name="esd_paid_amount" string="Paid" optional="hide"/>
+                                    <field name="is_open_plan" invisible="1"/>
+                                    <field name="notes" string="Remarks"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Expense Allocations">
+                            <field name="income_allocation_ids" context="{'default_contract_line_id': active_id, 'default_income_type': 'contract_order'}">
+                                <tree editable="bottom" create="1" delete="1">
+                                    <field name="contract_line_id" invisible="1"/>
+                                    <field name="allocation_date"/>
+                                    <field name="expense_line_id" string="Expense (L2-SPT Cont. Order)"/>
+                                    <field name="income_type" invisible="1"/>
+                                    <field name="invoice_id" invisible="1"/>
+                                    <field name="income_date" readonly="1"/>
+                                    <field name="income_amount" readonly="1"/>
+                                    <field name="amount"/>
+                                    <field name="income_unallocated_amount" readonly="1" string="Income Unallocated"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Task Pages" name="cpt_cont_order_task_embed"/>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_income_allocation_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.income.allocation.tree</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <tree string="Income Source (L2-CPT Cont. Order)" default_order="contract_scope asc, invoice_due_date asc, id asc">
+                <field name="name" string="Cont. Order"/>
+                <field name="contract_scope_id" string="Scope"/>
+                <field name="contract_name" string="CPT Cont. No."/>
+                <field name="customer_group_id" string="Division / Group"/>
+                <field name="project_id" string="Project"/>
+                <field name="period_label" string="Period"/>
+                <field name="period_year" string="Year" optional="hide"/>
+                <field name="invoice_frequency_label" string="Cont. Per" optional="hide"/>
+                <field name="order_date" string="Order date" optional="show"/>
+                <field name="invoice_due_date" string="Order Due date"/>
+                <field name="amount" string="Amount" sum="Total"/>
+                <field name="invoice_status" string="State" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_income_allocation_search_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.income.allocation.search</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <search string="Income Source (L2-CPT Cont. Order)">
+                <field name="name" string="Cont. Order"/>
+                <field name="contract_scope_id" string="Scope"/>
+                <field name="contract_scope" string="Scope Name"/>
+                <field name="contract_name" string="CPT Cont. No."/>
+                <field name="customer_group_id" string="Division / Group"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="project_id" string="Project"/>
+                <field name="order_date" string="Order date"/>
+                <field name="invoice_due_date" string="Order Due date"/>
+                <field name="period_year" string="Year"/>
+                <filter string="Draft" name="draft" domain="[('invoice_status', '=', 'draft')]"/>
+                <filter string="Open" name="open" domain="[('invoice_status', '=', 'open')]"/>
+                <filter string="Paid" name="paid" domain="[('invoice_status', '=', 'paid')]"/>
+                <filter string="Not Cancelled" name="not_cancelled" domain="[('invoice_status', '!=', 'cancelled')]"/>
+                <separator/>
+                <filter string="Last Month" name="income_alloc_est_last_month" domain="[('invoice_due_date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d')), ('invoice_due_date', '&lt;', context_today().strftime('%Y-%m-01'))]"/>
+                <filter string="This Month" name="income_alloc_est_this_month" domain="[('invoice_due_date', '&gt;=', context_today().strftime('%Y-%m-01')), ('invoice_due_date', '&lt;', (context_today() + relativedelta(months=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Next Month" name="income_alloc_est_next_month" domain="[('invoice_due_date', '&gt;=', (context_today() + relativedelta(months=1, day=1)).strftime('%Y-%m-%d')), ('invoice_due_date', '&lt;', (context_today() + relativedelta(months=2, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Est. Date" name="filter_est_date" date="invoice_due_date" default_period="this_year"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_scope" string="Scope" context="{'group_by': 'contract_scope_id'}"/>
+                    <filter name="group_division" string="Division / Group" context="{'group_by': 'customer_group_id'}"/>
+                    <filter name="group_project" string="Project" context="{'group_by': 'project_id'}"/>
+                    <filter name="group_contract" string="CPT Cont. No." context="{'group_by': 'contract_name'}"/>
+                    <filter name="group_period" string="Period" context="{'group_by': 'period_label'}"/>
+                    <filter name="group_period_year" string="Year" context="{'group_by': 'period_year'}"/>
+                    <filter name="group_cont_per" string="Cont. Per" context="{'group_by': 'invoice_frequency_label'}"/>
+                    <filter name="group_est_year" string="Est. Date: Year" context="{'group_by': 'invoice_due_date:year'}"/>
+                    <filter name="group_est_month" string="Est. Date: Month" context="{'group_by': 'invoice_due_date:month'}"/>
+                    <filter name="group_status" string="State" context="{'group_by': 'invoice_status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_cpt_cont_order_action" model="ir.actions.act_window">
+        <field name="name">L2 CPT Cont. Order</field>
+        <field name="res_model">erp.service.contract.line</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="view_id" ref="co_erp_tally.erp_service_cpt_cont_order_register_tree_view"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('co_erp_tally.erp_service_cpt_cont_order_register_tree_view'), 'sequence': 1}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('co_erp_tally.erp_service_cpt_cont_order_form_view'), 'sequence': 2}),
+        ]"/>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_cpt_cont_order_search_view"/>
+        <field name="context">{
+            'create': False,
+            'cpabooks_cpt_cont_order_list': True,
+            'search_default_group_est_year': 1,
+            'search_default_group_est_month': 2,
+        }</field>
+    </record>
+
+    <record id="erp_service_contract_line_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.tree</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="arch" type="xml">
+            <tree decoration-danger="invoice_due_date &lt; context_today() and invoice_status in ('draft', 'open', 'manual')"
+                  default_order="period_year_order asc, invoice_due_date asc, id asc">
+                <field name="period_year_order" invisible="1"/>
+                <field name="contract_name" string="Contract No."/>
+                <field name="customer_group_id" string="Customer Group"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="project_id" string="Project"/>
+                <field name="contract_scope" string="Scope"/>
+                <field name="sequence"/>
+                <field name="name"/>
+                <field name="period_year" string="Year"/>
+                <field name="period_start"/>
+                <field name="period_end"/>
+                <field name="invoice_due_date"/>
+                <field name="esd_payment_date"/>
+                <field name="next_invoice_date"/>
+                <field name="invoice_frequency"/>
+                <field name="amount"/>
+                <field name="invoice_status"/>
+                <field name="invoice_id"/>
+                <field name="remarks"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_form_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.form</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="arch" type="xml">
+            <form string="Cont. Order">
+                <header>
+                    <button name="action_open_cpt_form" type="object" string="Open CPT" class="oe_highlight"/>
+                    <button name="action_open_expense_allocations" type="object" string="Allocate Expense"/>
+                    <button name="action_create_invoice" type="object" string="L6- Create Invoice" attrs="{'invisible': [('invoice_id', '!=', False)]}"/>
+                    <button name="action_view_invoice" type="object" string="View Invoice" attrs="{'invisible': [('invoice_id', '=', False)]}"/>
+                    <button name="action_register_payment" type="object" string="Create Payment" attrs="{'invisible': [('invoice_id', '=', False)]}"/>
+                    <button name="action_cpabooks_cancel_all_archive" type="object" string="Cancel All &amp; Archive" class="btn-danger"/>
+                    <button name="action_cpabooks_cancel_all_delete" type="object" string="Cancel All &amp; Delete" class="btn-danger" confirm="Are you sure you want to cancel and delete this record and all downstream projects, tasks, contracts, and activities?"/>
+                </header>
+                <sheet>
+                    <group col="2">
+                        <group string="Contract">
+                            <field name="contract_id"/>
+                            <field name="contract_name" readonly="1"/>
+                            <field name="customer_group_id" readonly="1"/>
+                            <field name="partner_id" readonly="1"/>
+                            <field name="project_id" readonly="1"/>
+                            <field name="contract_scope_id" string="Scope"
+                                   options="{'no_create_edit': False}"/>
+                        </group>
+                        <group string="Cont. Order">
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="invoice_due_date"/>
+                            <field name="esd_payment_date"/>
+                            <field name="next_invoice_date" readonly="1"/>
+                            <field name="invoice_frequency"/>
+                            <field name="period_start" attrs="{'invisible': [('invoice_frequency', '=', 'one_time')]}"/>
+                            <field name="period_end" attrs="{'invisible': [('invoice_frequency', '=', 'one_time')]}"/>
+                            <field name="amount"/>
+                            <field name="invoice_status"/>
+                        </group>
+                    </group>
+                    <group col="2">
+                        <group string="Invoice">
+                            <field name="invoice_id" readonly="1"/>
+                            <field name="invoice_display_name" readonly="1"/>
+                            <field name="invoice_state" readonly="1"/>
+                            <field name="payment_state" readonly="1"/>
+                        </group>
+                        <group string="Amounts">
+                            <field name="invoice_amount" readonly="1"/>
+                            <field name="payment_amount" readonly="1"/>
+                            <field name="amount_residual" readonly="1"/>
+                            <field name="remarks"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Task Verify" name="cpt_cont_order_task_verify">
+                            <field name="embed_task_id" invisible="1"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_action" model="ir.actions.act_window">
+        <field name="name">CPT Cont. Register</field>
+        <field name="res_model">erp.service.contract</field>
+        <field name="view_mode">kanban,tree,form,pivot,graph</field>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_contract_search_view"/>
+        <field name="context">{'search_default_active_contracts': 1}</field>
+    </record>
+
+    <record id="erp_service_contract_sync_from_tasks_action" model="ir.actions.server">
+        <field name="name">Auto Create Contracts from Tasks</field>
+        <field name="model_id" ref="model_erp_service_contract"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_sync_contracts_from_tasks_global()</field>
+    </record>
+
+    <record id="erp_service_contract_register_sync_open_action" model="ir.actions.server">
+        <field name="name">Contract Register</field>
+        <field name="model_id" ref="model_erp_service_contract"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_contract_register_with_sync()</field>
+    </record>
+
+    <record id="erp_service_active_contract_action" model="ir.actions.act_window">
+        <field name="name">Active CPT</field>
+        <field name="res_model">erp.service.contract</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="domain">[('contract_status', 'in', ('active', 'in_progress', 'on_going'))]</field>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_contract_search_view"/>
+    </record>
+
+    <record id="erp_service_expiring_contract_action" model="ir.actions.act_window">
+        <field name="name">Expiring CPT</field>
+        <field name="res_model">erp.service.contract</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="domain">[('is_expiring_soon', '=', True)]</field>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_contract_search_view"/>
+    </record>
+
+    <record id="erp_service_inactive_contract_action" model="ir.actions.act_window">
+        <field name="name">Inactive CPT</field>
+        <field name="res_model">erp.service.contract</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('contract_status', 'in', ('inactive', 'cancelled'))]</field>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_contract_search_view"/>
+    </record>
+
+    <record id="erp_service_contract_register_action" model="ir.actions.act_window">
+        <field name="name">L1 CPT Cont. Regi (AMC)</field>
+        <field name="res_model">erp.service.contract</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="view_id" ref="co_erp_tally.erp_service_contract_register_tree_view"/>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_contract_search_view"/>
+        <field name="context">{'search_default_group_retainers': 1}</field>
+    </record>
+
+    <record id="erp_service_contract_group_search_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.group.search</field>
+        <field name="model">erp.service.contract.group</field>
+        <field name="arch" type="xml">
+            <search string="CPT Cont. Register - Group">
+                <field name="name"/>
+                <field name="customer_group_id"/>
+                <field name="invoice_partner_id"/>
+                <field name="company_id"/>
+                <filter name="with_contracts" string="With CPT" domain="[('contract_count', '&gt;', 0)]"/>
+                <filter name="with_due" string="With Due" domain="[('total_due_amount', '&gt;', 0)]"/>
+                <filter name="with_uninvoiced" string="Uninvoiced Orders" domain="[('uninvoiced_amount', '&gt;', 0)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_customer_group" string="Customer Group" context="{'group_by': 'customer_group_id'}"/>
+                    <filter name="group_invoice_partner" string="Invoice On" context="{'group_by': 'invoice_partner_id'}"/>
+                    <filter name="group_company" string="Company" context="{'group_by': 'company_id'}"/>
+                    <filter name="group_state" string="State" context="{'group_by': 'state_summary'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_group_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.group.tree</field>
+        <field name="model">erp.service.contract.group</field>
+        <field name="arch" type="xml">
+            <tree string="CPT Cont. Register - Group" default_order="name asc">
+                <field name="name" string="Group Name"/>
+                <field name="invoice_partner_id" string="Invoice On"/>
+                <field name="contract_count" string="CPT"/>
+                <field name="customer_count" string="Customers"/>
+                <field name="contact_count" string="Contacts"/>
+                <field name="project_count" string="Projects"/>
+                <field name="task_count" string="L2-Task"/>
+                <field name="total_contract_amount" string="Cont. Amount"/>
+                <field name="total_paid_amount" string="Paid Amount"/>
+                <field name="total_due_amount" string="Due Amount"/>
+                <field name="uninvoiced_amount" string="Uninvoiced"/>
+                <field name="next_invoice_due" string="Next Invoice Due"/>
+                <field name="state_summary" string="State"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_statement_reset_wizard_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.statement.reset.wizard.form</field>
+        <field name="model">erp.service.contract.statement.reset.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Reset Contractual Statement">
+                <group>
+                    <field name="group_id" invisible="1"/>
+                    <field name="until_date"/>
+                </group>
+                <footer>
+                    <button name="action_apply_reset" type="object" string="Reset Statement" class="oe_highlight"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_group_form_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.group.form</field>
+        <field name="model">erp.service.contract.group</field>
+        <field name="arch" type="xml">
+            <form string="CPT Cont. Register - Group">
+                <header>
+                    <button name="action_create_group_invoice" type="object" string="L6- Create Group Invoice" class="oe_highlight"/>
+                    <button name="action_open_invoices" type="object" string="Open Invoices"/>
+                    <button name="action_reset_contractual_statement" type="object" string="Reset Statement"/>
+                    <button name="action_print_contractual_statement" type="object" string="Full Statement PDF"/>
+                    <button name="action_print_due_statement" type="object" string="Due Statement PDF"/>
+                    <button name="action_export_full_statement_excel" type="object" string="Full Statement Excel"/>
+                    <button name="action_export_due_statement_excel" type="object" string="Due Statement Excel"/>
+                    <button name="action_statement_create_selected_invoices" type="object" string="Create Selected Invoices"/>
+                    <button name="action_statement_register_selected_payments" type="object" string="Register Selected Payments"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_contracts" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="contract_count" string="CPT" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_projects" type="object" class="oe_stat_button" icon="fa-folder-open">
+                            <field name="project_count" string="L1-Project" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="task_count" string="L2-Task" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_billing_lines" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="billing_line_count" string="L4-CPT Cont. Order" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_invoices" type="object" class="oe_stat_button" icon="fa-file-text">
+                            <field name="invoice_count" string="Invoices" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group col="2">
+                        <group string="Group Details">
+                            <field name="customer_group_id" readonly="1"/>
+                            <field name="invoice_partner_id"/>
+                            <field name="company_id" readonly="1"/>
+                            <field name="state_summary" readonly="1"/>
+                            <field name="next_invoice_due" readonly="1"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Amount Details">
+                            <field name="total_contract_amount" readonly="1"/>
+                            <field name="total_yearly_amount" readonly="1"/>
+                            <field name="total_paid_amount" readonly="1"/>
+                            <field name="total_due_amount" readonly="1"/>
+                            <field name="uninvoiced_amount" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Overview" name="cpt_register_overview">
+                            <field name="summary_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Customers">
+                            <field name="customer_ids" widget="many2many_tags" readonly="1"/>
+                            <field name="contact_ids" widget="many2many_tags" readonly="1"/>
+                        </page>
+                        <page string="CPT">
+                            <field name="contract_ids" context="{'default_contract_group_register_id': id}">
+                                <tree create="false">
+                                    <field name="name"/>
+                                    <field name="customer_id"/>
+                                    <field name="client_contact_id"/>
+                                    <field name="primary_project_id"/>
+                                    <field name="contract_scope_id"/>
+                                    <field name="contract_status"/>
+                                    <field name="contract_amount"/>
+                                    <field name="paid_amount"/>
+                                    <field name="due_amount"/>
+                                    <field name="next_invoice_due"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Cont. Orders">
+                            <field name="billing_line_ids" context="{'group_by': 'period_year'}">
+                                <tree create="false">
+                                    <field name="name" string="Contract Order No."/>
+                                    <field name="contract_name" string="Cont. No."/>
+                                    <field name="partner_id" string="Customer"/>
+                                    <field name="project_id" string="Project"/>
+                                    <field name="period_year" string="Year"/>
+                                    <field name="invoice_due_date" string="Invoice Date"/>
+                                    <field name="next_invoice_date" string="Next Invoice"/>
+                                    <field name="invoice_frequency_label" string="Cont. Per"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="invoice_status" string="State"/>
+                                    <field name="invoice_display_name" string="Invoice"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Invoices">
+                            <field name="invoice_ids">
+                                <tree create="false">
+                                    <field name="name"/>
+                                    <field name="invoice_date"/>
+                                    <field name="partner_id"/>
+                                    <field name="amount_total"/>
+                                    <field name="state"/>
+                                    <field name="payment_state"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Contractual Statement">
+                            <div class="o_cpabooks_unified_btn_row mb-2">
+                                <button name="action_print_contractual_statement" type="object" string="Download Full Statement PDF" class="btn-primary btn-sm"/>
+                                <button name="action_print_due_statement" type="object" string="Download Due Statement PDF" class="btn-secondary btn-sm"/>
+                                <button name="action_export_full_statement_excel" type="object" string="Download Full Statement Excel" class="btn-secondary btn-sm"/>
+                                <button name="action_export_due_statement_excel" type="object" string="Download Due Statement Excel" class="btn-secondary btn-sm"/>
+                            </div>
+                            <field name="statement_line_ids">
+                                <tree editable="bottom"
+                                      decoration-muted="not invoice_id"
+                                      decoration-success="due_amount == 0 and invoice_id"
+                                      decoration-warning="due_amount &gt; 0 and invoice_id">
+                                    <field name="invoice_id" invisible="1"/>
+                                    <field name="contract_order_line_id" invisible="1"/>
+                                    <button name="action_delete_line" type="object" string="-" class="btn-link"/>
+                                    <field name="selected"/>
+                                    <field name="sequence" string="Sr."/>
+                                    <field name="contract_no"/>
+                                    <field name="contract_date"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="customer_name"/>
+                                    <field name="scope_name"/>
+                                    <field name="contract_order_ref"/>
+                                    <field name="contract_order_amount" sum="Total"/>
+                                    <field name="work_status"/>
+                                    <field name="aging_days"/>
+                                    <field name="invoice_date"/>
+                                    <field name="invoice_ref"/>
+                                    <field name="invoice_amount" sum="Total"/>
+                                    <field name="payment_amount" sum="Total"/>
+                                    <field name="payment_date"/>
+                                    <field name="payment_ref"/>
+                                    <field name="due_amount" sum="Total"/>
+                                    <field name="remarks"/>
+                                    <button name="action_create_invoice" type="object" string="Make Inv." class="btn-link" attrs="{'invisible': ['|', ('contract_order_line_id', '=', False), ('invoice_id', '!=', False)]}"/>
+                                    <button name="action_register_payment" type="object" string="Pay" class="btn-link" attrs="{'invisible': [('invoice_id', '=', False)]}"/>
+                                    <button name="action_open_contract" type="object" string="Cont." class="btn-link"/>
+                                    <button name="action_open_contract_order" type="object" string="Order" class="btn-link"/>
+                                    <button name="action_open_invoice" type="object" string="Invoice" class="btn-link" attrs="{'invisible': [('invoice_id', '=', False)]}"/>
+                                </tree>
+                            </field>
+                            <separator string="Tasks / CPT / Contract Orders"/>
+                            <field name="task_ids">
+                                <tree create="false"
+                                      decoration-success="service_contract_id and contract_order_ref"
+                                      decoration-warning="service_contract_id and not contract_order_ref">
+                                    <field name="name" string="Task"/>
+                                    <field name="project_id"/>
+                                    <field name="partner_id" string="Customer"/>
+                                    <field name="contract_scope_id" string="Scope"
+                                   options="{'no_create_edit': False}"/>
+                                    <field name="service_amount" sum="Total"/>
+                                    <field name="next_billing_date" string="Date"/>
+                                    <field name="service_contract_id" string="CPT Number"/>
+                                    <field name="contract_order_ref" string="Cont. Order"/>
+                                    <field name="stage_id" string="Status"/>
+                                    <button name="action_cpt_create_contract_step" type="object" string="Generate CPT" class="btn-link"/>
+                                    <button name="action_open_service_contract" type="object" string="Open CPT" class="btn-link" attrs="{'invisible': [('service_contract_id', '=', False)]}"/>
+                                    <button name="action_create_contract_order" type="object" string="Generate Order" class="btn-link"/>
+                                    <button name="action_open_contract_order" type="object" string="Open Order" class="btn-link" attrs="{'invisible': [('contract_order_ref', '=', False)]}"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_group_pivot_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.group.pivot</field>
+        <field name="model">erp.service.contract.group</field>
+        <field name="arch" type="xml">
+            <pivot string="CPT Cont. Register - Group">
+                <field name="customer_group_id" type="row"/>
+                <field name="invoice_partner_id" type="col"/>
+                <field name="contract_count" type="measure"/>
+                <field name="customer_count" type="measure"/>
+                <field name="total_contract_amount" type="measure"/>
+                <field name="total_paid_amount" type="measure"/>
+                <field name="total_due_amount" type="measure"/>
+                <field name="uninvoiced_amount" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_group_graph_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.group.graph</field>
+        <field name="model">erp.service.contract.group</field>
+        <field name="arch" type="xml">
+            <graph string="CPT Cont. Register - Group" type="bar">
+                <field name="customer_group_id"/>
+                <field name="total_contract_amount" type="measure"/>
+                <field name="total_due_amount" type="measure"/>
+                <field name="uninvoiced_amount" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_group_kanban_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.group.kanban</field>
+        <field name="model">erp.service.contract.group</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state_summary" class="o_kanban_small_column o_erp_unified_kanban">
+                <field name="name"/>
+                <field name="customer_group_id"/>
+                <field name="invoice_partner_id"/>
+                <field name="total_contract_amount"/>
+                <field name="total_due_amount"/>
+                <field name="next_invoice_due"/>
+                <field name="contract_count"/>
+                <field name="task_count"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+                            <div class="o_kanban_record_top"><strong><field name="name"/></strong></div>
+                            <div><field name="customer_group_id"/></div>
+                            <div><span>Cont. Amount: </span><field name="total_contract_amount"/></div>
+                            <div><span>Due: </span><field name="total_due_amount"/></div>
+                            <div><span>Next inv.: </span><field name="next_invoice_due"/></div>
+                            <div><span>CPT / Tasks: </span><field name="contract_count"/> / <field name="task_count"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_group_register_action" model="ir.actions.act_window">
+        <field name="name">CPT Cont. Register - Group</field>
+        <field name="res_model">erp.service.contract.group</field>
+        <field name="view_mode">tree,kanban,form,pivot,graph</field>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_contract_group_search_view"/>
+    </record>
+
+    <record id="erp_service_contract_group_register_action_view_tree" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">tree</field>
+        <field name="view_id" ref="co_erp_tally.erp_service_contract_group_tree_view"/>
+        <field name="act_window_id" ref="erp_service_contract_group_register_action"/>
+    </record>
+
+    <record id="erp_service_contract_group_register_action_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="co_erp_tally.erp_service_contract_group_kanban_view"/>
+        <field name="act_window_id" ref="erp_service_contract_group_register_action"/>
+    </record>
+
+    <record id="erp_service_contract_group_register_sync_open_action" model="ir.actions.server">
+        <field name="name">CPT Cont. Register - Group</field>
+        <field name="model_id" ref="model_erp_service_contract_group"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_contract_group_register_with_sync()</field>
+    </record>
+
+    <record id="erp_service_contract_line_search_view" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.search</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="arch" type="xml">
+            <search string="CPT - Unpaid">
+                <field name="contract_name" string="Contract"/>
+                <field name="customer_group_id" string="Customer Group"/>
+                <field name="partner_id" string="Customer"/>
+                <field name="project_id" string="Project"/>
+                <field name="invoice_status" string="Invoice Status"/>
+                <field name="order_date" string="Order date"/>
+                <field name="invoice_due_date" string="Order Due date"/>
+                <field name="esd_payment_date" string="ESD"/>
+                <field name="next_invoice_date" string="Next Invoice"/>
+                <field name="period_start" string="Period Start"/>
+                <field name="period_end" string="Period End"/>
+                <filter string="Draft" name="draft" domain="[('invoice_status', '=', 'draft')]"/>
+                <filter string="Open" name="open" domain="[('invoice_status', '=', 'open')]"/>
+                <filter string="Paid" name="paid" domain="[('invoice_status', '=', 'paid')]"/>
+                <filter string="Cancelled" name="cancelled" domain="[('invoice_status', '=', 'cancelled')]"/>
+                <filter string="Unpaid" name="unpaid_only" domain="[('invoice_status', 'not in', ('paid', 'cancelled'))]"/>
+                <filter string="Overdue" name="overdue" domain="[('invoice_due_date', '&lt;', context_today()), ('invoice_status', 'in', ['draft', 'open'])]"/>
+                <filter string="This Month" name="this_month" domain="[('invoice_due_date', '&gt;=', time.strftime('%Y-%m-01')), ('invoice_due_date', '&lt;', (context_today() + relativedelta(months=1)).strftime('%Y-%m-01'))]"/>
+                <filter string="Next Month" name="next_month" domain="[('invoice_due_date', '&gt;=', (context_today() + relativedelta(months=1)).strftime('%Y-%m-01')), ('invoice_due_date', '&lt;', (context_today() + relativedelta(months=2)).strftime('%Y-%m-01'))]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Customer Group" name="group_customer_group" context="{'group_by': 'customer_group_id'}"/>
+                    <filter string="Customer" name="group_customer" context="{'group_by': 'partner_id'}"/>
+                    <filter string="Project" name="group_project" context="{'group_by': 'project_id'}"/>
+                    <filter string="Contract" name="group_contract" context="{'group_by': 'contract_name'}"/>
+                    <filter string="Year" name="group_period_year" context="{'group_by': 'period_year_order'}"/>
+                    <filter string="Invoice Status" name="group_status" context="{'group_by': 'invoice_status'}"/>
+                    <filter string="Due Month" name="group_due_month" context="{'group_by': 'invoice_due_date:month'}"/>
+                    <filter string="ESD Month" name="group_esd_month" context="{'group_by': 'esd_payment_date:month'}"/>
+                    <filter string="Due Year" name="group_due_year" context="{'group_by': 'invoice_due_date:year'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_action" model="ir.actions.act_window">
+        <field name="name">CPT - Unpaid</field>
+        <field name="res_model">erp.service.contract.line</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_contract_line_search_view"/>
+        <field name="context">{'search_default_unpaid_only': 1, 'search_default_group_period_year': 1, 'search_default_group_due_month': 1}</field>
+    </record>
+
+    <record id="erp_service_contract_summary_action" model="ir.actions.act_window">
+        <field name="name">CPT Summary</field>
+        <field name="res_model">erp.service.contract</field>
+        <field name="view_mode">pivot,graph,tree</field>
+    </record>
+
+    <record id="erp_service_billing_schedule_report_action" model="ir.actions.act_window">
+        <field name="name">Billing Schedule</field>
+        <field name="res_model">erp.service.contract.line</field>
+        <field name="view_mode">pivot,graph,tree</field>
+    </record>
+
+    <record id="erp_service_renewal_report_action" model="ir.actions.act_window">
+        <field name="name">Renewal / Expiry Report</field>
+        <field name="res_model">erp.service.contract</field>
+        <field name="view_mode">tree,pivot,graph</field>
+        <field name="domain">[('contract_expiry_date', '!=', False)]</field>
+    </record>
+
+    <record id="erp_service_activity_summary_action" model="ir.actions.act_window">
+        <field name="name">Activity Summary</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">tree,pivot,graph,form</field>
+        <field name="domain">[('service_contract_id', '!=', False)]</field>
+    </record>
+
+    <record id="erp_service_projects_action" model="ir.actions.act_window">
+        <field name="name">Active Projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="view_id" ref="co_erp_tally.erp_service_project_tree_view"/>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_project_search_view"/>
+        <field name="domain">[('active', '=', True)]</field>
+        <field name="context">{'group_by': 'erp_service_project_category_id'}</field>
+    </record>
+
+    <record id="erp_service_closed_projects_action" model="ir.actions.act_window">
+        <field name="name">Closed Projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_project_search_view"/>
+        <field name="domain">['|', ('project_state_id.name', 'ilike', 'closed'), ('project_state_id.name', 'ilike', 'done')]</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="erp_service_inactive_projects_action" model="ir.actions.act_window">
+        <field name="name">Inactive Projects</field>
+        <field name="res_model">project.project</field>
+        <field name="view_mode">tree,form,kanban</field>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_project_search_view"/>
+        <field name="domain">[('active', '=', False)]</field>
+        <field name="context">{'active_test': False}</field>
+    </record>
+
+    <record id="erp_service_tasks_action" model="ir.actions.act_window">
+        <field name="name">Tasks</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">kanban,tree,form,pivot,graph</field>
+        <field name="domain">[('service_contract_id', '!=', False)]</field>
+    </record>
+
+    <record id="erp_service_profile_contract_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.profile.contract.tree</field>
+        <field name="model">erp.service.profile.contract</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="profile_id"/>
+                <field name="project_ids" widget="many2many_tags" string="Projects"/>
+                <field name="scope_id"/>
+                <field name="customer_id"/>
+                <field name="project_count"/>
+                <field name="task_count"/>
+                <field name="amount_total"/>
+                <field name="paid_amount"/>
+                <field name="due_amount"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_profile_contract_form_view" model="ir.ui.view">
+        <field name="name">erp.service.profile.contract.form</field>
+        <field name="model">erp.service.profile.contract</field>
+        <field name="arch" type="xml">
+            <form string="Contract">
+                <sheet>
+                    <field name="company_id" invisible="1"/>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_projects" type="object" class="oe_stat_button" icon="fa-folder-open">
+                            <field name="project_count" string="L1-Project" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="task_count" string="L2-Task" widget="statinfo"/>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group col="2">
+                        <group string="Contract">
+                            <field name="profile_id"/>
+                            <field name="scope_id" string="Scope Group" options="{'no_create_edit': False}"/>
+                            <field name="customer_id"/>
+                            <field name="crm_lead_id"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Contract Totals">
+                            <field name="amount_total" readonly="1"/>
+                            <field name="yearly_amount" readonly="1"/>
+                            <field name="paid_amount" readonly="1"/>
+                            <field name="due_amount" readonly="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Projects">
+                            <group col="2">
+                                <field name="project_link_ids" widget="many2many_tags" domain="[('service_contract_id', '=', profile_id)]" options="{'no_create_edit': False}"/>
+                                <field name="project_count" readonly="1"/>
+                            </group>
+                            <field name="project_ids" context="{'default_service_contract_id': profile_id, 'default_service_profile_contract_id': id, 'default_partner_id': customer_id}">
+                                <tree editable="bottom">
+                                    <field name="name"/>
+                                    <field name="company_id" invisible="1"/>
+                                    <field name="currency_id" invisible="1"/>
+                                    <field name="partner_id"/>
+                                    <field name="crm_lead_id"/>
+                                    <field name="service_location_id"/>
+                                    <field name="service_amount" string="Cont. Amount" force_save="1"/>
+                                    <field name="service_yearly_amount" readonly="1"/>
+                                    <field name="service_amount_paid" readonly="1"/>
+                                    <field name="service_amount_due" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="L2-Task">
+                            <field name="all_task_ids" readonly="1">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="project_id"/>
+                                    <field name="contract_scope_id"/>
+                                    <field name="service_amount" string="Cont. Amount"/>
+                                    <field name="service_yearly_amount"/>
+                                    <field name="service_amount_paid"/>
+                                    <field name="service_amount_due"/>
+                                    <field name="next_service_due"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_profile_contract_action" model="ir.actions.act_window">
+        <field name="name">Contracts</field>
+        <field name="res_model">erp.service.profile.contract</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+    </record>
+</odoo>

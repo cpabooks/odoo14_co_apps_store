@@ -1,0 +1,751 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_erp_forecast_search" model="ir.ui.view">
+        <field name="name">erp.forecast.search</field>
+        <field name="model">erp.forecast</field>
+        <field name="arch" type="xml">
+            <search string="Forecast">
+                <field name="name"/>
+                <field name="company_id"/>
+                <field name="period_from"/>
+                <field name="period_to"/>
+                <filter string="This Company" name="this_company" domain="[('company_id', '=', company_id)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Company" name="group_company" context="{'group_by': 'company_id'}"/>
+                    <filter string="Period From" name="group_period_from" context="{'group_by': 'period_from'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_payment_plan_search" model="ir.ui.view">
+        <field name="name">erp.document.payment.plan.line.forecast.search</field>
+        <field name="model">erp.document.payment.plan.line</field>
+        <field name="arch" type="xml">
+            <search string="Payment Plan">
+                <field name="task_name"/>
+                <field name="esd_payment_date"/>
+                <field name="notes"/>
+                <filter name="group_receive_bucket" string="Receive By"
+                        context="{'group_by': 'receive_bucket'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_payment_plan_tree" model="ir.ui.view">
+        <field name="name">erp.document.payment.plan.line.forecast.tree</field>
+        <field name="model">erp.document.payment.plan.line</field>
+        <field name="arch" type="xml">
+            <tree string="Payment Plan" editable="bottom" create="false"
+                  class="o_erp_forecast_payment_plan_tree"
+                  default_order="esd_payment_date, id">
+                <field name="receive_bucket" invisible="1"/>
+                <field name="esd_payment_date" string="ESD Date"/>
+                <field name="project_task_id" string="Task Name" readonly="1" widget="many2one"
+                       options="{'no_create': True, 'no_create_edit': True, 'no_open': False}"
+                       class="o_erp_forecast_plan_task_name"/>
+                <field name="task_name" invisible="1"/>
+                <field name="esd_amount" string="Amount" sum="Total"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_payment_plan_board_form" model="ir.ui.view">
+        <field name="name">erp.forecast.payment.plan.board.form</field>
+        <field name="model">erp.forecast</field>
+        <field name="priority">200</field>
+        <field name="arch" type="xml">
+            <form string="Payment Plan" create="false" edit="false" class="o_erp_forecast_plan_board_form">
+                <sheet>
+                    <field name="name" invisible="1"/>
+                    <field name="payment_plan_board_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_erp_forecast_payment_plan_board" model="ir.actions.act_window">
+        <field name="name">Payment Plan</field>
+        <field name="res_model">erp.forecast</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_erp_forecast_payment_plan_board_form"/>
+        <field name="target">current</field>
+        <field name="context">{'form_view_ref': 'co_erp_tally.view_erp_forecast_payment_plan_board_form'}</field>
+    </record>
+
+    <record id="view_erp_forecast_tree" model="ir.ui.view">
+        <field name="name">erp.forecast.tree</field>
+        <field name="model">erp.forecast</field>
+        <field name="arch" type="xml">
+            <tree class="o_erp_forecast_tree">
+                <field name="name"/>
+                <field name="period_from"/>
+                <field name="period_to"/>
+                <field name="company_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_line_search" model="ir.ui.view">
+        <field name="name">erp.forecast.line.search</field>
+        <field name="model">erp.forecast.line</field>
+        <field name="arch" type="xml">
+            <search string="Income">
+                <field name="task_id" string="Search"
+                       filter_domain="['|','|','|',('task_id','ilike',self),('task_id.name','ilike',self),('partner_id','ilike',self),('invoice_frequency','ilike',self)]"/>
+                <field name="partner_id"/>
+                <field name="invoice_frequency"/>
+                <filter name="filter_monthly" string="Monthly" domain="[('invoice_frequency','=','monthly')]"/>
+                <filter name="filter_quarterly" string="Quarterly" domain="[('invoice_frequency','in',('quarterly','quarterly_4m'))]"/>
+                <filter name="filter_yearly" string="Yearly" domain="[('invoice_frequency','=','yearly')]"/>
+                <group expand="1" string="Group By">
+                    <filter name="group_invoice_frequency" string="Inv. Frequency"
+                            context="{'group_by': 'invoice_frequency'}"/>
+                    <filter name="group_status" string="Status" context="{'group_by': 'task_status'}"/>
+                    <filter name="group_partner" string="Partner" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_task" string="Task" context="{'group_by': 'task_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_line_tree_3" model="ir.ui.view">
+        <field name="name">erp.forecast.line.tree.3</field>
+        <field name="model">erp.forecast.line</field>
+        <field name="arch" type="xml">
+            <tree string="Income" create="false" default_order="invoice_frequency,sequence">
+                <field name="id" invisible="1"/>
+                <field name="sequence" invisible="1"/>
+                <field name="task_id"/>
+                <field name="assigned_user_id" invisible="1"/>
+                <field name="avl_time_monthly" string="Avl Time"/>
+                <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                <field name="contract_amount" sum="Total"/>
+                <field name="partner_id"/>
+                <field name="amount_jul" string="JUL" sum="Total"/>
+                <field name="amount_aug" string="AUG" sum="Total"/>
+                <field name="amount_sep" string="SEP" sum="Total"/>
+                <field name="amount_span_total" string="Total" sum="Total"/>
+                <field name="invoice_frequency" optional="hide"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_line_tree_6" model="ir.ui.view">
+        <field name="name">erp.forecast.line.tree.6</field>
+        <field name="model">erp.forecast.line</field>
+        <field name="arch" type="xml">
+            <tree string="Income" create="false" default_order="invoice_frequency,sequence">
+                <field name="id" invisible="1"/>
+                <field name="sequence" invisible="1"/>
+                <field name="task_id"/>
+                <field name="assigned_user_id" invisible="1"/>
+                <field name="avl_time_monthly" string="Avl Time"/>
+                <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                <field name="contract_amount" sum="Total"/>
+                <field name="partner_id"/>
+                <field name="amount_jul" string="JUL" sum="Total"/>
+                <field name="amount_aug" string="AUG" sum="Total"/>
+                <field name="amount_sep" string="SEP" sum="Total"/>
+                <field name="amount_oct" string="OCT" sum="Total"/>
+                <field name="amount_nov" string="NOV" sum="Total"/>
+                <field name="amount_dec" string="DEC" sum="Total"/>
+                <field name="amount_span_total" string="Total" sum="Total"/>
+                <field name="invoice_frequency" optional="hide"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_line_tree_12" model="ir.ui.view">
+        <field name="name">erp.forecast.line.tree.12</field>
+        <field name="model">erp.forecast.line</field>
+        <field name="arch" type="xml">
+            <tree string="Income" create="false" default_order="invoice_frequency,sequence">
+                <field name="id" invisible="1"/>
+                <field name="sequence" invisible="1"/>
+                <field name="task_id"/>
+                <field name="assigned_user_id" invisible="1"/>
+                <field name="avl_time_monthly" string="Avl Time"/>
+                <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                <field name="contract_amount" sum="Total"/>
+                <field name="partner_id"/>
+                <field name="amount_jul" string="JUL" sum="Total"/>
+                <field name="amount_aug" string="AUG" sum="Total"/>
+                <field name="amount_sep" string="SEP" sum="Total"/>
+                <field name="amount_oct" string="OCT" sum="Total"/>
+                <field name="amount_nov" string="NOV" sum="Total"/>
+                <field name="amount_dec" string="DEC" sum="Total"/>
+                <field name="amount_jan" string="JAN" sum="Total"/>
+                <field name="amount_feb" string="FEB" sum="Total"/>
+                <field name="amount_mar" string="MAR" sum="Total"/>
+                <field name="amount_apr" string="APR" sum="Total"/>
+                <field name="amount_may" string="MAY" sum="Total"/>
+                <field name="amount_jun" string="JUN" sum="Total"/>
+                <field name="amount_span_total" string="Total" sum="Total"/>
+                <field name="invoice_frequency" optional="hide"/>
+                <field name="currency_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_line_form" model="ir.ui.view">
+        <field name="name">erp.forecast.line.form</field>
+        <field name="model">erp.forecast.line</field>
+        <field name="arch" type="xml">
+            <form string="Forecast Line">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="task_id" attrs="{'invisible': [('line_side', '=', 'expense')]}"/>
+                            <field name="spt_id" attrs="{'invisible': [('line_side', '!=', 'expense')]}"/>
+                            <field name="partner_id"/>
+                            <field name="invoice_frequency"/>
+                            <field name="task_status"/>
+                            <field name="contract_amount"/>
+                            <field name="forecast_id"/>
+                            <field name="line_sr"/>
+                        </group>
+                        <group>
+                            <field name="line_side"/>
+                            <field name="currency_id"/>
+                            <field name="amount_paid"/>
+                            <field name="amount_current"/>
+                            <field name="amount_due"/>
+                            <field name="alloc_partner_id"/>
+                            <field name="amount_allocated"/>
+                        </group>
+                    </group>
+                    <group string="Months">
+                        <group>
+                            <field name="amount_jul"/>
+                            <field name="amount_sep"/>
+                            <field name="amount_nov"/>
+                            <field name="amount_jan"/>
+                            <field name="amount_mar"/>
+                            <field name="amount_may"/>
+                        </group>
+                        <group>
+                            <field name="amount_aug"/>
+                            <field name="amount_oct"/>
+                            <field name="amount_dec"/>
+                            <field name="amount_feb"/>
+                            <field name="amount_apr"/>
+                            <field name="amount_jun"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_project_task_form_forecast_page" model="ir.ui.view">
+        <field name="name">project.task.form.forecast.page</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="co_erp_tally.view_project_task_form_cpabooks_unified_shell"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='cpabooks_task_payment_plan_page']" position="after">
+                <!-- Forecast stays on CPT / Forecast app — not on Task form -->
+                <page string="Forecast" name="cpabooks_task_forecast_page" invisible="1">
+                    <field name="erp_forecast_year_matrix_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                    <field name="erp_forecast_line_ids" invisible="1"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_erp_forecast_form" model="ir.ui.view">
+        <field name="name">erp.forecast.form</field>
+        <field name="model">erp.forecast</field>
+        <field name="arch" type="xml">
+            <form string="Forecast" class="cpa_erp_forecast_form">
+                <sheet>
+                    <div class="cpa_forecast_topbar">
+                        <div class="cpa_forecast_header_fields">
+                            <label for="name" string="Name"/>
+                            <field name="name" nolabel="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <label for="period_from" string="From"/>
+                            <field name="period_from" readonly="1" nolabel="1"/>
+                            <label for="period_to" string="To"/>
+                            <field name="period_to" readonly="1" nolabel="1"/>
+                            <field name="month_span" invisible="1"/>
+                            <field name="dues_month_key" invisible="1"/>
+                            <field name="dues_month_label" invisible="1"/>
+                            <field name="frequency_view_mode" invisible="1"/>
+                            <field name="income_group_folded" invisible="1"/>
+                            <field name="income_hide_zero" invisible="1"/>
+                            <field name="income_table_mode" invisible="1"/>
+                            <field name="income_show_inactive_tasks" invisible="1"/>
+                            <field name="income_show_inactive_projects" invisible="1"/>
+                            <field name="income_show_excluded_projects" invisible="1"/>
+                            <field name="income_excluded_project_ids" invisible="1"/>
+                            <field name="expense_show_excluded_projects" invisible="1"/>
+                            <field name="expense_excluded_project_ids" invisible="1"/>
+                            <field name="forecast_active_tab" invisible="1"/>
+                            <field name="alloc_income_partner_ids" invisible="1"/>
+                            <field name="alloc_expense_partner_ids" invisible="1"/>
+                        </div>
+                        <div class="cpa_forecast_income_toolbar">
+                            <button name="action_load_cpt" type="object" string="Load CPT/Task" class="oe_highlight"
+                                    title="Update Income / CPT: add new CPT and extra tasks; refresh amounts. Does not wipe the table."/>
+                            <button name="action_load_spt" type="object" string="Load SPT" class="oe_highlight"
+                                    title="Load L1 SPT Register (Fixed Exp) into the Expenses tab. No task link."/>
+                            <button name="action_load_task" type="object" string="Load Task" class="oe_highlight"
+                                    title="Independent Income / Task view: all tasks grouped by frequency."/>
+                            <div class="btn-group cpa_forecast_action_menu" role="group">
+                                <span class="btn btn-secondary cpa_forecast_action_toggle">Action</span>
+                                <div class="dropdown-menu cpa_forecast_action_dropdown">
+                                    <span class="dropdown-item" data-method="action_forecast_delete">Delete</span>
+                                    <span class="dropdown-item" data-method="action_forecast_archive">Archive</span>
+                                    <span class="dropdown-item" data-method="action_forecast_cancel">Cancel</span>
+                                    <span class="dropdown-item" data-method="action_forecast_remove">Remove</span>
+                                    <span class="dropdown-item" data-method="action_forecast_set_active">Active</span>
+                                    <span class="dropdown-item" data-method="action_forecast_set_inactive">Inactive</span>
+                                    <span class="dropdown-item" data-method="action_toggle_show_inactive_tasks">Show inactive tasks</span>
+                                    <span class="dropdown-item" data-method="action_toggle_show_inactive_projects">Show inactive projects</span>
+                                    <span class="dropdown-item" data-method="action_forecast_exclude_project">Exclude project</span>
+                                    <span class="dropdown-item" data-method="action_toggle_show_excluded_projects">Show excluded projects</span>
+                                </div>
+                            </div>
+                            <button name="action_toggle_frequency_view" type="object" string="Frequency"
+                                    attrs="{'invisible': [('frequency_view_mode', '=', 'frequency')]}"/>
+                            <button name="action_toggle_frequency_view" type="object" string="Frequency"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': [('frequency_view_mode', '!=', 'frequency')]}"/>
+                            <button name="action_toggle_status_view" type="object" string="Status"
+                                    attrs="{'invisible': [('frequency_view_mode', '=', 'status')]}"/>
+                            <button name="action_toggle_status_view" type="object" string="Status"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': [('frequency_view_mode', '!=', 'status')]}"/>
+                            <button name="action_toggle_in_progress_view" type="object" string="In Progress"
+                                    attrs="{'invisible': [('frequency_view_mode', '=', 'in_progress')]}"/>
+                            <button name="action_toggle_in_progress_view" type="object" string="In Progress"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': [('frequency_view_mode', '!=', 'in_progress')]}"/>
+                            <button name="action_toggle_project_view" type="object" string="Projects"
+                                    attrs="{'invisible': [('frequency_view_mode', '=', 'project')]}"/>
+                            <button name="action_toggle_project_view" type="object" string="Projects"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': [('frequency_view_mode', '!=', 'project')]}"/>
+                            <button name="action_span_3" type="object" string="3m"/>
+                            <button name="action_span_6" type="object" string="6m"/>
+                            <button name="action_span_12" type="object" string="12m"/>
+                            <button name="action_span_dues" type="object" string="Dues"
+                                    attrs="{'invisible': [('month_span', '=', 'dues')]}"/>
+                            <button name="action_span_dues" type="object" string="Dues"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': [('month_span', '!=', 'dues')]}"/>
+                            <button name="action_span_income_alloc" type="object" string="Income Allocations"
+                                    attrs="{'invisible': [('month_span', '=', 'income_alloc')]}"/>
+                            <button name="action_span_income_alloc" type="object" string="Income Allocations"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': [('month_span', '!=', 'income_alloc')]}"/>
+                            <button name="action_span_expense_alloc" type="object" string="Exp Allocations"
+                                    attrs="{'invisible': [('month_span', '=', 'expense_alloc')]}"/>
+                            <button name="action_span_expense_alloc" type="object" string="Exp Allocations"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': [('month_span', '!=', 'expense_alloc')]}"/>
+                            <button name="action_toggle_hide_zero" type="object" string="Zero"
+                                    attrs="{'invisible': [('income_hide_zero', '=', True)]}"/>
+                            <button name="action_toggle_hide_zero" type="object" string="No Zero"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': [('income_hide_zero', '=', False)]}"/>
+                            <button name="action_download_excel" type="object" string="Download"/>
+                            <button name="action_toggle_income_fold" type="object" string="Fold"
+                                    attrs="{'invisible': ['|', ('frequency_view_mode', '=', 'none'), ('income_group_folded', '=', True)]}"/>
+                            <button name="action_toggle_income_fold" type="object" string="Unfold"
+                                    class="oe_highlight"
+                                    attrs="{'invisible': ['|', ('frequency_view_mode', '=', 'none'), ('income_group_folded', '=', False)]}"/>
+                        </div>
+                    </div>
+                    <notebook>
+                        <page string="Income" name="forecast_income_page">
+                            <div class="cpa_forecast_tab_toolbar">
+                                <field name="income_table_mode" invisible="1"/>
+                                <strong><field name="income_tab_label" readonly="1" nolabel="1"/></strong>
+                                <button name="action_toggle_scope_view" type="object" string="Scope"
+                                        attrs="{'invisible': [('frequency_view_mode', '=', 'scope')]}"/>
+                                <button name="action_toggle_scope_view" type="object" string="Scope"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': [('frequency_view_mode', '!=', 'scope')]}"/>
+                                <button name="action_toggle_client_view" type="object" string="Clients"
+                                        attrs="{'invisible': [('frequency_view_mode', '=', 'client')]}"/>
+                                <button name="action_toggle_client_view" type="object" string="Clients"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': [('frequency_view_mode', '!=', 'client')]}"/>
+                                <button name="action_load_alloc_partner" type="object" string="Load Partner Name"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': ['&amp;', ('month_span', '!=', 'income_alloc'), ('month_span', '!=', 'expense_alloc')]}"/>
+                            </div>
+                            <field name="income_line_ids_3"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'income'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'income'}"
+                                   attrs="{'invisible': [('month_span', '!=', '3')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="Task Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Customer Partner"/>
+                                    <field name="amount_jul" string="JUL" sum="Total"/>
+                                    <field name="amount_aug" string="AUG" sum="Total"/>
+                                    <field name="amount_sep" string="SEP" sum="Total"/>
+                                    <field name="amount_span_total" string="Total" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                            <field name="income_line_ids_6"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'income'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'income'}"
+                                   attrs="{'invisible': [('month_span', '!=', '6')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="Task Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Customer Partner"/>
+                                    <field name="amount_jul" string="JUL" sum="Total"/>
+                                    <field name="amount_aug" string="AUG" sum="Total"/>
+                                    <field name="amount_sep" string="SEP" sum="Total"/>
+                                    <field name="amount_oct" string="OCT" sum="Total"/>
+                                    <field name="amount_nov" string="NOV" sum="Total"/>
+                                    <field name="amount_dec" string="DEC" sum="Total"/>
+                                    <field name="amount_span_total" string="Total" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                            <field name="income_line_ids_12"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'income'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'income'}"
+                                   attrs="{'invisible': [('month_span', '!=', '12')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="Task Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Customer Partner"/>
+                                    <field name="amount_jul" string="JUL" sum="Total"/>
+                                    <field name="amount_aug" string="AUG" sum="Total"/>
+                                    <field name="amount_sep" string="SEP" sum="Total"/>
+                                    <field name="amount_oct" string="OCT" sum="Total"/>
+                                    <field name="amount_nov" string="NOV" sum="Total"/>
+                                    <field name="amount_dec" string="DEC" sum="Total"/>
+                                    <field name="amount_jan" string="JAN" sum="Total"/>
+                                    <field name="amount_feb" string="FEB" sum="Total"/>
+                                    <field name="amount_mar" string="MAR" sum="Total"/>
+                                    <field name="amount_apr" string="APR" sum="Total"/>
+                                    <field name="amount_may" string="MAY" sum="Total"/>
+                                    <field name="amount_jun" string="JUN" sum="Total"/>
+                                    <field name="amount_paid" sum="Total"/>
+                                    <field name="amount_span_total" string="Total" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                            <field name="income_line_ids_dues"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'income'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'income'}"
+                                   attrs="{'invisible': [('month_span', '!=', 'dues')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="Task Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Customer Partner"/>
+                                    <field name="amount_current" readonly="1" sum="Total"/>
+                                    <field name="amount_paid" sum="Total"/>
+                                    <field name="amount_due" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                            <field name="income_line_ids_alloc"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'income'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'income', 'forecast_alloc_id': id, 'forecast_alloc_from': 'expense'}"
+                                   attrs="{'invisible': ['&amp;', ('month_span', '!=', 'income_alloc'), ('month_span', '!=', 'expense_alloc')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_side" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="Task Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Customer Partner"/>
+                                    <field name="amount_current" readonly="1" sum="Total"/>
+                                    <field name="alloc_partner_id" invisible="1"/>
+                                    <field name="alloc_partner_label" string="Allocated from Vendors" readonly="1"/>
+                                    <field name="amount_allocated" sum="Total"/>
+                                    <field name="amount_due" string="Balance Pending" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Expenses" name="forecast_expense_page">
+                            <div class="cpa_forecast_tab_toolbar">
+                                <button name="action_toggle_expense_type_view" type="object" string="Expenses Type"
+                                        attrs="{'invisible': [('frequency_view_mode', '=', 'expense_type')]}"/>
+                                <button name="action_toggle_expense_type_view" type="object" string="Expenses Type"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': [('frequency_view_mode', '!=', 'expense_type')]}"/>
+                                <button name="action_toggle_client_view" type="object" string="Vendors"
+                                        attrs="{'invisible': [('frequency_view_mode', '=', 'client')]}"/>
+                                <button name="action_toggle_client_view" type="object" string="Vendors"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': [('frequency_view_mode', '!=', 'client')]}"/>
+                                <button name="action_load_alloc_partner" type="object" string="Load Partner Name"
+                                        class="oe_highlight"
+                                        attrs="{'invisible': ['&amp;', ('month_span', '!=', 'income_alloc'), ('month_span', '!=', 'expense_alloc')]}"/>
+                            </div>
+                            <field name="expense_line_ids_3"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'expense'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'expense'}"
+                                   attrs="{'invisible': [('month_span', '!=', '3')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_side" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="spt_id" invisible="1"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="SPT Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Vendor Partner"/>
+                                    <field name="amount_jul" string="JUL" sum="Total"/>
+                                    <field name="amount_aug" string="AUG" sum="Total"/>
+                                    <field name="amount_sep" string="SEP" sum="Total"/>
+                                    <field name="amount_span_total" string="Total" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                            <field name="expense_line_ids_6"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'expense'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'expense'}"
+                                   attrs="{'invisible': [('month_span', '!=', '6')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_side" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="spt_id" invisible="1"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="SPT Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Vendor Partner"/>
+                                    <field name="amount_jul" string="JUL" sum="Total"/>
+                                    <field name="amount_aug" string="AUG" sum="Total"/>
+                                    <field name="amount_sep" string="SEP" sum="Total"/>
+                                    <field name="amount_oct" string="OCT" sum="Total"/>
+                                    <field name="amount_nov" string="NOV" sum="Total"/>
+                                    <field name="amount_dec" string="DEC" sum="Total"/>
+                                    <field name="amount_span_total" string="Total" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                            <field name="expense_line_ids_12"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'expense'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'expense'}"
+                                   attrs="{'invisible': [('month_span', '!=', '12')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_side" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="spt_id" invisible="1"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="SPT Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Vendor Partner"/>
+                                    <field name="amount_jul" string="JUL" sum="Total"/>
+                                    <field name="amount_aug" string="AUG" sum="Total"/>
+                                    <field name="amount_sep" string="SEP" sum="Total"/>
+                                    <field name="amount_oct" string="OCT" sum="Total"/>
+                                    <field name="amount_nov" string="NOV" sum="Total"/>
+                                    <field name="amount_dec" string="DEC" sum="Total"/>
+                                    <field name="amount_jan" string="JAN" sum="Total"/>
+                                    <field name="amount_feb" string="FEB" sum="Total"/>
+                                    <field name="amount_mar" string="MAR" sum="Total"/>
+                                    <field name="amount_apr" string="APR" sum="Total"/>
+                                    <field name="amount_may" string="MAY" sum="Total"/>
+                                    <field name="amount_jun" string="JUN" sum="Total"/>
+                                    <field name="amount_paid" sum="Total"/>
+                                    <field name="amount_span_total" string="Total" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                            <field name="expense_line_ids_dues"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'expense'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'expense'}"
+                                   attrs="{'invisible': [('month_span', '!=', 'dues')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_side" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="spt_id" invisible="1"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="SPT Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Vendor Partner"/>
+                                    <field name="amount_current" readonly="1" sum="Total"/>
+                                    <field name="amount_paid" sum="Total"/>
+                                    <field name="amount_due" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                            <field name="expense_line_ids_alloc"
+                                   widget="forecast_income_one2many"
+                                   domain="[('line_side', '=', 'expense'), ('line_visible', '=', True)]"
+                                   context="{'default_line_side': 'expense', 'forecast_alloc_id': id, 'forecast_alloc_from': 'income'}"
+                                   attrs="{'invisible': ['&amp;', ('month_span', '!=', 'income_alloc'), ('month_span', '!=', 'expense_alloc')]}">
+                                <tree editable="bottom" default_order="sequence" class="cpa_forecast_income_tree" limit="5000">
+                                    <field name="id" invisible="1"/>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_side" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="section_name" invisible="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="line_sr" string="Sr." readonly="1"/>
+                                    <field name="line_selected"/>
+                                    <field name="spt_id" invisible="1"/>
+                                    <field name="task_id" invisible="1"/>
+                                    <field name="line_label" string="SPT Name" readonly="1"/>
+                                    <field name="invoice_frequency"/>
+                                    <field name="task_status" invisible="1"/>
+                                    <field name="assigned_user_id" invisible="1"/>
+                                    <field name="avl_time_monthly" string="Avl Time"/>
+                                    <field name="est_hours_freq" string="Est Hrs (Freq)" sum="Total"/>
+                                    <field name="contract_amount" sum="Total"/>
+                                    <field name="partner_id" string="Vendor Partner"/>
+                                    <field name="amount_current" readonly="1" sum="Total"/>
+                                    <field name="alloc_partner_id" invisible="1"/>
+                                    <field name="alloc_partner_label" string="Allocated from Customer" readonly="1"/>
+                                    <field name="amount_allocated" sum="Total"/>
+                                    <field name="amount_due" string="Balance Pending" readonly="1" sum="Total"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_erp_forecast" model="ir.actions.act_window">
+        <field name="name">Forecast</field>
+        <field name="res_model">erp.forecast</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="erp_service_forecast_root_menu"
+              name="Forecast"
+              parent="erp_service_root_menu"
+              sequence="10"/>
+    <menuitem id="erp_service_forecast_menu"
+              name="Forecast"
+              parent="erp_service_forecast_root_menu"
+              action="action_erp_forecast"
+              sequence="1"/>
+    <record id="action_erp_forecast_payment_plan_menu" model="ir.actions.server">
+        <field name="name">Payment</field>
+        <field name="model_id" ref="model_erp_forecast"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_company_payment_plan()</field>
+    </record>
+    <menuitem id="erp_service_payment_plan_menu"
+              name="Payment"
+              parent="erp_service_forecast_root_menu"
+              action="action_erp_forecast_payment_plan_menu"
+              sequence="2"
+              active="False"/>
+</odoo>

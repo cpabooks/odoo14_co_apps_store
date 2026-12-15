@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_monthly_master_create_crm_action" model="ir.actions.act_window">
+        <field name="name">L1 Create CRM</field>
+        <field name="res_model">crm.lead</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="view_id" ref="crm.crm_lead_view_form"/>
+        <field name="context">{
+            'default_type': 'opportunity',
+            'default_user_id': uid,
+            'form_view_initial_mode': 'edit',
+        }</field>
+    </record>
+
+    <record id="erp_service_monthly_master_create_activity_action" model="ir.actions.act_window">
+        <field name="name">L5 Create Activity</field>
+        <field name="res_model">mail.activity</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="view_id" ref="co_erp_tally.mail_activity_view_form"/>
+        <field name="context">{'default_user_id': uid, 'form_view_initial_mode': 'edit'}</field>
+    </record>
+
+    <record id="erp_service_monthly_master_create_task_action" model="ir.actions.act_window">
+        <field name="name">L2 Create Task</field>
+        <field name="res_model">project.task</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="view_id" ref="project.view_task_form2"/>
+        <field name="context">{
+            'form_view_initial_mode': 'edit',
+            'skip_registration_documents': True,
+        }</field>
+    </record>
+
+    <record id="erp_service_monthly_master_create_cont_order_action" model="ir.actions.act_window">
+        <field name="name">L4 Create Cont. Order</field>
+        <field name="res_model">erp.service.contract.line</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'form_view_initial_mode': 'edit'}</field>
+    </record>
+
+    <record id="erp_service_monthly_master_create_invoice_action" model="ir.actions.act_window">
+        <field name="name">Create Invoice</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_move_type': 'out_invoice', 'form_view_initial_mode': 'edit'}</field>
+    </record>
+
+    <record id="erp_service_monthly_master_create_bill_action" model="ir.actions.act_window">
+        <field name="name">Create Bill</field>
+        <field name="res_model">account.move</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{'default_move_type': 'in_invoice', 'form_view_initial_mode': 'edit'}</field>
+    </record>
+
+    <record id="erp_service_monthly_master_form_view" model="ir.ui.view">
+        <field name="name">erp.service.monthly.master.wizard.form</field>
+        <field name="model">erp.service.monthly.master.wizard</field>
+        <field name="arch" type="xml">
+            <form string="L1 Monthly Master Table" create="false" edit="true">
+                <header>
+                    <button name="action_apply" type="object" string="Apply" class="oe_highlight"/>
+                    <button name="action_reset_period" type="object" string="Reset Period"/>
+                    <button name="action_fold_lines" type="object" string="Lines Fold"
+                            attrs="{'invisible': [('lines_folded', '=', True), ('lines_unfolded_full', '=', False)]}"/>
+                    <button name="action_unfold_lines" type="object" string="Lines Unfold"
+                            attrs="{'invisible': ['|', ('lines_folded', '=', False), ('lines_unfolded_full', '=', True)]}"/>
+                    <button name="action_unfold_full_lines" type="object" string="Unfold Full"
+                            attrs="{'invisible': [('lines_unfolded_full', '=', True)]}"/>
+                    <button name="action_clear_section_focus" type="object" string="All L Sections"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('focus_section_id', '=', False)]}"/>
+                    <button name="action_export_excel" type="object" string="Export" icon="fa-download"
+                            class="btn-link" title="Export to Excel"/>
+                    <button name="action_mm9_compact_view" type="object" string="Compact View"
+                            class="btn-secondary" title="Fit 12 months; freeze months + left Section"/>
+                    <button name="action_mm9_full_window" type="object" string="Full Window"
+                            class="btn-secondary" title="Table covers full window including main menus"/>
+                    <button name="%(co_erp_tally.erp_service_monthly_master_create_crm_action)d"
+                            type="action" string="L1 Create CRM" class="btn-secondary"/>
+                    <button name="%(co_erp_tally.erp_service_monthly_master_create_activity_action)d"
+                            type="action" string="L5 Create Activity" class="btn-secondary"/>
+                    <button name="%(co_erp_tally.erp_service_monthly_master_create_task_action)d"
+                            type="action" string="L2 Create Task" class="btn-secondary"/>
+                    <button name="%(co_erp_tally.erp_service_contract_create_form_action)d"
+                            type="action" string="L3 Create Contract" class="btn-secondary"/>
+                    <button name="%(co_erp_tally.erp_service_monthly_master_create_cont_order_action)d"
+                            type="action" string="L4 Create Cont. Order" class="btn-secondary"/>
+                    <button name="%(co_erp_tally.erp_service_monthly_master_create_invoice_action)d"
+                            type="action" string="Create Invoice" class="btn-secondary"/>
+                    <button name="%(co_erp_tally.erp_service_monthly_master_create_bill_action)d"
+                            type="action" string="Create Bill" class="btn-secondary"/>
+                    <button name="%(account.action_account_payments)d"
+                            type="action" string="Create Payment" class="btn-secondary"
+                            context="{'default_payment_type': 'inbound'}"/>
+                    <button name="action_toggle_view_scope_wise" type="object" string="View Scope Wise"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('view_scope_wise', '=', True)]}"
+                            title="Scope → Customer → CRM/Task/CPT/Order/Quotation/Invoice"/>
+                    <button name="action_toggle_view_scope_wise" type="object" string="View Document Wise"
+                            class="oe_highlight"
+                            attrs="{'invisible': ['|', ('view_scope_wise', '=', False), ('view_customer_wise', '=', True)]}"
+                            title="Back to document-type sections (L1 CRM, L2 Task, ...)"/>
+                    <button name="action_toggle_view_customer_wise" type="object" string="Show Customer Wise"
+                            class="btn-secondary"
+                            attrs="{'invisible': [('view_customer_wise', '=', True)]}"
+                            title="Customer → Scope → CRM/Task/CPT/Order/Quotation/Invoice"/>
+                    <button name="action_toggle_view_customer_wise" type="object" string="View Document Wise"
+                            class="oe_highlight"
+                            attrs="{'invisible': [('view_customer_wise', '=', False)]}"
+                            title="Back to document-type sections (L1 CRM, L2 Task, ...)"/>
+                    <button name="action_toggle_view_amc_task" type="object" string="View AMC Task"
+                            class="btn o_mm9_task_focus_btn"
+                            attrs="{'invisible': [('view_amc_task', '=', True)]}"
+                            title="ERP AMC scope tasks only, by Due date"/>
+                    <button name="action_toggle_view_amc_task" type="object" string="Exit AMC View"
+                            class="btn o_mm9_task_focus_btn"
+                            attrs="{'invisible': [('view_amc_task', '=', False)]}"
+                            title="Back to full monthly master table"/>
+                    <button name="action_toggle_view_vat_staggers" type="object" string="VAT Staggers View"
+                            class="btn o_mm9_task_focus_btn"
+                            attrs="{'invisible': [('view_vat_staggers', '=', True)]}"
+                            title="VAT Filing tasks only, Stagger 1/2/3, by Due date"/>
+                    <button name="action_toggle_view_vat_staggers" type="object" string="Exit VAT Staggers View"
+                            class="btn o_mm9_task_focus_btn"
+                            attrs="{'invisible': [('view_vat_staggers', '=', False)]}"
+                            title="Back to full monthly master table"/>
+                    <button name="action_toggle_view_ct_filing" type="object" string="CT Filing View"
+                            class="btn o_mm9_task_focus_btn"
+                            attrs="{'invisible': [('view_ct_filing', '=', True)]}"
+                            title="CT Filing scope tasks only, by Due date"/>
+                    <button name="action_toggle_view_ct_filing" type="object" string="Exit CT Filing View"
+                            class="btn o_mm9_task_focus_btn"
+                            attrs="{'invisible': [('view_ct_filing', '=', False)]}"
+                            title="Back to full monthly master table"/>
+                </header>
+                <sheet>
+                    <group col="4">
+                        <field name="period_start"/>
+                        <field name="period_end"/>
+                        <field name="search_text" placeholder="Customer, task, project, scope, salesperson..."/>
+                        <field name="lines_folded" invisible="1"/>
+                        <field name="lines_unfolded_full" invisible="1"/>
+                        <field name="view_scope_wise" invisible="1"/>
+                        <field name="view_customer_wise" invisible="1"/>
+                        <field name="view_amc_task" invisible="1"/>
+                        <field name="view_vat_staggers" invisible="1"/>
+                        <field name="view_ct_filing" invisible="1"/>
+                        <field name="focus_section_id" invisible="1"/>
+                        <field name="focus_scope_key" invisible="1"/>
+                    </group>
+                    <field name="report_html" widget="erp_readonly_html" readonly="1" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_monthly_master_open_action" model="ir.actions.server">
+        <field name="name">L1 Monthly Master Table</field>
+        <field name="model_id" ref="model_erp_service_monthly_master_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_monthly_master_table()</field>
+    </record>
+</odoo>

@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_fta_vat_report_wizard_line_tree" model="ir.ui.view">
+            <field name="name">fta.vat.report.wizard.line.tree</field>
+            <field name="model">fta.vat.report.wizard.line</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="has_detail" invisible="1"/>
+                    <field name="line_code"/>
+                    <field name="description"/>
+                    <field name="amount" sum="Total"/>
+                    <field name="vat_amount" sum="Total"/>
+                    <field name="adjustment" sum="Total"/>
+                    <button name="action_open_details" string="Drill Down" type="object" class="oe_link" attrs="{'invisible': [('has_detail', '=', False)]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fta_vat_report_detail_tree" model="ir.ui.view">
+            <field name="name">fta.vat.report.wizard.detail.tree</field>
+            <field name="model">fta.vat.report.wizard.detail</field>
+            <field name="arch" type="xml">
+                <tree create="false" edit="false" delete="false">
+                    <field name="source_line_id" invisible="1"/>
+                    <field name="move_id" invisible="1"/>
+                    <field name="sequence"/>
+                    <field name="summary_line_id"/>
+                    <field name="move_id"/>
+                    <field name="description"/>
+                    <field name="company_id"/>
+                    <field name="period_start"/>
+                    <field name="period_end"/>
+                    <field name="amount" sum="Total"/>
+                    <field name="vat_amount" sum="Total"/>
+                    <button name="action_open_source_report" string="Open Source" type="object" class="oe_link" attrs="{'invisible': ['&amp;', ('source_line_id', '=', False), ('move_id', '=', False)]}"/>
+                </tree>
+            </field>
+        </record>
+
+        <record id="view_fta_vat_report_wizard_form" model="ir.ui.view">
+            <field name="name">fta.vat.report.wizard.form</field>
+            <field name="model">fta.vat.report.wizard</field>
+            <field name="arch" type="xml">
+                <form string="Run FTA VAT Report" edit="true" delete="false">
+                    <header>
+                        <button name="action_refresh_report" string="Run FTA VAT Report" type="object" class="oe_highlight"/>
+                        <button name="action_open_source_report" string="Open Books Source" type="object" attrs="{'invisible': [('source_books_node_id', '=', False)]}"/>
+                        <button name="action_open_details" string="Open Details" type="object"/>
+                        <button name="action_print_pdf" string="Print PDF" type="object"/>
+                        <button name="action_export_excel" string="Export Excel" type="object"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <span class="o_form_label">VAT Reports</span>
+                            <h1><field name="report_title" readonly="1"/></h1>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="company_id" options="{'no_create': True}"/>
+                                <field name="stagger_type" readonly="1"/>
+                                <field name="source_books_node_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="cycle_year" widget="date"/>
+                                <field name="quarter"/>
+                                <field name="period_label" readonly="1"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group>
+                                <field name="date_start"/>
+                                <field name="date_end"/>
+                            </group>
+                            <group>
+                                <field name="request_refund"/>
+                                <field name="profit_margin_scheme"/>
+                            </group>
+                        </group>
+                        <group>
+                            <field name="preview_html" widget="html" nolabel="1" readonly="1"/>
+                        </group>
+                        <notebook>
+                            <page string="Summary Lines">
+                                <field name="line_ids" nolabel="1" readonly="1"/>
+                            </page>
+                            <page string="Details">
+                                <field name="detail_ids" nolabel="1" readonly="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="action_fta_vat_report_detail_lines" model="ir.actions.act_window">
+            <field name="name">FTA VAT Report Details</field>
+            <field name="res_model">fta.vat.report.wizard.detail</field>
+            <field name="view_mode">tree</field>
+            <field name="view_id" ref="view_fta_vat_report_detail_tree"/>
+            <field name="target">current</field>
+        </record>
+
+        <record id="action_run_fta_vat_report_server" model="ir.actions.server">
+            <field name="name">Run FTA VAT Report</field>
+            <field name="model_id" ref="model_fta_vat_report_wizard"/>
+            <field name="state">code</field>
+            <field name="code">action = model.action_open_wizard()</field>
+        </record>
+
+        <menuitem id="menu_run_fta_vat_report"
+                  name="Run FTA VAT Report"
+                  parent="menu_vat_reports_root"
+                  action="action_run_fta_vat_report_server"
+                  sequence="40"/>
+
+        <record id="action_report_fta_vat_run_pdf" model="ir.actions.report">
+            <field name="name">Run FTA VAT Report</field>
+            <field name="model">fta.vat.report.wizard</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">co_erp_tally.report_fta_vat_run_pdf</field>
+            <field name="report_file">co_erp_tally.report_fta_vat_run_pdf</field>
+            <field name="print_report_name">'FTA_VAT_Report_%s' % (object.company_id.name or 'Report')</field>
+        </record>
+    </data>
+
+    <template id="report_fta_vat_run_pdf">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <style type="text/css">
+                            .cpa_fta_pdf_title {font-size: 20px; font-weight: 700; text-align: left; margin-bottom: 12px;}
+                            .cpa_fta_pdf_meta {margin-bottom: 12px;}
+                            .cpa_fta_pdf_meta span {display: inline-block; margin-right: 12px; font-weight: 600;}
+                            .cpa_fta_pdf_table {width: 100%; border-collapse: collapse; font-size: 11px; margin-bottom: 14px;}
+                            .cpa_fta_pdf_table th {background: #d9dde5; border: 1px solid #bcc5d2; padding: 6px; text-align: left;}
+                            .cpa_fta_pdf_table td {border: 1px solid #d9dee8; padding: 6px;}
+                            .cpa_fta_pdf_amount {text-align: right;}
+                            .cpa_fta_pdf_total td {background: #eef2f7; font-weight: 700;}
+                            .cpa_fta_pdf_highlight td {background: #fff45a; font-weight: 700;}
+                            .cpa_fta_pdf_note {background: #eef2f7; border: 1px solid #d9dee8; padding: 8px; margin-top: 8px;}
+                        </style>
+                        <div class="cpa_fta_pdf_title" t-esc="doc.report_title"/>
+                        <div class="cpa_fta_pdf_meta">
+                            <span>Company: <t t-esc="doc.company_id.display_name"/></span>
+                            <span>Period: <t t-esc="doc.period_label"/></span>
+                            <span>Stagger: <t t-esc="dict(doc._fields['stagger_type'].selection).get(doc.stagger_type, doc.stagger_type)"/></span>
+                        </div>
+
+                        <h3>VAT on Sales and All Other Outputs</h3>
+                        <table class="cpa_fta_pdf_table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 8%;">Code</th>
+                                    <th>Description</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 18%;">Amount (AED)</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 18%;">VAT Amount (AED)</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 18%;">Adjustment (AED)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc._get_section_lines('sales')" t-as="line">
+                                    <tr t-att-class="'cpa_fta_pdf_highlight' if line.line_style == 'highlight' else ('cpa_fta_pdf_total' if line.line_style == 'total' else '')">
+                                        <td t-esc="line.line_code"/>
+                                        <td t-esc="line.description"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="line._format_amount(line.amount)"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="line._format_amount(line.vat_amount)"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="line._format_amount(line.adjustment)"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <h3>VAT on Expenses and All Other Inputs</h3>
+                        <table class="cpa_fta_pdf_table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 8%;">Code</th>
+                                    <th>Description</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 18%;">Amount (AED)</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 18%;">VAT Amount (AED)</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 18%;">Adjustment (AED)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc._get_section_lines('expenses')" t-as="line">
+                                    <tr t-att-class="'cpa_fta_pdf_highlight' if line.line_style == 'highlight' else ('cpa_fta_pdf_total' if line.line_style == 'total' else '')">
+                                        <td t-esc="line.line_code"/>
+                                        <td t-esc="line.description"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="line._format_amount(line.amount)"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="line._format_amount(line.vat_amount)"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="line._format_amount(line.adjustment)"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <h3>Net VAT Due</h3>
+                        <table class="cpa_fta_pdf_table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 8%;">Code</th>
+                                    <th>Description</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 18%;">Amount (AED)</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 18%;">VAT Amount (AED)</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 18%;">Adjustment (AED)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc._get_section_lines('net')" t-as="line">
+                                    <tr t-att-class="'cpa_fta_pdf_highlight' if line.line_style == 'highlight' else ('cpa_fta_pdf_total' if line.line_style == 'total' else '')">
+                                        <td t-esc="line.line_code"/>
+                                        <td t-esc="line.description"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="line._format_amount(line.amount)"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="line._format_amount(line.vat_amount)"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="line._format_amount(line.adjustment)"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="cpa_fta_pdf_note">
+                            <strong>Do you wish to request a refund for the above amount of excess recoverable tax?</strong>
+                            <div><t t-esc="'Y' if doc.request_refund == 'yes' else 'N'"/></div>
+                        </div>
+                        <div class="cpa_fta_pdf_note">
+                            <strong>Did you apply the profit margin scheme in respect of any supplies made during the tax period?</strong>
+                            <div><t t-esc="'Y' if doc.profit_margin_scheme == 'yes' else 'N'"/></div>
+                        </div>
+
+                        <h3 style="margin-top: 18px;">Details</h3>
+                        <table class="cpa_fta_pdf_table">
+                            <thead>
+                                <tr>
+                                    <th style="width: 7%;">Seq</th>
+                                    <th style="width: 8%;">Line</th>
+                                    <th>Description</th>
+                                    <th style="width: 14%;">Period Start</th>
+                                    <th style="width: 14%;">Period End</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 16%;">Amount</th>
+                                    <th class="cpa_fta_pdf_amount" style="width: 16%;">VAT Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="doc.detail_ids.sorted('sequence')" t-as="detail">
+                                    <tr>
+                                        <td t-esc="detail.sequence"/>
+                                        <td t-esc="detail.summary_line_id.line_code"/>
+                                        <td t-esc="detail.description"/>
+                                        <td t-esc="detail.period_start"/>
+                                        <td t-esc="detail.period_end"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="'{:,.2f}'.format(detail.amount or 0.0)"/>
+                                        <td class="cpa_fta_pdf_amount" t-esc="'{:,.2f}'.format(detail.vat_amount or 0.0)"/>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

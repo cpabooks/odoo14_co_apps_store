@@ -1,0 +1,594 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_spt_register_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.spt.register.tree</field>
+        <field name="model">erp.service.spt</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <tree string="SPT Cont. Register" create="true" edit="false" delete="true"
+                  default_order="start_date asc, id asc"
+                  decoration-muted="status in ('done','cancelled') or not active">
+                <field name="active" invisible="1"/>
+                <field name="name" string="SPT No." optional="hide"/>
+                <field name="register_expense_name" string="Expense Name"/>
+                <field name="expense_type_id" string="Expenses Type"/>
+                <field name="total_amount" string="Contract Amount" sum="Total"/>
+                <field name="monthly_amount" string="Monthly Amount" sum="Total"/>
+                <field name="frequency" string="Inv. Frequency"/>
+                <field name="start_date" string="Cont. Starting"/>
+                <field name="end_date" string="Cont. Ending"/>
+                <field name="status" string="State"/>
+                <field name="partner_id" string="Vendor / Payee" optional="hide"/>
+                <field name="yearly_amount" string="Yearly Amount" optional="hide" sum="Total"/>
+                <field name="quarterly_amount" string="Quarterly Amount" optional="hide" sum="Total"/>
+                <field name="invoice_value" string="Invoice Value" optional="hide"/>
+                <field name="paid_amount" string="Paid Amount" optional="hide" sum="Paid"/>
+                <field name="due_amount" string="Due Amount" optional="hide" sum="Due"/>
+                <field name="responsible_user_id" string="Assigned to" optional="hide"/>
+                <field name="contract_period_months" string="Cont Period in month" optional="hide"/>
+                <field name="contract_initiated_date" string="Cont. initiated" optional="hide"/>
+                <field name="renewal_date" string="Cont. renewal" optional="hide"/>
+                <field name="crm_lead_id" string="CRM" optional="hide"/>
+                <field name="contract_scope_id" string="Scope Name" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_view_form_register_extend" model="ir.ui.view">
+        <field name="name">erp.service.spt.form.register.extend</field>
+        <field name="model">erp.service.spt</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_view_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="replace">
+                <header>
+                    <button name="action_open_generate_wizard" type="object" string="L4 Create Cont. Order" class="oe_highlight"/>
+                    <button name="action_payment_followup" type="object" string="Payment Follow Up" class="btn-secondary"/>
+                    <field name="erp_payment_followup_date" invisible="1"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft"/>
+                </header>
+            </xpath>
+            <xpath expr="//sheet" position="replace">
+                <sheet>
+                    <field name="company_id" invisible="1"/>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="embed_task_id" invisible="1"/>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group col="2">
+                        <group name="spt_details_group" string="SPT Details" col="1" style="min-width:380px;">
+                            <field name="expense_type_id" string="Expenses Type" style="min-width:360px;"
+                                   options="{'no_create': False, 'no_create_edit': False}"/>
+                            <field name="expense_name_id" string="Expenses Name" style="min-width:360px;"
+                                   options="{'no_create': False, 'no_create_edit': False}"
+                                   placeholder="medical exp, sajid school fees, sajid flat rent"/>
+                            <field name="expense_name" invisible="1"/>
+                            <field name="partner_id" string="Vendor Partner Name" domain="[]" style="min-width:360px;"/>
+                            <field name="source_project_id" invisible="1"/>
+                            <field name="primary_task_id" invisible="1"/>
+                            <field name="responsible_user_id" string="Responsible User" style="min-width:360px;"/>
+                            <field name="company_id" groups="base.group_multi_company" style="min-width:360px;"/>
+                            <field name="start_date" string="Start Date" style="min-width:320px;"/>
+                            <field name="end_date" string="End Date" style="min-width:320px;"/>
+                            <field name="forecast_months" style="min-width:320px;"/>
+                        </group>
+                        <group name="spt_amount_details_group" string="Amount Details" col="1" style="min-width:360px;">
+                            <field name="total_amount" string="Contract amount" style="min-width:320px;"/>
+                            <field name="yearly_amount" string="Yearly amount" style="min-width:320px;"/>
+                            <field name="quarterly_amount" string="Quarterly amount" readonly="1" style="min-width:320px;"/>
+                            <field name="monthly_amount" string="Monthly amount" readonly="1" style="min-width:320px;"/>
+                            <field name="invoice_value" string="Invoice value" readonly="1" style="min-width:320px;"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Overview">
+                            <group string="Summary">
+                                <field name="note" nolabel="1" placeholder="SPT overview and notes"/>
+                                <field name="remarks" nolabel="1" placeholder="Operational notes and remarks"/>
+                            </group>
+                        </page>
+                        <page string="Services">
+                            <group>
+                                <button name="action_open_generate_wizard" type="object" string="L4 Create Cont. Order" class="oe_highlight"/>
+                            </group>
+                        </page>
+                        <page string="Payment Plan" name="spt_payment_plan">
+                            <field name="payment_plan_line_ids" nolabel="1"
+                                   context="{'default_spt_id': active_id}"
+                                   form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                                <tree string="Payment Plan" editable="bottom">
+                                    <field name="sequence" string="Sr." widget="handle"/>
+                                    <field name="esd_payment_date" string="ESD Date"/>
+                                    <field name="esd_amount" string="ESD Amount"/>
+                                    <field name="esd_paid_amount" string="Paid"/>
+                                    <field name="notes" string="Remarks"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Forecast" name="spt_register_forecast">
+                            <field name="erp_forecast_year_matrix_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                        </page>
+                        <page string="L2. cont orders" name="spt_register_cont_orders">
+                            <group>
+                                <button name="action_open_spt_cont_order_wizard" type="object"
+                                        string="L4 Create Cont. Order" class="oe_highlight"/>
+                            </group>
+                            <field name="service_line_ids" nolabel="1"
+                                   context="{'default_spt_id': active_id}">
+                                <tree create="0" delete="0" editable="bottom"
+                                      default_order="service_date asc, id asc">
+                                    <field name="sequence" string="Sr." readonly="1"/>
+                                    <field name="expense_type_id" string="Expense Type" readonly="1"/>
+                                    <field name="partner_id" string="Vendor / Payee" readonly="1"/>
+                                    <field name="name" string="Service" readonly="1"/>
+                                    <field name="service_date" string="Start Date"
+                                           attrs="{'readonly': [('bill_id', '!=', False)]}"/>
+                                    <field name="esd_payment_date" string="Due Date"
+                                           attrs="{'readonly': [('bill_id', '!=', False)]}"/>
+                                    <field name="period_end" string="End Date"
+                                           attrs="{'readonly': [('bill_id', '!=', False)]}"/>
+                                    <field name="amount" string="Amount" sum="Total"
+                                           attrs="{'readonly': [('bill_id', '!=', False)]}"/>
+                                    <field name="payment_amount" string="Paid" sum="Paid" readonly="1"/>
+                                    <field name="due_amount" string="Due" sum="Due" readonly="1"/>
+                                    <field name="status" string="State" readonly="1"/>
+                                    <field name="bill_id" string="Bill" optional="hide" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Task Pages" name="spt_register_task_embed"/>
+                    </notebook>
+                </sheet>
+            </xpath>
+            <xpath expr="//div[@class='oe_chatter']" position="replace">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_form_view_cpabooks_shell" model="ir.ui.view">
+        <field name="name">erp.service.spt.form.cpabooks.shell</field>
+        <field name="model">erp.service.spt</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_view_form_register_extend"/>
+        <field name="priority">25</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/div[contains(@class, 'oe_title')]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//sheet/div[contains(@class, 'oe_title')]" position="before">
+                <div class="o_cpabooks_unified_shell o_cpabooks_unified_level_spt">
+                    <field name="company_id" invisible="1"/>
+                    <field name="active" invisible="1"/>
+                    <div class="o_cpabooks_unified_titles">
+                        <h1 class="o_cpabooks_unified_h1">SPT CONT. REGISTER FORM</h1>
+                        <div class="o_cpabooks_unified_sub">
+                            <field name="spt_cont_name" readonly="1" nolabel="1"/>
+                        </div>
+                    </div>
+                    <div class="o_cpabooks_unified_cards row">
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_main">
+                                <div class="o_cpabooks_ucard_head">Main details</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="task_link_ids" invisible="1"/>
+                                    <field name="all_task_ids" invisible="1"/>
+                                    <field name="source_project_id" invisible="1"/>
+                                    <field name="primary_task_id" invisible="1"/>
+                                    <field name="primary_task_name" invisible="1"/>
+                                    <field name="expense_type_id" string="Expenses Type"
+                                           options="{'no_create': False, 'no_create_edit': False}"/>
+                                    <field name="expense_name_id" string="Expenses Name"
+                                           options="{'no_create': False, 'no_create_edit': False}"
+                                           placeholder="medical exp, sajid school fees, sajid flat rent"/>
+                                    <field name="expense_name" invisible="1"/>
+                                    <field name="partner_id" string="Vendor Partner Name"
+                                           domain="[]"
+                                           options="{'no_create': False, 'no_create_edit': False}"
+                                           context="{'default_is_company': True, 'default_company_type': 'company'}"
+                                           placeholder="All partners"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_crm">
+                                <div class="o_cpabooks_ucard_head">CRM &amp; status</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="status" string="Status"/>
+                                    <field name="responsible_user_id" string="Assigned to"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_dates">
+                                <div class="o_cpabooks_ucard_head">Contract dates</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="contract_period_months" string="Cont Period in month"/>
+                                    <field name="frequency" string="Inv. Frequency"/>
+                                    <field name="contract_start_date" string="Cont. starting"/>
+                                    <field name="contract_expiry_date" string="Cont. ending"/>
+                                    <field name="renewal_date" string="Cont. renewal"
+                                           attrs="{'invisible': [('frequency', '=', 'one_time')]}"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="col-lg-6 col-md-6">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_money">
+                                <div class="o_cpabooks_ucard_head">Amount details</div>
+                                <group col="1" class="o_cpabooks_ucard_body">
+                                    <field name="total_amount" string="Contract amount"/>
+                                    <field name="yearly_amount" string="Yearly amount"/>
+                                    <field name="quarterly_amount" string="Quarterly amount" readonly="1"/>
+                                    <field name="monthly_amount" string="Monthly amount" readonly="1"/>
+                                    <field name="invoice_value" string="Invoice value" readonly="1"/>
+                                </group>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="o_cpabooks_ucard o_cpabooks_ucard_spt_register_lines">
+                                <notebook>
+                                    <page string="Note" name="spt_shell_note">
+                                        <field name="note" nolabel="1" placeholder="Notes..."/>
+                                    </page>
+                                    <page string="Payment Plan" name="spt_shell_payment_plan">
+                                        <field name="payment_plan_line_ids" nolabel="1"
+                                               context="{'default_spt_id': active_id}"
+                                               form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                                            <tree string="Payment Plan" editable="bottom">
+                                                <field name="sequence" string="Sr." widget="handle"/>
+                                                <field name="esd_payment_date" string="ESD Date"/>
+                                                <field name="esd_amount" string="ESD Amount"/>
+                                                <field name="esd_paid_amount" string="Paid"/>
+                                                <field name="notes" string="Remarks"/>
+                                                <field name="currency_id" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Forecast" name="spt_shell_forecast">
+                                        <field name="erp_forecast_year_matrix_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                                        <field name="erp_forecast_line_ids" nolabel="1" mode="tree">
+                                            <tree string="Forecast months" editable="bottom" create="0" delete="0"
+                                                  default_order="sequence, id">
+                                                <field name="spt_id" string="SPT" invisible="1"/>
+                                                <field name="invoice_frequency" string="Inv. Frequency"/>
+                                                <field name="partner_id" string="Vendor"/>
+                                                <field name="contract_amount" string="Cont. Amount" sum="Total"/>
+                                                <field name="amount_jul" string="JUL" sum="Total"/>
+                                                <field name="amount_aug" string="AUG" sum="Total"/>
+                                                <field name="amount_sep" string="SEP" sum="Total"/>
+                                                <field name="amount_oct" string="OCT" sum="Total"/>
+                                                <field name="amount_nov" string="NOV" sum="Total"/>
+                                                <field name="amount_dec" string="DEC" sum="Total"/>
+                                                <field name="amount_jan" string="JAN" sum="Total"/>
+                                                <field name="amount_feb" string="FEB" sum="Total"/>
+                                                <field name="amount_mar" string="MAR" sum="Total"/>
+                                                <field name="amount_apr" string="APR" sum="Total"/>
+                                                <field name="amount_may" string="MAY" sum="Total"/>
+                                                <field name="amount_jun" string="JUN" sum="Total"/>
+                                                <field name="amount_span_total" string="Total" sum="Total"/>
+                                                <field name="currency_id" invisible="1"/>
+                                                <field name="display_type" invisible="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="L2-SPT Cont. Order" name="spt_shell_cont_orders">
+                                        <div class="o_cpabooks_ucard_toolbar">
+                                            <button name="action_open_spt_cont_order_wizard" type="object"
+                                                    string="L4 Create Cont. Order" class="btn-primary btn-sm"/>
+                                            <button name="action_reset_spt_register" type="object"
+                                                    string="Reset" class="btn-secondary btn-sm"
+                                                    confirm="Reset clears amounts and dates and removes cont orders from this register. L2 cont order list is unchanged. Continue?"/>
+                                            <button name="action_clear_spt_cont_orders" type="object"
+                                                    string="Delete Orders" class="btn-secondary btn-sm"
+                                                    confirm="This will delete all cont order lines and linked bills, payments, and allocations. Continue?"/>
+                                            <field name="service_line_count" invisible="1"/>
+                                        </div>
+                                        <field name="service_line_ids" nolabel="1"
+                                               context="{'default_spt_id': id}">
+                                            <tree create="0" delete="0" editable="bottom"
+                                                  default_order="service_date asc, id asc">
+                                                <field name="bill_id" invisible="1"/>
+                                                <field name="sequence" string="Sr." readonly="1"/>
+                                                <field name="name" string="Service" readonly="1"/>
+                                                <field name="service_date" string="Start Date"
+                                                       attrs="{'readonly': [('bill_id', '!=', False)]}"/>
+                                                <field name="esd_payment_date" string="Due Date"
+                                                       attrs="{'readonly': [('bill_id', '!=', False)]}"/>
+                                                <field name="period_end" string="End Date"
+                                                       attrs="{'readonly': [('bill_id', '!=', False)]}"/>
+                                                <field name="amount" string="Amount" sum="Total"
+                                                       attrs="{'readonly': [('bill_id', '!=', False)]}"/>
+                                                <field name="allocated_amount" string="Allocated" sum="Allocated" optional="hide" readonly="1"/>
+                                                <field name="pending_allocated_amount" string="Pending Allocated" sum="Pending Allocated" optional="hide" readonly="1"/>
+                                                <field name="payment_amount" string="Paid" sum="Paid" optional="hide" readonly="1"/>
+                                                <field name="due_amount" string="Due" sum="Due" readonly="1"/>
+                                                <field name="status" string="State" readonly="1"/>
+                                            </tree>
+                                        </field>
+                                    </page>
+                                    <page string="Other Information" name="spt_shell_other_info">
+                                        <group col="1">
+                                            <field name="contract_initiated_date" string="Cont. initiated"/>
+                                        </group>
+                                    </page>
+                                </notebook>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+            <xpath expr="//sheet/div[contains(@class, 'oe_title')]" position="replace"/>
+            <xpath expr="//group[@col='2'][group[@name='spt_details_group']]" position="replace"/>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_form_view_cpabooks_hide_legacy_notebook" model="ir.ui.view">
+        <field name="name">erp.service.spt.form.cpabooks.hide.legacy.notebook</field>
+        <field name="model">erp.service.spt</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_form_view_cpabooks_shell"/>
+        <field name="priority">350</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/notebook" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_form_view_cpabooks_hide_header" model="ir.ui.view">
+        <field name="name">erp.service.spt.form.cpabooks.hide.header</field>
+        <field name="model">erp.service.spt</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_view_form_register_extend"/>
+        <field name="priority">400</field>
+        <field name="arch" type="xml">
+            <xpath expr="//header" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_cont_order_tree_view" model="ir.ui.view">
+        <field name="name">erp.service.spt.line.cont.order.tree</field>
+        <field name="model">erp.service.spt.line</field>
+        <field name="priority">25</field>
+        <field name="arch" type="xml">
+            <tree string="SPT Cont Order (Service)" create="0" default_order="service_date asc, id asc"
+                  decoration-danger="review_bucket == 'overdue' and status in ('draft', 'open', 'manual')"
+                  decoration-success="status == 'paid'"
+                  decoration-muted="status == 'cancelled'">
+                <field name="review_bucket" invisible="1"/>
+                <field name="sequence" string="Sr." optional="hide"/>
+                <field name="spt_id" string="SPT No." optional="hide"/>
+                <field name="expense_type_id" string="Expense Type" optional="hide"/>
+                <field name="expense_name_id" string="Expenses Name"/>
+                <field name="partner_id" string="Vendor / Payee" optional="hide"/>
+                <field name="name" string="Service" optional="hide"/>
+                <field name="service_date" string="Start Date"/>
+                <field name="esd_payment_date" string="Due Date"/>
+                <field name="period_end" string="End Date"/>
+                <field name="amount" string="Amount" sum="Total"/>
+                <field name="allocated_amount" string="Allocated" sum="Allocated" optional="hide"/>
+                <field name="pending_allocated_amount" string="Pending Allocated" sum="Pending Allocated" optional="hide"/>
+                <field name="bill_id" string="Bill" optional="hide"/>
+                <field name="payment_amount" string="Paid" sum="Paid" optional="hide"/>
+                <field name="due_amount" string="Due" sum="Due"/>
+                <field name="status" string="State"/>
+                <field name="spt_register_name" string="SPT No. (L1)" optional="hide"/>
+                <field name="spt_register_task_name" string="Task Name (L1)" optional="hide"/>
+                <field name="spt_register_project_id" string="Project Name (L1)" optional="hide"/>
+                <field name="spt_register_contract_amount" string="Contract Amount (L1)" optional="hide" sum="Total"/>
+                <field name="spt_register_monthly_amount" string="Monthly Amount (L1)" optional="hide" sum="Total"/>
+                <field name="spt_register_frequency" string="Inv. Frequency (L1)" optional="hide"/>
+                <field name="spt_register_start_date" string="Cont. Starting (L1)" optional="hide"/>
+                <field name="spt_register_end_date" string="Cont. Ending (L1)" optional="hide"/>
+                <field name="spt_register_state" string="Register State (L1)" optional="hide"/>
+                <field name="spt_register_yearly_amount" string="Yearly Amount (L1)" optional="hide" sum="Total"/>
+                <field name="spt_register_quarterly_amount" string="Quarterly Amount (L1)" optional="hide" sum="Total"/>
+                <field name="spt_register_invoice_value" string="Invoice Value (L1)" optional="hide"/>
+                <field name="spt_register_paid_amount" string="Paid Amount (L1)" optional="hide" sum="Paid"/>
+                <field name="spt_register_due_amount" string="Due Amount (L1)" optional="hide" sum="Due"/>
+                <field name="spt_register_responsible_user_id" string="Assigned to (L1)" optional="hide"/>
+                <field name="spt_register_contract_period_months" string="Cont Period in month (L1)" optional="hide"/>
+                <field name="spt_register_contract_initiated_date" string="Cont. initiated (L1)" optional="hide"/>
+                <field name="spt_register_renewal_date" string="Cont. renewal (L1)" optional="hide"/>
+                <field name="spt_register_crm_lead_id" string="CRM (L1)" optional="hide"/>
+                <field name="spt_register_contract_scope_id" string="Scope Name (L1)" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_cont_order_search_view" model="ir.ui.view">
+        <field name="name">erp.service.spt.line.cont.order.search</field>
+        <field name="model">erp.service.spt.line</field>
+        <field name="arch" type="xml">
+            <search string="SPT Cont Order (Service)">
+                <field name="spt_id" string="SPT No."/>
+                <field name="expense_type_id" string="Expense Type"/>
+                <field name="partner_id" string="Vendor"/>
+                <field name="name" string="Service"/>
+                <field name="service_date" string="Start Date"/>
+                <field name="status" string="State"/>
+                <filter string="Draft" name="draft" domain="[('status','=','draft')]"/>
+                <filter string="Open" name="open" domain="[('status','=','open')]"/>
+                <filter string="Paid" name="paid" domain="[('status','=','paid')]"/>
+                <filter string="Overdue" name="overdue" domain="[('review_bucket','=','overdue'), ('status','in',['draft','open'])]"/>
+                <separator/>
+                <filter string="Since Last Month" name="since_last_month" domain="[('service_date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Last Month or This Month or Next Month" name="service_near_months" domain="[('service_date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d')), ('service_date', '&lt;', (context_today() + relativedelta(months=2, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Last Month" name="service_last_month" domain="[('service_date', '&gt;=', (context_today() + relativedelta(months=-1, day=1)).strftime('%Y-%m-%d')), ('service_date', '&lt;', context_today().strftime('%Y-%m-01'))]"/>
+                <filter string="This Month" name="service_this_month" domain="[('service_date', '&gt;=', context_today().strftime('%Y-%m-01')), ('service_date', '&lt;', (context_today() + relativedelta(months=1, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Next Month" name="service_next_month" domain="[('service_date', '&gt;=', (context_today() + relativedelta(months=1, day=1)).strftime('%Y-%m-%d')), ('service_date', '&lt;', (context_today() + relativedelta(months=2, day=1)).strftime('%Y-%m-%d'))]"/>
+                <filter string="Service Date" name="filter_service_date" date="service_date" default_period="this_year"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_service_year" string="Service Date: Year" context="{'group_by': 'service_date:year'}"/>
+                    <filter name="group_service_month" string="Service Date: Month" context="{'group_by': 'service_date:month'}"/>
+                    <filter string="SPT No." name="group_spt" context="{'group_by': 'spt_id'}"/>
+                    <filter string="Expense Type" name="group_type" context="{'group_by': 'expense_type_id'}"/>
+                    <filter string="Vendor" name="group_vendor" context="{'group_by': 'partner_id'}"/>
+                    <filter string="State" name="group_status" context="{'group_by': 'status'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_cont_order_form_view" model="ir.ui.view">
+        <field name="name">erp.service.spt.line.cont.order.form</field>
+        <field name="model">erp.service.spt.line</field>
+        <field name="priority">30</field>
+        <field name="arch" type="xml">
+            <form string="SPT Cont Order (Service)" create="true">
+                <header>
+                    <button name="action_create_bill" type="object" string="Create Bill" class="oe_highlight" attrs="{'invisible': [('bill_id', '!=', False)]}"/>
+                    <button name="action_view_bill" type="object" string="View Bill" attrs="{'invisible': [('bill_id', '=', False)]}"/>
+                    <button name="action_register_bill_payment" type="object" string="Create Payment" attrs="{'invisible': [('bill_id', '=', False)]}"/>
+                    <button name="action_payment_followup" type="object" string="Payment Follow Up" class="btn-secondary"/>
+                    <field name="erp_payment_followup_date" invisible="1"/>
+                    <field name="status" widget="statusbar" statusbar_visible="draft,open,paid,cancelled"/>
+                </header>
+                <sheet>
+                    <field name="currency_id" invisible="1"/>
+                    <field name="embed_task_id" invisible="1"/>
+                    <group col="2">
+                        <group string="SPT">
+                            <field name="spt_id"/>
+                            <field name="expense_type_id" string="Expenses Type" readonly="1"/>
+                            <field name="expense_name_id" string="Expenses Name" readonly="1"/>
+                            <field name="partner_id" string="Vendor Partner Name" readonly="1"/>
+                            <field name="item_id"/>
+                        </group>
+                        <group string="Service Order">
+                            <field name="name"/>
+                            <field name="sequence"/>
+                            <field name="service_date"/>
+                            <field name="period_start"/>
+                            <field name="period_end"/>
+                            <field name="amount"/>
+                            <field name="status"/>
+                        </group>
+                    </group>
+                    <group col="2">
+                        <group string="Payment">
+                            <field name="review_bucket" readonly="1"/>
+                        </group>
+                        <group string="Bill">
+                            <field name="bill_id" readonly="1"/>
+                            <field name="bill_state" readonly="1"/>
+                            <field name="bill_payment_state" readonly="1"/>
+                        </group>
+                    </group>
+                    <group col="2">
+                        <group string="Allocation">
+                            <field name="allocated_income_amount" readonly="1"/>
+                            <field name="unallocated_expense_amount" readonly="1"/>
+                            <field name="remarks"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Payment Plan" name="spt_cont_order_payment_plan">
+                            <field name="payment_plan_line_ids" nolabel="1"
+                                   context="{'default_spt_line_id': active_id}"
+                                   form_view_ref="co_erp_tally.view_erp_document_payment_plan_line_form">
+                                <tree string="Payment Plan" editable="bottom">
+                                    <field name="sequence" string="Sr." widget="handle"/>
+                                    <field name="esd_payment_date" string="ESD Date"/>
+                                    <field name="esd_amount" string="ESD Amount"/>
+                                    <field name="income_contract_line_id" string="CPT 2"
+                                           context="{
+                                               'payment_plan_cpt2_display': 1,
+                                               'tree_view_ref': 'co_erp_tally.erp_service_contract_line_income_allocation_tree_view',
+                                               'search_view_ref': 'co_erp_tally.erp_service_contract_line_income_allocation_search_view',
+                                           }"
+                                           options="{'no_create': True}"/>
+                                    <field name="income_project_id" invisible="1"/>
+                                    <field name="esd_allocated_amount" string="Allocated"/>
+                                    <field name="esd_paid_amount" string="Paid"/>
+                                    <field name="notes" string="Remarks"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Income Allocations">
+                            <field name="allocation_ids" context="{'default_expense_line_id': active_id}">
+                                <tree editable="bottom" create="1" delete="1">
+                                    <field name="expense_line_id" invisible="1"/>
+                                    <field name="allocation_date"/>
+                                    <field name="income_type" invisible="1"/>
+                                    <field name="income_source_id" invisible="1"/>
+                                    <field name="invoice_id" invisible="1"/>
+                                    <field name="contract_line_id" string="Income Source (L4 Cont. Order)"
+                                           options="{'no_create': False, 'no_edit': False}"/>
+                                    <field name="income_date" readonly="1"/>
+                                    <field name="income_amount" readonly="1"/>
+                                    <field name="amount"/>
+                                    <field name="income_unallocated_amount" readonly="1" string="Income Unallocated"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Task Pages" name="spt_cont_order_task_embed"/>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_cont_order_open_action" model="ir.actions.server">
+        <field name="name">L2 SPT Cont. Order (SPO)</field>
+        <field name="model_id" ref="model_erp_service_spt"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_spt_cont_order_menu()</field>
+    </record>
+
+    <record id="erp_service_spt_cont_order_action" model="ir.actions.act_window">
+        <field name="name">L2 SPT Cont. Order (SPO)</field>
+        <field name="res_model">erp.service.spt.line</field>
+        <field name="view_mode">tree,form,pivot,graph</field>
+        <field name="view_id" ref="co_erp_tally.erp_service_spt_cont_order_tree_view"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'tree', 'view_id': ref('co_erp_tally.erp_service_spt_cont_order_tree_view'), 'sequence': 1}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('co_erp_tally.erp_service_spt_cont_order_form_view'), 'sequence': 2}),
+        ]"/>
+        <field name="search_view_id" ref="co_erp_tally.erp_service_spt_cont_order_search_view"/>
+        <field name="context">{
+            'create': False,
+            'cpabooks_spt_cont_order_list': True,
+            'search_default_since_last_month': 1,
+            'search_default_group_service_year': 1,
+            'search_default_group_service_month': 2,
+        }</field>
+    </record>
+
+    <record id="erp_service_spt_line_view_form_register_extend" model="ir.ui.view">
+        <field name="name">erp.service.spt.line.form.register.extend</field>
+        <field name="model">erp.service.spt.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_line_view_form"/>
+        <field name="priority">20</field>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <div class="oe_chatter">
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                </div>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_register_action" model="ir.actions.act_window">
+        <field name="name">L1 SPT Register (Fixed Exp)</field>
+        <field name="res_model">erp.service.spt</field>
+        <field name="view_mode">tree,form</field>
+        <field name="view_id" ref="co_erp_tally.erp_service_spt_register_tree_view"/>
+        <field name="search_view_id" ref="erp_service_spt_view_search"/>
+        <field name="context">{}</field>
+    </record>
+</odoo>

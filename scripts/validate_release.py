@@ -33,6 +33,7 @@ COMMUNITY_DEPENDENCIES = {
     'base', 'web', 'mail', 'base_setup', 'account', 'product', 'purchase',
     'sale', 'sale_management', 'sale_crm', 'sale_project', 'sale_timesheet',
     'stock', 'project', 'crm', 'hr', 'hr_timesheet', 'maintenance', 'mrp',
+    'sale_stock', 'procurement_jit', 'contacts',
 }
 bundled = {entry['technical'] for entry in entries}
 discovered = {path.parent.name for path in ROOT.glob('*/__manifest__.py')}

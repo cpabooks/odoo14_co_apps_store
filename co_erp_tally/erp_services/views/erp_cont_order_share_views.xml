@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_cont_order_share_wizard_form" model="ir.ui.view">
+        <field name="name">erp.cont.order.share.wizard.form</field>
+        <field name="model">erp.cont.order.share.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Send Order to Client">
+                <field name="line_id" invisible="1"/>
+                <notebook>
+                    <page string="Email" name="email">
+                        <group>
+                            <field name="partner_id" style="text-align:left;"
+                                   options="{'no_open': True, 'no_create_edit': True}"/>
+                            <field name="email_to" placeholder="client@example.com"/>
+                            <field name="email_from"/>
+                            <field name="email_cc"/>
+                            <field name="subject"/>
+                            <field name="email_note" placeholder="Optional line under the greeting"/>
+                        </group>
+                        <div class="text-muted mb-1" style="text-align:left;">Preview</div>
+                        <field name="email_body" nolabel="1" widget="erp_readonly_html" readonly="1"/>
+                        <button name="action_send_email" type="object" string="Send Email"
+                                icon="fa-envelope" class="btn-primary mt-2"/>
+                    </page>
+                    <page string="WhatsApp" name="whatsapp">
+                        <group>
+                            <field name="phone"/>
+                        </group>
+                        <field name="whatsapp_preview" nolabel="1" widget="erp_readonly_html" readonly="1"/>
+                        <button name="action_share_whatsapp_image" type="object" string="Share / Copy Image"
+                                icon="fa-whatsapp" class="btn-success mt-2"/>
+                    </page>
+                </notebook>
+                <footer>
+                    <button string="Close" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_contract_line_form_view_share" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.form.share</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_contract_line_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_open_cpt_form']" position="after">
+                <button name="action_open_share_with_client" type="object"
+                        string="Email / WhatsApp" icon="fa-whatsapp" class="btn-success"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_cpt_cont_order_form_view_share" model="ir.ui.view">
+        <field name="name">erp.service.contract.line.cpt.cont.order.form.share</field>
+        <field name="model">erp.service.contract.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_cpt_cont_order_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//header/button[@name='action_payment_followup']" position="before">
+                <button name="action_open_share_with_client" type="object"
+                        string="Email / WhatsApp" icon="fa-whatsapp" class="btn-success"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

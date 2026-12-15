@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_erp_service_dashboard" model="report.paperformat">
+        <field name="name">My Activity Landscape</field>
+        <field name="format">A4</field>
+        <field name="orientation">Landscape</field>
+        <field name="margin_top">12</field>
+        <field name="margin_bottom">12</field>
+        <field name="margin_left">8</field>
+        <field name="margin_right">8</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">5</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_erp_service_dashboard_pdf" model="ir.actions.report">
+        <field name="name">My Activity (PDF)</field>
+        <field name="model">erp.service.dashboard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">co_erp_tally.report_erp_service_dashboard</field>
+        <field name="report_file">co_erp_tally.report_erp_service_dashboard</field>
+        <field name="print_report_name">'My Activity - %s' % (object.assigned_scope == 'all' and 'All Users' or (object.dashboard_user_id.name or 'User'))</field>
+        <field name="paperformat_id" ref="paperformat_erp_service_dashboard"/>
+    </record>
+
+    <template id="report_erp_service_dashboard">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="payload" t-value="o._get_print_payload()"/>
+                <t t-call="web.internal_layout">
+                    <div class="page" style="font-size:11px;">
+                        <style>
+                            .erp_print_table { width:100%; border-collapse:collapse; margin-bottom:8px; }
+                            .erp_print_table th, .erp_print_table td { border:1px solid #94a3b8; padding:3px 5px; vertical-align:top; }
+                            .erp_print_table thead th { background:#e2e8f0; }
+                            .erp_print_bucket { background:#20485b; color:#ffffff; font-weight:bold; padding:4px 6px; margin-top:6px; }
+                            .erp_print_section { page-break-inside:auto; margin-top:14px; }
+                            .erp_print_section h4 { color:#0f172a; border-bottom:2px solid #b45309; padding-bottom:2px; }
+                        </style>
+                        <h3 style="color:#b45309; margin:0 0 4px;">My Activity Dashboard</h3>
+                        <div>
+                            <strong>Assigned To:</strong> <t t-esc="payload.get('user_caption')"/>
+                            &#160;&#160;<strong>Print Date:</strong> <t t-esc="payload.get('print_date')"/>
+                            &#160;&#160;<strong>Days:</strong> <t t-esc="payload.get('print_range_caption')"/>
+                            &#160;&#160;<strong>Printed On:</strong> <t t-esc="payload.get('printed_on')"/>
+                        </div>
+
+                        <t t-foreach="payload.get('sections') or []" t-as="section">
+                            <div class="erp_print_section">
+                                <h4><t t-esc="section.get('title')"/></h4>
+                                <t t-foreach="section.get('buckets') or []" t-as="bucket">
+                                    <div class="erp_print_bucket">
+                                        <t t-esc="bucket.get('label')"/> - <t t-esc="len(bucket.get('rows') or [])"/> <t t-esc="section.get('count_label')"/>
+                                    </div>
+                                    <table t-if="bucket.get('rows')" class="erp_print_table">
+                                        <thead>
+                                            <tr>
+                                                <th t-foreach="section.get('columns') or []" t-as="column" t-esc="column"/>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr t-foreach="bucket.get('rows') or []" t-as="row">
+                                                <td t-foreach="row.get('cells') or []" t-as="cell" t-esc="cell"/>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                    <div t-if="not bucket.get('rows')" style="font-style:italic;color:#64748b;margin:4px 0 8px;">No records.</div>
+                                </t>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

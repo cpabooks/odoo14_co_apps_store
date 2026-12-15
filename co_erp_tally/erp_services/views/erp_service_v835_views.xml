@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Documents: add a customer document (Documents Expiry) or a VAT Return (Documents VAT Returns) -->
+    <record id="view_erp_service_doc_upload_wizard_form" model="ir.ui.view">
+        <field name="name">erp.service.doc.upload.wizard.form</field>
+        <field name="model">erp.service.doc.upload.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Add document">
+                <group>
+                    <group>
+                        <field name="mode" invisible="1"/>
+                        <field name="return_to" invisible="1"/>
+                        <field name="partner_id" options="{'no_create': True}"/>
+                        <field name="vat_year" attrs="{'invisible': [('mode', '!=', 'vat')], 'required': [('mode', '=', 'vat')]}"/>
+                        <field name="vat_quarter" attrs="{'invisible': [('mode', '!=', 'vat')]}"/>
+                        <field name="folder_key" required="1"/>
+                    </group>
+                    <group>
+                        <field name="file_data" filename="file_name"/>
+                        <field name="file_name" invisible="1"/>
+                        <field name="expiry_date" attrs="{'invisible': [('mode', '=', 'vat')]}"/>
+                    </group>
+                </group>
+                <footer>
+                    <button name="action_upload" type="object" string="Save document" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Project Overview popup (project form title bar button) -->
+    <record id="view_project_overview_popup" model="ir.ui.view">
+        <field name="name">project.project.overview.popup</field>
+        <field name="model">project.project</field>
+        <field name="priority">200</field>
+        <field name="arch" type="xml">
+            <form string="Project Overview" create="false" edit="false" delete="false">
+                <field name="name" invisible="1"/>
+                <field name="erp_overview_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary o_erp_project_overview_close"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

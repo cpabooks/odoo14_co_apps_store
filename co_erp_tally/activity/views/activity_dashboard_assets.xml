@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="activity_dashboard_assets_backend" inherit_id="web.assets_backend" name="Activity Dashboard Assets">
+        <xpath expr="." position="inside">
+            <link rel="stylesheet" type="text/css"
+                  href="/co_erp_tally/static/activity/src/css/activity_dashboard_new.css"/>
+            <link rel="stylesheet" type="text/css"
+                  href="/co_erp_tally/static/activity/src/css/material-gauge.css"/>
+
+            <script type="text/javascript"
+                    src="/co_erp_tally/static/activity/src/js/lib/Chart.bundle.js"/>
+            <script type="text/javascript"
+                    src="/co_erp_tally/static/activity/src/js/lib/d3.min.js"/>
+            <script type="text/javascript"
+                    src="/co_erp_tally/static/activity/src/js/lib/highcharts.js"/>
+            <script type="text/javascript"
+                    src="/co_erp_tally/static/activity/src/js/lib/funnel.js"/>
+            <script type="text/javascript"
+                    src="/co_erp_tally/static/activity/src/js/lib/material-gauge.js"/>
+            <script type="text/javascript"
+                    src="/co_erp_tally/static/activity/src/js/lib/columnHeatmap.js"/>
+            <script type="text/javascript"
+                    src="/co_erp_tally/static/activity/src/js/activity_dashboard_new.js"/>
+        </xpath>
+    </template>
+</odoo>

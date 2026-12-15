@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <menuitem id="menu_vat_report_fta2"
+                  name="VAT Report - FTA 2"
+                  parent="menu_vat_reports_root"
+                  action="action_vat_report_fta2"
+                  sequence="40"/>
+    </data>
+</odoo>

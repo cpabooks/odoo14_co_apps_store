@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Activity: Progress (Pending / In Progress) while open -->
+    <record id="mail_activity_view_form_cpabooks_shell_progress" model="ir.ui.view">
+        <field name="name">mail.activity.form.cpabooks.shell.progress</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.mail_activity_view_form_cpabooks_shell"/>
+        <field name="priority">60</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='summary']" position="after">
+                <field name="erp_progress" string="Status" widget="radio" options="{'horizontal': true}"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="mail_activity_view_form_popup_progress" model="ir.ui.view">
+        <field name="name">mail.activity.form.popup.progress</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_form_popup"/>
+        <field name="priority">60</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='summary']" position="after">
+                <field name="erp_progress" string="Status" widget="radio" options="{'horizontal': true}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

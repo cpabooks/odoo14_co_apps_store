@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_spt_form_inherit_task_embed" model="ir.ui.view">
+        <field name="name">erp.service.spt.form.task.embed</field>
+        <field name="model">erp.service.spt</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_form_view_cpabooks_shell"/>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="embed_task_id" invisible="1"/>
+                <field name="embed_task_is_closed" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='spt_register_task_embed']" position="replace">
+                <page string="Check List" name="spt_embed_check_list">
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('embed_task_id', '!=', False)]}">
+                        Link a project and task on this SPT to show Check List, Messaging Board, and Documents.
+                    </div>
+                    <field name="embed_task_description_lines" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom">
+                            <field name="sr_no" readonly="1"/>
+                            <field name="description_line" required="1"/>
+                            <field name="is_create_task" nolabel="1"/>
+                            <field name="ticket_subtask_id"/>
+                            <field name="deadline"/>
+                            <field name="stage_id"/>
+                            <field name="description_line_2"/>
+                            <field name="description_line_3"/>
+                        </tree>
+                    </field>
+                </page>
+                <page string="Messaging Board" name="spt_embed_messaging_board">
+                    <field name="embed_task_erp_message_board_html" nolabel="1" widget="erp_readonly_html" readonly="1"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                </page>
+                <page string="Doc Log" name="spt_embed_documents">
+                    <field name="embed_task_erp_document_line_ids" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Doc Log" class="o_erp_task_doc_log_tree"
+                              create="true" delete="true">
+                            <field name="sequence" invisible="1"/>
+                            <field name="doc_sr" readonly="1" string="Doc Sr"/>
+                            <field name="name" string="Doc Name"/>
+                            <field name="attach_doc"
+                                   string="Attach Doc"
+                                   widget="erp_task_doc_clip_attach"
+                                   options="{'size': [48, 36]}"
+                                   filename="attach_doc_filename"/>
+                            <field name="attach_doc_filename" string="File Name" readonly="1" force_save="1"/>
+                            <field name="screenshot_log"
+                                   string="Screenshot"
+                                   widget="erp_task_doc_screenshot"
+                                   placeholder="Write text or paste text/image..."/>
+                            <field name="note" string="Remarks"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_spt_line_form_inherit_task_embed" model="ir.ui.view">
+        <field name="name">erp.service.spt.line.form.task.embed</field>
+        <field name="model">erp.service.spt.line</field>
+        <field name="inherit_id" ref="co_erp_tally.erp_service_spt_cont_order_form_view"/>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="inside">
+                <field name="embed_task_id" invisible="1"/>
+                <field name="embed_task_is_closed" invisible="1"/>
+            </xpath>
+            <xpath expr="//page[@name='spt_cont_order_task_embed']" position="replace">
+                <page string="Messaging Board" name="spt_cont_order_embed_messaging_board">
+                    <div class="alert alert-warning" role="alert" attrs="{'invisible': [('embed_task_id', '!=', False)]}">
+                        Link a project and task on the parent SPT to show Messaging Board and Documents.
+                    </div>
+                    <field name="embed_task_erp_message_board_html" nolabel="1" widget="erp_readonly_html" readonly="1"
+                           attrs="{'invisible': [('embed_task_id', '=', False)]}"/>
+                </page>
+                <page string="Doc Log" name="spt_cont_order_embed_documents">
+                    <field name="embed_task_erp_document_line_ids" nolabel="1" attrs="{'invisible': [('embed_task_id', '=', False)]}">
+                        <tree editable="bottom" string="Doc Log" class="o_erp_task_doc_log_tree"
+                              create="true" delete="true">
+                            <field name="sequence" invisible="1"/>
+                            <field name="doc_sr" readonly="1" string="Doc Sr"/>
+                            <field name="name" string="Doc Name"/>
+                            <field name="attach_doc"
+                                   string="Attach Doc"
+                                   widget="erp_task_doc_clip_attach"
+                                   options="{'size': [48, 36]}"
+                                   filename="attach_doc_filename"/>
+                            <field name="attach_doc_filename" string="File Name" readonly="1" force_save="1"/>
+                            <field name="screenshot_log"
+                                   string="Screenshot"
+                                   widget="erp_task_doc_screenshot"
+                                   placeholder="Write text or paste text/image..."/>
+                            <field name="note" string="Remarks"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>
+

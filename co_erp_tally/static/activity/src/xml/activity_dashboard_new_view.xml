@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<templates id="template" xml:space="preserve">
+    <t t-name="ActivityProjectDashboard">
+        <div class="apd_root">
+            <div class="apd_shell">
+                <section class="apd_hero">
+                    <div>
+                        <div class="apd_eyebrow">project_dashboard_odoo style</div>
+                        <h1 class="apd_title">Project Activity Dashboard</h1>
+                        <p class="apd_subtitle">Project categories, projects, scope groups, tasks, activities, planning, and actual timesheets in one dashboard.</p>
+                    </div>
+                    <div class="apd_period_badge" id="apd_period_badge">Active Records</div>
+                </section>
+
+                <section class="apd_filter_card">
+                    <div class="apd_section_head">
+                        <div>
+                            <h2>Controls</h2>
+                            <p id="apd_scope_label">Project and activity performance monitoring</p>
+                        </div>
+                    </div>
+                    <div class="apd_filter_grid">
+                        <div class="apd_filter_item">
+                            <label>Status Scope</label>
+                            <div class="apd_filter_buttons">
+                                <button type="button" class="btn apd_button apd_status_filter" data-mode="active">Active</button>
+                                <button type="button" class="btn apd_button apd_button_secondary apd_status_filter" data-mode="inactive">Inactive</button>
+                                <button type="button" class="btn apd_button apd_button_secondary apd_status_filter" data-mode="all">All</button>
+                            </div>
+                        </div>
+                        <div class="apd_filter_item">
+                            <label>Dashboard Pages</label>
+                            <div class="apd_filter_buttons">
+                                <button type="button" class="btn apd_button apd_page_tab" data-tab="overview">Overview</button>
+                                <button type="button" class="btn apd_button apd_button_secondary apd_page_tab" data-tab="hierarchy">Hierarchy</button>
+                                <button type="button" class="btn apd_button apd_button_secondary apd_page_tab" data-tab="tasks">Tasks</button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="apd_cards_grid" id="apd_cards_grid"></section>
+
+                <div class="apd_page apd_page_overview" id="apd_page_overview">
+                    <section class="apd_chart_grid">
+                        <article class="apd_card">
+                            <div class="apd_section_head">
+                                <div>
+                                    <h2>Daily Forecast vs Actual</h2>
+                                    <p>Planning compared to actual timesheets.</p>
+                                </div>
+                            </div>
+                            <div class="apd_chart_wrap">
+                                <canvas id="apd_chart_daily"></canvas>
+                            </div>
+                        </article>
+                        <article class="apd_card">
+                            <div class="apd_section_head">
+                                <div>
+                                    <h2>Activity Status Mix</h2>
+                                    <p>Planned, today, overdue, done, and cancelled.</p>
+                                </div>
+                            </div>
+                            <div class="apd_chart_wrap">
+                                <canvas id="apd_chart_status"></canvas>
+                            </div>
+                        </article>
+                    </section>
+
+                    <article class="apd_card">
+                        <div class="apd_section_head">
+                            <div>
+                                <h2>Top Projects by Activities</h2>
+                                <p>Click the chart to open the project form.</p>
+                            </div>
+                        </div>
+                        <div class="apd_chart_wrap apd_chart_wrap_short">
+                            <canvas id="apd_chart_projects"></canvas>
+                        </div>
+                    </article>
+
+                    <section class="apd_small_grid">
+                        <article class="apd_card">
+                            <div class="apd_section_head">
+                                <div>
+                                    <h2>Category Performance</h2>
+                                </div>
+                            </div>
+                            <div class="apd_table_wrap">
+                                <table class="apd_table">
+                                    <thead id="apd_category_head"></thead>
+                                    <tbody id="apd_category_body"></tbody>
+                                </table>
+                            </div>
+                        </article>
+                        <article class="apd_card">
+                            <div class="apd_section_head">
+                                <div>
+                                    <h2>7 Day Follow-up</h2>
+                                </div>
+                            </div>
+                            <div class="apd_table_wrap">
+                                <table class="apd_table">
+                                    <thead id="apd_daily_head"></thead>
+                                    <tbody id="apd_daily_body"></tbody>
+                                </table>
+                            </div>
+                        </article>
+                    </section>
+                </div>
+
+                <div class="apd_page apd_page_hierarchy apd_hidden" id="apd_page_hierarchy">
+                    <article class="apd_card">
+                        <div class="apd_section_head">
+                            <div>
+                                <h2>Hierarchy Drilldown</h2>
+                                <p>Category to project to scope group to task to activity.</p>
+                            </div>
+                        </div>
+                        <div class="apd_hierarchy_tree" id="apd_hierarchy_tree"></div>
+                    </article>
+                </div>
+
+                <div class="apd_page apd_page_tasks apd_hidden" id="apd_page_tasks">
+                    <article class="apd_card">
+                        <div class="apd_section_head">
+                            <div>
+                                <h2>Task Monitoring Board</h2>
+                                <p>Top tasks with forecast, actual, and variance.</p>
+                            </div>
+                        </div>
+                        <div class="apd_table_wrap apd_table_wrap_top5">
+                            <table class="apd_table">
+                                <thead id="apd_task_head"></thead>
+                                <tbody id="apd_task_body"></tbody>
+                            </table>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

@@ -1,0 +1,687 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <record id="view_forecast_line_allocation_tree" model="ir.ui.view">
+        <field name="name">forecast.line.allocation.tree</field>
+        <field name="model">forecast.line.allocation</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom">
+                <field name="mis_id" invisible="1"/>
+                <field name="income_line_id"/>
+                <field name="income_month_amount" readonly="1"/>
+                <field name="expense_line_id"/>
+                <field name="expense_month_amount" readonly="1"/>
+                <field name="amount"/>
+                <field name="note"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_forecast_line_allocation_form" model="ir.ui.view">
+        <field name="name">forecast.line.allocation.form</field>
+        <field name="model">forecast.line.allocation</field>
+        <field name="arch" type="xml">
+            <form string="Forecast Allocation">
+                <sheet>
+                    <group>
+                        <field name="mis_id"/>
+                        <field name="income_line_id"/>
+                        <field name="expense_line_id"/>
+                    </group>
+                    <group>
+                        <field name="income_month_amount" readonly="1"/>
+                        <field name="expense_month_amount" readonly="1"/>
+                        <field name="amount"/>
+                    </group>
+                    <group>
+                        <field name="note"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="mis_budget_tree_view" model="ir.ui.view">
+        <field name="name">mis.budget.tree</field>
+        <field name="model">mis.budget</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="name"/>
+                <field name="forecast_mon_cy"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="action_mis_budget" model="ir.actions.act_window">
+        <field name="name">Budgets</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">mis.budget</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="mis_budget_form_view" model="ir.ui.view">
+        <field name="name">mis.budget.form</field>
+        <field name="model">mis.budget</field>
+        <field name="arch" type="xml">
+            <form string="Budgets" class="cpa_mis_budget_form" delete="false">
+                <header>
+                    <!-- Budget name only. Start Month is hidden; Period From/To is the window. -->
+                    <field name="name" placeholder="Budget name" class="oe_inline cpa_budget_header_name"/>
+                    <field name="forecast_mon_cy" string="Start Month" invisible="1"/>
+                    <field name="is_ledger_loaded" invisible="1"/>
+                    <field name="show_complex_ui" invisible="1"/>
+                    <field name="show_budget_sections" invisible="1"/>
+                    <field name="show_budget_detail_lines" invisible="1"/>
+                    <field name="budget_panel_focus" invisible="1"/>
+                    <field name="budget_ui_notebook_page" invisible="1"/>
+                    <field name="budget_page_ui_state" invisible="1"/>
+                    <field name="dues_month_label" invisible="1"/>
+                    <field name="budget_hide_past" invisible="1"/>
+                    <field name="budget_fold" invisible="1"/>
+                    <field name="budget_month_span" invisible="1"/>
+                    <field name="budget_tree_col_widths" invisible="1"/>
+                    <field name="budget_line_group_by" invisible="1"/>
+                    <field name="budget_ui_theme" invisible="1"/>
+                </header>
+                <sheet class="cpa_mis_budget_sheet">
+                    <field name="last_forecast_income_name" invisible="1"/>
+                    <field name="last_forecast_income_line_name" invisible="1"/>
+                    <field name="last_forecast_income_account_id" invisible="1"/>
+                    <field name="last_forecast_income_partner_id" invisible="1"/>
+                    <field name="last_forecast_expense_name" invisible="1"/>
+                    <field name="last_forecast_expense_line_name" invisible="1"/>
+                    <field name="last_forecast_expense_account_id" invisible="1"/>
+                    <field name="last_forecast_expense_partner_id" invisible="1"/>
+
+                    <div class="cpa_budget_keyword_bar">
+                        <label for="budget_text_size" string="Text Size" class="o_form_label"/>
+                        <field name="budget_text_size"
+                               nolabel="1"
+                               class="cpa_budget_text_size oe_inline"/>
+                        <field name="budget_keyword_search" invisible="1"/>
+                    </div>
+                    <div class="cpa_budget_common_tools">
+                    <button name="action_feed_erp_orders" type="object"
+                            string="Load Orders" class="oe_highlight"
+                            title="Fill Budget from CPT / SPT Cont. Orders (Feed Orders)."/>
+                    <button name="action_load_cpt_tasks" type="object"
+                            string="Load Task" class="oe_highlight"
+                            title="Load Income lines from CPT Cont. Regi / ERP Tasks."/>
+                    <button name="action_open_add_task_wizard" type="object"
+                            string="Add Task" class="oe_highlight"/>
+                    <button name="action_clear_budget_data" type="object"
+                            string="Clear Data" class="btn-secondary"
+                            confirm="This will clear all Budget notebook data from this budget. Continue?"/>
+                    <button name="action_open_import_wizard" type="object" string="Import Excel"/>
+                    <button name="action_export_excel" type="object" string="Export Excel"/>
+                    <button name="action_toggle_budget_fold" type="object"
+                            string="Expand" class="oe_highlight cpa_budget_fold_btn cpa_budget_expand_btn"
+                            context="{'cpa_budget_keep_notebook': 1}"
+                            title="Expand or collapse tasks under clubbed groups"/>
+                    <button name="action_budget_group_frequency" type="object"
+                            string="Show Frequency Wise"
+                            attrs="{'invisible': [('budget_line_group_by', '=', 'frequency')]}"/>
+                    <button name="action_budget_ungroup" type="object"
+                            string="Hide Frequency Wise" class="oe_highlight"
+                            attrs="{'invisible': [('budget_line_group_by', '!=', 'frequency')]}"/>
+                    <button name="action_toggle_budget_hide_past" type="object"
+                            string="Hide Zero" class="btn btn-secondary cpa_budget_hide_past_btn"
+                            title="Hide lines with no amount in visible month columns."
+                            context="{'cpa_budget_keep_notebook': 1}"
+                            attrs="{'invisible': [('budget_hide_past', '=', True)]}"/>
+                    <button name="action_toggle_budget_hide_past" type="object"
+                            string="Show All" class="btn btn-secondary cpa_budget_hide_past_btn"
+                            context="{'cpa_budget_keep_notebook': 1}"
+                            attrs="{'invisible': [('budget_hide_past', '=', False)]}"/>
+                    <div class="cpa_budget_period_wrap">
+                    <div class="cpa_budget_period_box">
+                        <span class="cpa_budget_period_label">Period</span>
+                        <field name="budget_period_from" nolabel="1" widget="date"/>
+                        <span class="cpa_budget_period_sep">to</span>
+                        <field name="budget_period_to" nolabel="1" widget="date"/>
+                    </div>
+                    <div class="cpa_budget_span_toggles">
+                        <button name="action_budget_month_span_3" type="object"
+                                string="3m" class="btn btn-secondary cpa_budget_span_btn"
+                                context="{'cpa_budget_keep_notebook': 1}"/>
+                        <button name="action_budget_month_span_6" type="object"
+                                string="6m" class="btn btn-secondary cpa_budget_span_btn"
+                                context="{'cpa_budget_keep_notebook': 1}"/>
+                        <button name="action_budget_month_span_12" type="object"
+                                string="12m" class="btn btn-secondary cpa_budget_span_btn"
+                                context="{'cpa_budget_keep_notebook': 1}"/>
+                    </div>
+                    </div>
+                    </div>
+                    <notebook>
+                        <page string="Actual CY" name="actual_cy"
+                              attrs="{'invisible': [('show_complex_ui', '=', False)]}" invisible="1">
+                            <separator string="Income" class="cpa_section_title"/>
+                            <field name="is_repeat_income"/>
+                            <field name="income_actual_cy_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" domain="[('is_dues_club_section', '=', False)]" context="{'cpa_budget_start_month': forecast_mon_cy}">
+                                <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_actual" decoration-danger="is_duplicate_task">
+                                    <control>
+                                        <create string="Add a line"/>
+                                        <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="is_duplicate_task" invisible="1"/>
+                                    <field name="is_nested_client_section" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="actual_cy_account" string="Ledger Name" attrs="{'required': [('display_type', '=', False)]}"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True}"/>
+                                    <field name="task_user_id" string="Assign" readonly="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="actual_cy_jan" sum="Total"/>
+                                    <field name="actual_cy_feb" sum="Total"/>
+                                    <field name="actual_cy_mar" sum="Total"/>
+                                    <field name="actual_cy_apr" sum="Total"/>
+                                    <field name="actual_cy_may" sum="Total"/>
+                                    <field name="actual_cy_jun" sum="Total"/>
+                                    <field name="actual_cy_jul" sum="Total"/>
+                                    <field name="actual_cy_aug" sum="Total"/>
+                                    <field name="actual_cy_sep" sum="Total"/>
+                                    <field name="actual_cy_oct" sum="Total"/>
+                                    <field name="actual_cy_nov" sum="Total"/>
+                                    <field name="actual_cy_dec" sum="Total"/>
+                                    <field name="actual_cy_ytd" sum="Total" readonly="1"/>
+                                    <field name="actual_cy_total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                            <separator string="Expense" class="cpa_section_title"/>
+                            <field name="is_repeat_expense"/>
+                            <field name="expense_actual_cy_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" domain="[('is_dues_club_section', '=', False)]" context="{'cpa_budget_start_month': forecast_mon_cy}">
+                                <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_actual">
+                                    <control>
+                                        <create string="Add a line"/>
+                                        <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="actual_cy_account" string="Ledger Name" attrs="{'required': [('display_type', '=', False)]}"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True}"/>
+                                    <field name="task_user_id" string="Assign" readonly="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="actual_cy_jan" sum="Total"/>
+                                    <field name="actual_cy_feb" sum="Total"/>
+                                    <field name="actual_cy_mar" sum="Total"/>
+                                    <field name="actual_cy_apr" sum="Total"/>
+                                    <field name="actual_cy_may" sum="Total"/>
+                                    <field name="actual_cy_jun" sum="Total"/>
+                                    <field name="actual_cy_jul" sum="Total"/>
+                                    <field name="actual_cy_aug" sum="Total"/>
+                                    <field name="actual_cy_sep" sum="Total"/>
+                                    <field name="actual_cy_oct" sum="Total"/>
+                                    <field name="actual_cy_nov" sum="Total"/>
+                                    <field name="actual_cy_dec" sum="Total"/>
+                                    <field name="actual_cy_ytd" sum="Total" readonly="1"/>
+                                    <field name="actual_cy_total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Actual LY" name="actual_ly"
+                              attrs="{'invisible': [('show_complex_ui', '=', False)]}" invisible="1">
+                            <separator string="Income" class="cpa_section_title"/>
+                            <field name="income_actual_ly_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" domain="[('is_dues_club_section', '=', False)]" context="{'cpa_budget_start_month': forecast_mon_cy}">
+                                <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_ly" decoration-danger="is_duplicate_task">
+                                    <control>
+                                        <create string="Add a line"/>
+                                        <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="is_duplicate_task" invisible="1"/>
+                                    <field name="is_nested_client_section" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="actual_ly_account_id" string="Ledger Name" readonly="1"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True}"/>
+                                    <field name="task_user_id" string="Assign" readonly="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="actual_ly_jan" sum="Total"/>
+                                    <field name="actual_ly_feb" sum="Total"/>
+                                    <field name="actual_ly_mar" sum="Total"/>
+                                    <field name="actual_ly_apr" sum="Total"/>
+                                    <field name="actual_ly_may" sum="Total"/>
+                                    <field name="actual_ly_jun" sum="Total"/>
+                                    <field name="actual_ly_jul" sum="Total"/>
+                                    <field name="actual_ly_aug" sum="Total"/>
+                                    <field name="actual_ly_sep" sum="Total"/>
+                                    <field name="actual_ly_oct" sum="Total"/>
+                                    <field name="actual_ly_nov" sum="Total"/>
+                                    <field name="actual_ly_dec" sum="Total"/>
+                                    <field name="actual_ly_ytd" sum="Total" readonly="1"/>
+                                    <field name="actual_ly_total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                            <separator string="Expense" class="cpa_section_title"/>
+                            <field name="expense_actual_ly_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" domain="[('is_dues_club_section', '=', False)]" context="{'cpa_budget_start_month': forecast_mon_cy}">
+                                <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_ly">
+                                    <control>
+                                        <create string="Add a line"/>
+                                        <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="actual_ly_account_id" string="Ledger Name" readonly="1"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True}"/>
+                                    <field name="task_user_id" string="Assign" readonly="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="actual_ly_jan" sum="Total"/>
+                                    <field name="actual_ly_feb" sum="Total"/>
+                                    <field name="actual_ly_mar" sum="Total"/>
+                                    <field name="actual_ly_apr" sum="Total"/>
+                                    <field name="actual_ly_may" sum="Total"/>
+                                    <field name="actual_ly_jun" sum="Total"/>
+                                    <field name="actual_ly_jul" sum="Total"/>
+                                    <field name="actual_ly_aug" sum="Total"/>
+                                    <field name="actual_ly_sep" sum="Total"/>
+                                    <field name="actual_ly_oct" sum="Total"/>
+                                    <field name="actual_ly_nov" sum="Total"/>
+                                    <field name="actual_ly_dec" sum="Total"/>
+                                    <field name="actual_ly_ytd" sum="Total" readonly="1"/>
+                                    <field name="actual_ly_total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Payment CYP" name="payment_cyp"
+                              attrs="{'invisible': [('show_complex_ui', '=', False)]}" invisible="1">
+                            <separator string="Income" class="cpa_section_title"/>
+                            <field name="income_payment_cyp_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" domain="[('is_dues_club_section', '=', False)]" context="{'cpa_budget_start_month': forecast_mon_cy}">
+                                <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_payment" decoration-danger="is_duplicate_task">
+                                    <control>
+                                        <create string="Add a line"/>
+                                        <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="is_duplicate_task" invisible="1"/>
+                                    <field name="is_nested_client_section" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="payment_cyp_account" string="Ledger Name" readonly="1"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True}"/>
+                                    <field name="task_user_id" string="Assign" readonly="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="payment_cyp_jan" sum="Total"/>
+                                    <field name="payment_cyp_feb" sum="Total"/>
+                                    <field name="payment_cyp_mar" sum="Total"/>
+                                    <field name="payment_cyp_apr" sum="Total"/>
+                                    <field name="payment_cyp_may" sum="Total"/>
+                                    <field name="payment_cyp_jun" sum="Total"/>
+                                    <field name="payment_cyp_jul" sum="Total"/>
+                                    <field name="payment_cyp_aug" sum="Total"/>
+                                    <field name="payment_cyp_sep" sum="Total"/>
+                                    <field name="payment_cyp_oct" sum="Total"/>
+                                    <field name="payment_cyp_nov" sum="Total"/>
+                                    <field name="payment_cyp_dec" sum="Total"/>
+                                    <field name="payment_cyp_ytd" sum="Total" readonly="1"/>
+                                    <field name="payment_cyp_total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                            <separator string="Expense" class="cpa_section_title"/>
+                            <field name="expense_payment_cyp_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" domain="[('is_dues_club_section', '=', False)]" context="{'cpa_budget_start_month': forecast_mon_cy}">
+                                <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_payment">
+                                    <control>
+                                        <create string="Add a line"/>
+                                        <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="payment_cyp_account" string="Ledger Name" readonly="1"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True}"/>
+                                    <field name="task_user_id" string="Assign" readonly="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="payment_cyp_jan" sum="Total"/>
+                                    <field name="payment_cyp_feb" sum="Total"/>
+                                    <field name="payment_cyp_mar" sum="Total"/>
+                                    <field name="payment_cyp_apr" sum="Total"/>
+                                    <field name="payment_cyp_may" sum="Total"/>
+                                    <field name="payment_cyp_jun" sum="Total"/>
+                                    <field name="payment_cyp_jul" sum="Total"/>
+                                    <field name="payment_cyp_aug" sum="Total"/>
+                                    <field name="payment_cyp_sep" sum="Total"/>
+                                    <field name="payment_cyp_oct" sum="Total"/>
+                                    <field name="payment_cyp_nov" sum="Total"/>
+                                    <field name="payment_cyp_dec" sum="Total"/>
+                                    <field name="payment_cyp_ytd" sum="Total" readonly="1"/>
+                                    <field name="payment_cyp_total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="CPT" name="budget_income" class="cpa_budget_income_page">
+                            <field name="income_budget_cy_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" domain="[('is_dues_club_section', '=', False)]" context="{'cpa_budget_start_month': forecast_mon_cy}" class="cpa_budget_o2m_income">
+                                <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_budget" decoration-danger="is_duplicate_task">
+                                    <control>
+                                        <create string="Add a line"/>
+                                        <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="is_duplicate_task" invisible="1"/>
+                                    <field name="is_nested_client_section" invisible="1"/>
+                                    <field name="month_cell_notes" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="actual_cy_account" invisible="1"/>
+                                    <field name="ledger_name_display" string="Ledger" readonly="1"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True, 'no_quick_create': True}"/>
+                                    <field name="task_user_id" invisible="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="budget_cy_jan" string="JAN" sum="Total"/>
+                                    <field name="budget_cy_feb" string="FEB" sum="Total"/>
+                                    <field name="budget_cy_mar" string="MAR" sum="Total"/>
+                                    <field name="budget_cy_apr" string="APR" sum="Total"/>
+                                    <field name="budget_cy_may" string="MAY" sum="Total"/>
+                                    <field name="budget_cy_jun" string="JUN" sum="Total"/>
+                                    <field name="budget_cy_jul" string="JUL" sum="Total"/>
+                                    <field name="budget_cy_aug" string="AUG" sum="Total"/>
+                                    <field name="budget_cy_sep" string="SEP" sum="Total"/>
+                                    <field name="budget_cy_oct" string="OCT" sum="Total"/>
+                                    <field name="budget_cy_nov" string="NOV" sum="Total"/>
+                                    <field name="budget_cy_dec" string="DEC" sum="Total"/>
+                                    <field name="budget_cy_ytd" string="YTD" sum="Total" readonly="1"/>
+                                    <field name="budget_cy_total" string="Total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Expenses" name="budget_expense" class="cpa_budget_expense_page">
+                            <field name="expense_budget_cy_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" domain="[('is_dues_club_section', '=', False)]" context="{'cpa_budget_start_month': forecast_mon_cy}" class="cpa_budget_o2m_expense">
+                                <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_budget">
+                                    <control>
+                                        <create string="Add a line"/>
+                                        <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                    </control>
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="month_cell_notes" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="actual_cy_account" invisible="1"/>
+                                    <field name="ledger_name_display" string="Ledger" readonly="1"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True, 'no_quick_create': True}"/>
+                                    <field name="task_user_id" invisible="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="budget_cy_jan" string="JAN" sum="Total"/>
+                                    <field name="budget_cy_feb" string="FEB" sum="Total"/>
+                                    <field name="budget_cy_mar" string="MAR" sum="Total"/>
+                                    <field name="budget_cy_apr" string="APR" sum="Total"/>
+                                    <field name="budget_cy_may" string="MAY" sum="Total"/>
+                                    <field name="budget_cy_jun" string="JUN" sum="Total"/>
+                                    <field name="budget_cy_jul" string="JUL" sum="Total"/>
+                                    <field name="budget_cy_aug" string="AUG" sum="Total"/>
+                                    <field name="budget_cy_sep" string="SEP" sum="Total"/>
+                                    <field name="budget_cy_oct" string="OCT" sum="Total"/>
+                                    <field name="budget_cy_nov" string="NOV" sum="Total"/>
+                                    <field name="budget_cy_dec" string="DEC" sum="Total"/>
+                                    <field name="budget_cy_ytd" string="YTD" sum="Total" readonly="1"/>
+                                    <field name="budget_cy_total" string="Total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+
+                        <page string="Forecast" name="forecast"
+                              attrs="{'invisible': [('show_complex_ui', '=', False)]}" invisible="1">
+                            <group class="cpa_forecast_controls" col="4">
+                                <field name="forecast_view_mode" invisible="1"/>
+                                <field name="forecast_view_selector_html" widget="erp_readonly_html" nolabel="1" readonly="1"/>
+                            </group>
+                            <field name="forecast_section_html" widget="erp_readonly_html" nolabel="1" readonly="1" attrs="{'invisible': [('forecast_view_mode', 'not in', ['detail', 'summary'])]}"/>
+                            <field name="forecast_allocation_html" widget="erp_readonly_html" nolabel="1" readonly="1" attrs="{'invisible': [('forecast_view_mode', '!=', 'allocation')]}"/>
+                            <group col="1" attrs="{'invisible': [('forecast_view_mode', '!=', 'detail')]}">
+                                <separator string="Forecast Income Details" class="cpa_section_title"/>
+                                <button name="action_open_forecast_income_ledger_wizard" type="object"
+                                        string="Browse Income Ledgers (L1/L2)" class="oe_link"
+                                        attrs="{'invisible': [('forecast_view_mode', '!=', 'detail')]}"/>
+                                <field name="forecast_line" nolabel="1" widget="section_and_note_one2many" options="{'no_open': True}" context="{'default_mis_id': active_id, 'default_name': last_forecast_income_name, 'default_line_name': last_forecast_income_line_name, 'default_income_account_id': last_forecast_income_account_id, 'default_partner_id': last_forecast_income_partner_id, 'forecast_ledger_kind': 'income'}">
+                                    <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_forecast">
+                                        <control>
+                                            <button name="action_search_income_ledgers" string="Add a line" type="object" class="oe_highlight"/>
+                                            <create string="Add blank line"/>
+                                            <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                        </control>
+                                        <field name="display_type" invisible="1"/>
+                                        <field name="sequence" string="Sr."/>
+                                        <field name="name" widget="section_and_note_text"/>
+                                        <field name="income_account_id" string="Ledger"
+                                               options="{'no_create': True}"
+                                               context="{'forecast_ledger_kind': 'income', 'search_view_ref': 'co_erp_tally.view_account_forecast_ledger_search', 'tree_view_ref': 'co_erp_tally.view_account_forecast_ledger_tree'}"
+                                               attrs="{'invisible': [('display_type', '!=', False)], 'required': [('display_type', '=', False)]}"/>
+                                        <field name="partner_id" attrs="{'invisible': [('display_type', '!=', False)]}"/>
+                                        <field name="income_opening" sum="Total"/>
+                                        <field name="income_cm" sum="Total"/>
+                                        <field name="income_nm" sum="Total"/>
+                                        <field name="income_pm" sum="Total"/>
+                                        <field name="income_net_bln" sum="Total" readonly="1"/>
+                                        <field name="income_allocated_amount" sum="Total" readonly="1"/>
+                                        <field name="income_pending_amount" sum="Total" readonly="1"/>
+                                        <button name="action_open_allocation" string="Allocate" type="object" class="oe_highlight" attrs="{'invisible': ['|', ('display_type', '!=', False), ('id', '=', False)]}"/>
+                                    </tree>
+                                </field>
+                                <separator string="Forecast Expenses Details" class="cpa_section_title"/>
+                                <button name="action_open_forecast_expense_ledger_wizard" type="object"
+                                        string="Browse Expense Ledgers (L1/L2)" class="oe_link"
+                                        attrs="{'invisible': [('forecast_view_mode', '!=', 'detail')]}"/>
+                                <field name="forecast_line_expense" nolabel="1" widget="section_and_note_one2many" options="{'no_open': True}" context="{'default_mis_id': active_id, 'default_name': last_forecast_expense_name, 'default_line_name': last_forecast_expense_line_name, 'default_expense_account_id': last_forecast_expense_account_id, 'default_partner_id': last_forecast_expense_partner_id, 'forecast_ledger_kind': 'expense'}">
+                                    <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_forecast">
+                                        <control>
+                                            <button name="action_search_expense_ledgers" string="Add a line" type="object" class="oe_highlight"/>
+                                            <create string="Add blank line"/>
+                                            <create string="Add a section" context="{'default_display_type': 'line_section'}"/>
+                                        </control>
+                                        <field name="display_type" invisible="1"/>
+                                        <field name="sequence" string="Sr."/>
+                                        <field name="name" widget="section_and_note_text"/>
+                                        <field name="expense_account_id" string="Ledger"
+                                               options="{'no_create': True}"
+                                               context="{'forecast_ledger_kind': 'expense', 'search_view_ref': 'co_erp_tally.view_account_forecast_ledger_search', 'tree_view_ref': 'co_erp_tally.view_account_forecast_ledger_tree'}"
+                                               attrs="{'invisible': [('display_type', '!=', False)], 'required': [('display_type', '=', False)]}"/>
+                                        <field name="partner_id" attrs="{'invisible': [('display_type', '!=', False)]}"/>
+                                        <field name="expense_opening" sum="Total"/>
+                                        <field name="expense_cm" sum="Total"/>
+                                        <field name="expense_nm" sum="Total"/>
+                                        <field name="expense_pm" sum="Total"/>
+                                        <field name="expense_net_bln" sum="Total" readonly="1"/>
+                                        <field name="expense_allocated_amount" sum="Total" readonly="1"/>
+                                        <field name="expense_pending_amount" sum="Total" readonly="1"/>
+                                        <button name="action_open_allocation" string="Allocate" type="object" class="oe_highlight" attrs="{'invisible': ['|', ('display_type', '!=', False), ('id', '=', False)]}"/>
+                                    </tree>
+                                </field>
+                            </group>
+                        </page>
+
+                        <page string="Allocations" name="allocations"
+                              attrs="{'invisible': [('show_complex_ui', '=', False)]}" invisible="1">
+                            <field name="allocation_line_ids">
+                                <tree editable="bottom" limit="2000" class="cpa_budget_tree cpa_budget_tree_alloc">
+                                    <field name="mis_id" invisible="1"/>
+                                    <field name="income_line_id"/>
+                                    <field name="income_month_amount" readonly="1"/>
+                                    <field name="expense_line_id"/>
+                                    <field name="expense_month_amount" readonly="1"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <!-- Summary removed — simple budget keeps Income / Expenses / In Progress / Dues / AMC only -->
+                        <page string="In Progress" name="budget_in_progress" class="cpa_budget_in_progress_page">
+                            <field name="in_progress_line_ids" widget="section_and_note_one2many" options="{'no_open': True}">
+                                <tree editable="bottom" create="false" limit="2000" class="cpa_budget_tree cpa_budget_tree_budget cpa_budget_tree_in_progress">
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="task_id" string="Task" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="scope_name" string="Scope" readonly="1"/>
+                                    <field name="task_status" string="Status" readonly="1"/>
+                                    <field name="user_id" string="Assign" readonly="1"/>
+                                    <field name="activity_count" string="Acts" sum="Total" readonly="1"/>
+                                    <field name="date_start" string="Start Date" readonly="1"/>
+                                    <field name="date_end" string="End Date" readonly="1"/>
+                                    <field name="date_deadline" string="Due Date" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Dues" name="budget_dues" class="cpa_budget_dues_page">
+                            <separator string="Income" class="cpa_section_title cpa_budget_income_sep"/>
+                            <field name="income_dues_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" class="cpa_budget_o2m_income">
+                                <tree editable="bottom" create="false" delete="false" limit="2000" class="cpa_budget_tree cpa_budget_tree_budget cpa_budget_tree_dues">
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="line_name" invisible="1"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="task_id" string="Task" readonly="1"/>
+                                    <button name="action_open_budget_task" type="object" icon="fa-external-link"
+                                            title="Open Task" aria-label="Open Task"
+                                            class="oe_link cpa_budget_task_open"
+                                            attrs="{'invisible': [('task_id', '=', False)]}"/>
+                                    <field name="task_scope_name" string="Scope" readonly="1"/>
+                                    <field name="task_status_label" string="Status" readonly="1"/>
+                                    <field name="dues_month_amount" string="Aug" sum="Total" readonly="1"/>
+                                    <field name="dues_paid" string="Paid" sum="Total"
+                                           attrs="{'readonly': [('display_type', '=', 'line_section')]}"/>
+                                    <field name="dues_balance" string="Dues" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                            <separator string="Expense" class="cpa_section_title cpa_budget_expense_sep"/>
+                            <field name="expense_dues_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" class="cpa_budget_o2m_expense">
+                                <tree editable="bottom" create="false" delete="false" limit="2000" class="cpa_budget_tree cpa_budget_tree_budget cpa_budget_tree_dues">
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="line_name" invisible="1"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="task_id" string="Task" readonly="1"/>
+                                    <button name="action_open_budget_task" type="object" icon="fa-external-link"
+                                            title="Open Task" aria-label="Open Task"
+                                            class="oe_link cpa_budget_task_open"
+                                            attrs="{'invisible': [('task_id', '=', False)]}"/>
+                                    <field name="task_scope_name" string="Scope" readonly="1"/>
+                                    <field name="task_status_label" string="Status" readonly="1"/>
+                                    <field name="dues_month_amount" string="Aug" sum="Total" readonly="1"/>
+                                    <field name="dues_paid" string="Paid" sum="Total"
+                                           attrs="{'readonly': [('display_type', '=', 'line_section')]}"/>
+                                    <field name="dues_balance" string="Dues" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="AMC Sch" name="budget_amc" class="cpa_budget_amc_page">
+                            <div class="cpa_budget_odoo_search_host"/>
+                            <separator string="Income" class="cpa_section_title cpa_budget_income_sep"/>
+                            <field name="income_amc_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" context="{'cpa_budget_start_month': forecast_mon_cy}" class="cpa_budget_o2m_income">
+                                <tree editable="bottom" create="false" delete="false" limit="2000" class="cpa_budget_tree cpa_budget_tree_budget cpa_budget_tree_amc" decoration-danger="is_duplicate_task">
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="is_amc_scope" invisible="1"/>
+                                    <field name="is_duplicate_task" invisible="1"/>
+                                    <field name="is_nested_client_section" invisible="1"/>
+                                    <field name="month_cell_notes" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="actual_cy_account" invisible="1"/>
+                                    <field name="ledger_name_display" string="Ledger" readonly="1"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True, 'no_quick_create': True}"/>
+                                    <field name="task_scope_name" string="Scope" readonly="1"/>
+                                    <field name="task_status_label" string="Status" readonly="1"/>
+                                    <field name="task_user_id" string="Assign" readonly="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="budget_cy_jan" string="JAN" sum="Total"/>
+                                    <field name="budget_cy_feb" string="FEB" sum="Total"/>
+                                    <field name="budget_cy_mar" string="MAR" sum="Total"/>
+                                    <field name="budget_cy_apr" string="APR" sum="Total"/>
+                                    <field name="budget_cy_may" string="MAY" sum="Total"/>
+                                    <field name="budget_cy_jun" string="JUN" sum="Total"/>
+                                    <field name="budget_cy_jul" string="JUL" sum="Total"/>
+                                    <field name="budget_cy_aug" string="AUG" sum="Total"/>
+                                    <field name="budget_cy_sep" string="SEP" sum="Total"/>
+                                    <field name="budget_cy_oct" string="OCT" sum="Total"/>
+                                    <field name="budget_cy_nov" string="NOV" sum="Total"/>
+                                    <field name="budget_cy_dec" string="DEC" sum="Total"/>
+                                    <field name="budget_cy_ytd" string="YTD" sum="Total" readonly="1"/>
+                                    <field name="budget_cy_total" string="Total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                            <separator string="Expense" class="cpa_section_title cpa_budget_expense_sep"/>
+                            <field name="expense_amc_line_ids" widget="section_and_note_one2many" options="{'no_open': True}" context="{'cpa_budget_start_month': forecast_mon_cy}" class="cpa_budget_o2m_expense">
+                                <tree editable="bottom" create="false" delete="false" limit="2000" class="cpa_budget_tree cpa_budget_tree_budget cpa_budget_tree_amc">
+                                    <field name="display_type" invisible="1"/>
+                                    <field name="is_amc_scope" invisible="1"/>
+                                    <field name="month_cell_notes" invisible="1"/>
+                                    <field name="line_selected" string=" " widget="boolean"/>
+                                    <field name="sr_no" string="Sr." readonly="1"/>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="actual_cy_account" invisible="1"/>
+                                    <field name="ledger_name_display" string="Ledger" readonly="1"/>
+                                    <field name="task_id" string="Task Name" options="{'no_create': True, 'no_quick_create': True}"/>
+                                    <field name="task_scope_name" string="Scope" readonly="1"/>
+                                    <field name="task_status_label" string="Status" readonly="1"/>
+                                    <field name="task_user_id" string="Assign" readonly="1"/>
+                                    <field name="task_inv_frequency" string="Inv Freq" readonly="1"/>
+                                    <field name="task_contract_amount" string="Cont Amt" sum="Total" readonly="1"/>
+                                    <field name="name" invisible="1"/>
+                                    <field name="partner_id" string="Partner" options="{'no_create': True}"/>
+                                    <field name="budget_cy_jan" string="JAN" sum="Total"/>
+                                    <field name="budget_cy_feb" string="FEB" sum="Total"/>
+                                    <field name="budget_cy_mar" string="MAR" sum="Total"/>
+                                    <field name="budget_cy_apr" string="APR" sum="Total"/>
+                                    <field name="budget_cy_may" string="MAY" sum="Total"/>
+                                    <field name="budget_cy_jun" string="JUN" sum="Total"/>
+                                    <field name="budget_cy_jul" string="JUL" sum="Total"/>
+                                    <field name="budget_cy_aug" string="AUG" sum="Total"/>
+                                    <field name="budget_cy_sep" string="SEP" sum="Total"/>
+                                    <field name="budget_cy_oct" string="OCT" sum="Total"/>
+                                    <field name="budget_cy_nov" string="NOV" sum="Total"/>
+                                    <field name="budget_cy_dec" string="DEC" sum="Total"/>
+                                    <field name="budget_cy_ytd" string="YTD" sum="Total" readonly="1"/>
+                                    <field name="budget_cy_total" string="Total" sum="Total" readonly="1"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
+
+
+

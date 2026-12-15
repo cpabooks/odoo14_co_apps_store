@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_tally_ledger_merge_wizard_form" model="ir.ui.view">
+        <field name="name">tally.ledger.merge.wizard.form</field>
+        <field name="model">tally.ledger.merge.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Merge ledger">
+                <group>
+                    <field name="report_id" invisible="1"/>
+                    <field name="company_ids" invisible="1"/>
+                    <field name="related_account_ids" invisible="1"/>
+                    <field name="source_names"/>
+                    <field name="line_count"/>
+                    <field name="available_account_ids" invisible="1"/>
+                    <field name="show_all_company_ledgers"/>
+                    <field name="change_payment_ledger"/>
+                    <field name="super_power"/>
+                    <field name="target_account_id"
+                           options="{'no_create': True, 'no_open': True}"
+                           attrs="{'required': [('line_count', '>', 0)]}"/>
+                </group>
+                <field name="line_ids" readonly="1">
+                    <tree>
+                        <field name="date"/>
+                        <field name="move_id"/>
+                        <field name="account_id"/>
+                        <field name="name"/>
+                        <field name="debit"/>
+                        <field name="credit"/>
+                    </tree>
+                </field>
+                <footer>
+                    <button name="action_merge" type="object" string="Merge ledger"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

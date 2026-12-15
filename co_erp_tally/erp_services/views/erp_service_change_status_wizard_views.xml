@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_change_status_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.change.status.wizard.form</field>
+        <field name="model">erp.service.change.status.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Change Status">
+                <group>
+                    <field name="contract_count" readonly="1"/>
+                    <field name="current_status_summary" readonly="1"/>
+                    <field name="contract_status" string="New status"/>
+                </group>
+                <field name="contract_ids" invisible="1"/>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

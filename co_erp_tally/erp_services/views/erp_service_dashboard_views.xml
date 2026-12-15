@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_dashboard_view_form" model="ir.ui.view">
+        <field name="name">erp.service.dashboard.form</field>
+        <field name="model">erp.service.dashboard</field>
+        <field name="priority">1</field>
+        <field name="arch" type="xml">
+            <form string="My Activity Dashboard" create="false" edit="true" delete="false" class="o_erp_my_activity_dashboard_form">
+                <header>
+                    <button name="action_create_activity" type="object" string="CREATE ACTIVITY"
+                            class="oe_highlight o_erp_dashboard_create_activity_btn"/>
+                    <button name="action_create_project" type="object" string="CREATE PROJECT"
+                            class="oe_highlight o_erp_dashboard_create_activity_btn"/>
+                    <button name="action_create_task" type="object" string="CREATE TASK"
+                            class="oe_highlight o_erp_dashboard_create_activity_btn"/>
+                    <button name="action_create_ticket" type="object" string="CREATE TICKET"
+                            class="oe_highlight o_erp_dashboard_create_activity_btn"/>
+                    <button name="action_print_pending_tasks" type="object" string="PRINT PENDING TASK" icon="fa-print"
+                            class="btn-warning o_erp_dashboard_create_activity_btn o_erp_print_pending_btn"/>
+                    <button name="action_print_monthly_tasks" type="object" string="PRINT MONTHLY TASK" icon="fa-print"
+                            class="btn-primary o_erp_dashboard_create_activity_btn o_erp_print_monthly_btn"/>
+                </header>
+                <sheet class="o_erp_dashboard_sheet_tight">
+                    <field name="name" invisible="1"/>
+                    <field name="wrap_lines" invisible="1"/>
+                    <field name="dashboard_user_id" invisible="1"/>
+                    <field name="assigned_scope" invisible="1"/>
+                    <div class="o_erp_dash_users_row">
+                        <label for="assigned_user_ids" string="Change User" class="o_erp_dash_users_label"/>
+                        <field name="assigned_user_ids" widget="many2many_tags" nolabel="1" class="o_erp_dash_users_tags"
+                               placeholder="All users (add one or more users)"
+                               domain="[('share', '=', False)]" options="{'no_create': True, 'no_open': True}"/>
+                        <button name="action_dash_all_users" type="object" string="All Users" icon="fa-users"
+                                class="btn btn-sm btn-secondary o_erp_dash_all_users_btn"
+                                title="Show every user's tasks and activities (kept until you change it)"/>
+                        <field name="dashboard_user_bar_html" widget="erp_readonly_html" nolabel="1"/>
+                    </div>
+                    <div class="o_erp_dashboard_hero o_erp_dashboard_hero_tabs_only">
+                        <h1 class="o_erp_dashboard_hero_title">My Activity Dashboard</h1>
+                    </div>
+                    <div class="o_erp_dashboard_notebook_wrap">
+                        <button name="action_open_dashboard_payment" type="object" string="Payment"
+                                class="btn-link o_erp_dashboard_payment_tab"/>
+                    <notebook name="cpabooks_my_dashboard_notebook">
+                        <page string="My Pipeline" name="erp_dashboard_my_activities">
+                            <field name="activity_status_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Timesheet" name="erp_dashboard_timesheet">
+                            <field name="timesheet_dashboard_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Task" name="erp_dashboard_my_task">
+                            <field name="my_task_sort" invisible="1"/>
+                            <field name="my_task_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Projects" name="erp_dashboard_projects">
+                            <field name="live_projects_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="VT Regi" name="erp_dashboard_my_registrations">
+                            <field name="my_registration_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="CT Regi" name="erp_dashboard_ct_regi">
+                            <field name="my_ct_regi_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Amendment" name="erp_dashboard_amendment">
+                            <field name="my_amendment_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="De-Registration" name="erp_dashboard_dereg">
+                            <field name="my_dereg_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="DT" name="erp_dashboard_my_dt">
+                            <field name="attachment_dashboard_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Activity" name="erp_dashboard_my_activity">
+                            <field name="my_activity_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Overview" name="erp_dashboard_overview">
+                            <field name="project_dashboard_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Messaging Board" name="erp_dashboard_messaging" invisible="1">
+                            <field name="messaging_board_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="VTF" name="erp_dashboard_vtf">
+                            <field name="vtf_dashboard_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="CT Filing" name="erp_dashboard_ct_filing">
+                            <field name="ct_filing_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="To Check" name="erp_dashboard_to_check">
+                            <field name="to_check_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="To Approve" name="erp_dashboard_to_approve">
+                            <field name="to_approve_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Audit Support" name="erp_dashboard_scope_audit">
+                            <field name="scope_audit_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Bookkeeping" name="erp_dashboard_scope_bookkeeping">
+                            <field name="scope_bookkeeping_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="CFO Services" name="erp_dashboard_scope_cfo">
+                            <field name="scope_cfo_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="ERP AMC" name="erp_dashboard_scope_erp_amc">
+                            <field name="scope_erp_amc_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="ERP Customization" name="erp_dashboard_scope_erp_custom">
+                            <field name="scope_erp_custom_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="ERP Implementation" name="erp_dashboard_scope_erp_impl">
+                            <field name="scope_erp_impl_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Module Sales" name="erp_dashboard_scope_module_sales">
+                            <field name="scope_module_sales_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Penalty Application" name="erp_dashboard_scope_penalty">
+                            <field name="scope_penalty_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                        <page string="Various Works" name="erp_dashboard_scope_various">
+                            <field name="scope_various_html" widget="erp_readonly_html" nolabel="1"/>
+                        </page>
+                    </notebook>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_all_activity_dashboard_view_form" model="ir.ui.view">
+        <field name="name">erp.service.dashboard.all.activity.form</field>
+        <field name="model">erp.service.dashboard</field>
+        <field name="priority">99</field>
+        <field name="arch" type="xml">
+            <form string="All Activity Dashboard" create="false" edit="false" delete="false">
+                <sheet>
+                    <group col="5">
+                        <button name="action_open_all_activities" type="object" class="oe_stat_button" icon="fa-calendar-check-o">
+                            <field name="all_activity_total" string="Activities" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_overdue_activities" type="object" class="oe_stat_button" icon="fa-warning">
+                            <field name="all_activity_overdue" string="Overdue" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_done_activities" type="object" class="oe_stat_button" icon="fa-check-circle">
+                            <field name="all_activity_done" string="Done" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_all_activity_tasks" type="object" class="oe_stat_button" icon="fa-tasks">
+                            <field name="open_tasks" string="Tasks" widget="statinfo"/>
+                        </button>
+                        <button name="action_open_projects" type="object" class="oe_stat_button" icon="fa-folder-open">
+                            <field name="running_projects" string="Projects" widget="statinfo"/>
+                        </button>
+                    </group>
+                    <field name="all_activity_dashboard_html" widget="erp_readonly_html" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_dashboard_server_action" model="ir.actions.server">
+        <field name="name">ERP &amp; Services Dashboard</field>
+        <field name="model_id" ref="model_erp_service_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.dashboard'].open_dashboard_action()</field>
+    </record>
+
+    <record id="erp_service_all_activity_dashboard_server_action" model="ir.actions.server">
+        <field name="name">All Activity Dashboard</field>
+        <field name="model_id" ref="model_erp_service_dashboard"/>
+        <field name="state">code</field>
+        <field name="code">action = env['erp.service.dashboard'].open_all_activity_dashboard_action()</field>
+    </record>
+</odoo>

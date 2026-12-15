@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+  <record id="view_tally_ledger_payment_wizard_form" model="ir.ui.view">
+    <field name="name">tally.ledger.payment.wizard.form</field>
+    <field name="model">tally.ledger.payment.wizard</field>
+    <field name="arch" type="xml">
+      <form string="Register payment">
+        <group>
+          <group>
+            <field name="report_id" invisible="1"/>
+            <field name="company_id" invisible="1"/>
+            <field name="currency_id" invisible="1"/>
+            <field name="use_bill_date"/>
+            <field name="payment_date"
+                   attrs="{'invisible': [('use_bill_date', '=', True)], 'required': [('use_bill_date', '=', False)]}"/>
+          </group>
+          <group>
+            <field name="journal_id"/>
+            <field name="amount"/>
+          </group>
+        </group>
+        <field name="line_ids" nolabel="1" readonly="1">
+          <tree create="0" edit="0" delete="0">
+            <field name="name"/>
+            <field name="payment_date"/>
+            <field name="partner_id"/>
+            <field name="invoice_date"/>
+            <field name="currency_id" invisible="1"/>
+            <field name="amount_total"/>
+            <field name="amount_residual"/>
+            <field name="move_id" invisible="1"/>
+          </tree>
+        </field>
+        <footer>
+          <button name="action_register_payment" type="object"
+                  string="Register payment" class="btn-primary"/>
+          <button string="Cancel" class="btn-secondary" special="cancel"/>
+        </footer>
+      </form>
+    </field>
+  </record>
+</odoo>

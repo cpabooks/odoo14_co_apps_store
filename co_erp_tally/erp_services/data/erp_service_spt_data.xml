@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="erp.service.expense.type" name="ensure_default_expense_types"/>
+    <function model="erp.service.spt" name="ensure_default_spt_items"/>
+    <function model="erp.service.spt.line" name="sync_all_spt_review_buckets"/>
+</odoo>

@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- L4 Manual Budgeting (Abdus 2026-11-22): same look as L2, manual data, no links. -->
+    <record id="erp_service_manual_budget_wizard_form" model="ir.ui.view">
+        <field name="name">erp.service.manual.budget.wizard.form</field>
+        <field name="model">erp.service.manual.budget.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Manual Budgeting" create="false" edit="true">
+                <header>
+                    <button name="action_apply" type="object" string="Apply" class="oe_highlight"/>
+                    <button name="action_reset_period" type="object" string="Reset Period"/>
+                    <button name="action_fold_lines" type="object" string="Lines Fold"
+                            attrs="{'invisible': [('lines_folded', '=', True)]}"/>
+                    <button name="action_unfold_lines" type="object" string="Lines Unfold"
+                            attrs="{'invisible': [('lines_folded', '=', False)]}"/>
+                    <button name="action_fetch_from_actual" type="object" string="Fetch from Actual"
+                            confirm="Replace ALL manual budget lines with the L1 income (scope wise) and L2 expenses (type wise) of 12 months from Period Start?"/>
+                    <button name="action_export_xlsx" type="object" string="Export"
+                            help="Download Income, Expenses and Net of this period as Excel"/>
+                </header>
+                <sheet>
+                    <field name="table_type" invisible="1"/>
+                    <field name="view_mode" invisible="1"/>
+                    <group col="4">
+                        <field name="period_start"/>
+                        <label for="period_end"/>
+                        <div class="o_row">
+                            <field name="period_end"/>
+                            <button name="action_period_last_12" type="object" string="Last 12 Months" class="btn-secondary btn-sm"
+                                    help="12 months up to last month"/>
+                            <button name="action_period_next_12" type="object" string="Next 12 Months" class="btn-secondary btn-sm"
+                                    help="12 months from next month"/>
+                            <button name="action_period_last_year" type="object" string="Last Year" class="btn-secondary btn-sm"
+                                    help="January - December of last year"/>
+                            <button name="action_period_next_year" type="object" string="Next Year" class="btn-secondary btn-sm"
+                                    help="January - December of next year"/>
+                        </div>
+                        <field name="lines_folded" invisible="1"/>
+                        <field name="search_income_ids" widget="many2many_tags" options="{'no_create': True}"
+                               placeholder="Search customer..."/>
+                        <field name="search_expense_ids" widget="many2many_tags" options="{'no_create': True}"
+                               placeholder="Search expense..."/>
+                    </group>
+                    <field name="report_html" widget="erp_readonly_html" readonly="1" nolabel="1"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_manual_budget_line_tree" model="ir.ui.view">
+        <field name="name">erp.service.manual.budget.line.tree</field>
+        <field name="model">erp.service.manual.budget.line</field>
+        <field name="arch" type="xml">
+            <tree string="Manual Budgeting - Edit Lines" editable="bottom">
+                <field name="section"/>
+                <field name="group_id" options="{'no_open': True}" domain="[('section', '=', section)]"
+                       context="{'default_section': section}" required="1"/>
+                <field name="group_name" invisible="1"/>
+                <field name="name" invisible="1"/>
+                <field name="line_label" required="1" width="230px"/>
+                <field name="m1" sum="Total" widget="cpa_blank_zero"/>
+                <field name="m2" sum="Total" widget="cpa_blank_zero"/>
+                <field name="m3" sum="Total" widget="cpa_blank_zero"/>
+                <field name="m4" sum="Total" widget="cpa_blank_zero"/>
+                <field name="m5" sum="Total" widget="cpa_blank_zero"/>
+                <field name="m6" sum="Total" widget="cpa_blank_zero"/>
+                <field name="frequency" optional="show"/>
+                <field name="freq_amount" optional="show"/>
+                <field name="freq_start" optional="show"/>
+                <field name="source" optional="hide"/>
+                <field name="sequence" invisible="1"/>
+                <field name="company_id" invisible="1"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Click a Task / Expense Name in L4 (read only view): the whole line with every month and the notes -->
+    <record id="erp_service_manual_budget_line_form" model="ir.ui.view">
+        <field name="name">erp.service.manual.budget.line.form</field>
+        <field name="model">erp.service.manual.budget.line</field>
+        <field name="arch" type="xml">
+            <form string="Manual Budget Line">
+                <sheet>
+                    <div class="oe_title">
+                        <label for="task_name" class="oe_edit_only"/>
+                        <h2><field name="task_name" placeholder="Task / Expense Name"/></h2>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="section"/>
+                            <field name="group_id" options="{'no_open': True}" domain="[('section', '=', section)]"
+                                   context="{'default_section': section}" required="1"/>
+                            <field name="group_name" invisible="1"/>
+                            <field name="partner_name"/>
+                            <field name="name"/>
+                        </group>
+                        <group>
+                            <field name="frequency" readonly="1"
+                                   help="Change the frequency in the table (Edit Tables), so the months are spread again."/>
+                            <field name="amount_total"/>
+                            <field name="source"/>
+                            <field name="company_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <group string="Note">
+                        <field name="note" nolabel="1" placeholder="Note for this line..."/>
+                    </group>
+                    <notebook>
+                        <page string="Month Amounts and Notes" name="months">
+                            <field name="amount_ids">
+                                <tree editable="bottom" default_order="month">
+                                    <field name="month"/>
+                                    <field name="month_label"/>
+                                    <field name="amount" sum="Total"/>
+                                    <field name="note"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_manual_budget_line_search" model="ir.ui.view">
+        <field name="name">erp.service.manual.budget.line.search</field>
+        <field name="model">erp.service.manual.budget.line</field>
+        <field name="arch" type="xml">
+            <search string="Manual Budgeting">
+                <field name="name"/>
+                <field name="group_name"/>
+                <filter name="income" string="Income" domain="[('section', '=', 'income')]"/>
+                <filter name="expense" string="Expenses" domain="[('section', '=', 'expense')]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_section" string="Income / Expense" context="{'group_by': 'section'}"/>
+                    <filter name="group_scope" string="Scope / Expense Type" context="{'group_by': 'group_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="erp_service_manual_budget_open_action" model="ir.actions.server">
+        <field name="name">Manual Budgeting</field>
+        <field name="model_id" ref="model_erp_service_manual_budget_wizard"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_manual_budgeting()</field>
+    </record>
+
+    <template id="cpa_manual_budget_assets" inherit_id="web.assets_backend" name="Manual Budgeting assets">
+        <xpath expr="." position="inside">
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/manual_budget_blank_zero.js"/>
+        </xpath>
+    </template>
+
+    <menuitem id="erp_invoicing_manual_budget_menu"
+              name="L4 Manual Budgeting"
+              parent="erp_invoicing_monthly_tables_menu"
+              action="co_erp_tally.erp_service_manual_budget_open_action"
+              sequence="35"/>
+</odoo>

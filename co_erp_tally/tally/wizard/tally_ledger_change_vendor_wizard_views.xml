@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_tally_ledger_change_vendor_wizard_form" model="ir.ui.view">
+        <field name="name">tally.ledger.change.vendor.wizard.form</field>
+        <field name="model">tally.ledger.change.vendor.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Change Vendor Name">
+                <group>
+                    <field name="report_id" invisible="1"/>
+                    <field name="company_ids" invisible="1"/>
+                    <field name="move_ids" invisible="1"/>
+                    <field name="move_count"/>
+                    <field name="summary" nolabel="1" colspan="2"/>
+                    <field name="new_partner_id" options="{'no_create': True}"/>
+                    <field name="include_payments"/>
+                </group>
+                <footer>
+                    <button name="action_apply" type="object" string="Apply"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

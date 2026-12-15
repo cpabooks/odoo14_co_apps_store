@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_mail_activity_check_list_tree" model="ir.ui.view">
+        <field name="name">mail.activity.check.list.tree</field>
+        <field name="model">mail.activity.check.list</field>
+        <field name="arch" type="xml">
+            <tree editable="bottom" string="Registration Checklist">
+                <field name="sr_no" widget="handle" string="Sr."/>
+                <field name="check_list" string="Document / Actions"/>
+                <field name="is_done" string="Received / Done"/>
+                <field name="time_minutes" string="TiM"/>
+                <field name="note_1" string="Note"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_mail_activity_check_list_form" model="ir.ui.view">
+        <field name="name">mail.activity.check.list.form</field>
+        <field name="model">mail.activity.check.list</field>
+        <field name="arch" type="xml">
+            <form string="Registration Checklist">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="sr_no"/>
+                            <field name="check_list"/>
+                            <field name="is_done"/>
+                            <field name="time_minutes"/>
+                        </group>
+                        <group>
+                            <field name="note_1" string="Note"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_done_mail_activity_form_check_list" model="ir.ui.view">
+        <field name="name">done.mail.activity.view.form.check.list</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.done_mail_activity_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='notes']" position="after">
+                <page string="Registration Checklist" name="check_list">
+                    <group>
+                        <field name="registration_progress" widget="progressbar" readonly="1"/>
+                    </group>
+                    <field name="check_list_ids" context="{'default_activity_id': active_id}">
+                        <tree editable="bottom" string="Registration Checklist">
+                            <field name="sr_no" widget="handle" string="Sr."/>
+                            <field name="check_list" string="Document / Actions"/>
+                            <field name="is_done" string="Received / Done"/>
+                            <field name="time_minutes" string="TiM"/>
+                            <field name="note_1" string="Note"/>
+                        </tree>
+                        <form string="Registration Checklist">
+                            <group>
+                                <group>
+                                    <field name="sr_no"/>
+                                    <field name="check_list"/>
+                                    <field name="is_done"/>
+                                    <field name="time_minutes"/>
+                                </group>
+                                <group>
+                                    <field name="note_1" string="Note"/>
+                                </group>
+                            </group>
+                        </form>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

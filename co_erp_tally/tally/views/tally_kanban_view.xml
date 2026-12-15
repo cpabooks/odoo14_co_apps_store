@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tally_kanban" model="ir.ui.view">
+        <field name="name">Home</field>
+        <field name="model">cpabooks.tally</field>
+        <field name="arch" type="xml">
+            <kanban create="false" class="cpa_tally_home_kanban">
+                <field name="name"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_card cpa_tally_home_card">
+                            <div class="cpa_tally_home_wrap">
+                                <div class="cpa_tally_home_banner">
+                                    <span class="cpa_tally_home_eyebrow">Tally Home</span>
+                                    <h2 class="cpa_tally_home_title">Get Way of Tally</h2>
+                                    <p class="cpa_tally_home_subtitle">Quick access to masters, transactions, reports, and display controls from one cleaner dashboard.</p>
+                                </div>
+
+                                <div class="oe_kanban_content row cpa_tally_home_grid">
+                                    <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+                                        <div class="cpa_tally_home_panel cpa_tally_home_panel_masters">
+                                            <div class="cpa_tally_home_panel_head">
+                                                <span class="cpa_tally_home_panel_tag">Setup</span>
+                                                <h3>Masters</h3>
+                                            </div>
+                                            <div class="cpa_tally_home_actions">
+                                                <button name="create_tally" type="object" string="Create COA" class="bg-transparent button cpa_tally_home_action">Create COA</button>
+                                                <button name="alter" type="object" string="Alter COA" class="bg-transparent button cpa_tally_home_action">Alter COA</button>
+                                                <button name="revise_chart_of_accounts" type="object" string="Alter COA Bulk" class="bg-transparent button cpa_tally_home_action">Alter COA Bulk</button>
+                                                <button name="chart_of_accounts" type="object" string="Chart Of Accounts" class="bg-transparent button cpa_tally_home_action">Chart of Accounts</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+                                        <div class="cpa_tally_home_panel cpa_tally_home_panel_transactions">
+                                            <div class="cpa_tally_home_panel_head">
+                                                <span class="cpa_tally_home_panel_tag">Entries</span>
+                                                <h3>Transactions</h3>
+                                            </div>
+                                            <div class="cpa_tally_home_actions">
+                                                <button name="accounting_vouchers" type="object" string="Accounting Voucher" class="bg-transparent button cpa_tally_home_action">Accounting Voucher</button>
+                                                <button name="inventory_vouchers" type="object" string="Inventory Vouchers" class="bg-transparent button cpa_tally_home_action">Inventory Voucher</button>
+                                                <button name="order_voucher" type="object" string="Order Voucher" class="bg-transparent button cpa_tally_home_action">Order Voucher</button>
+                                                <button name="payroll_voucher" type="object" string="Payroll Voucher" class="bg-transparent button cpa_tally_home_action">Payroll Voucher</button>
+                                                <button name="banking" type="object" string="Banking" class="bg-transparent button cpa_tally_home_action">Banking</button>
+                                                <button name="cafm" type="object" string="C.A.F.M" class="bg-transparent button cpa_tally_home_action">C.A.F.M</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+                                        <div class="cpa_tally_home_panel cpa_tally_home_panel_reports">
+                                            <div class="cpa_tally_home_panel_head">
+                                                <span class="cpa_tally_home_panel_tag">Analysis</span>
+                                                <h3>Reports</h3>
+                                            </div>
+                                            <div class="cpa_tally_home_actions">
+                                                <button name="trial_balance" type="object" string="Trial Balance" class="bg-transparent button cpa_tally_home_action">Trial Balance</button>
+                                                <button name="balance_sheet" type="object" string="Balance Sheet" class="bg-transparent button cpa_tally_home_action">Balance Sheet</button>
+                                                <button name="profit_loss_ac" type="object" string="Profit and Loss A/C" class="bg-transparent button cpa_tally_home_action">Profit and Loss A/C</button>
+                                                <button name="cash_flow" type="object" string="Cash Flow" class="bg-transparent button cpa_tally_home_action">Cash Flow</button>
+                                                <button name="tally_ledger" type="object" string="Ledger" class="bg-transparent button cpa_tally_home_action">Ledger</button>
+                                                <button name="general_ledger" type="object" string="General Ledger" class="bg-transparent button cpa_tally_home_action">General Ledger</button>
+                                                <button name="partner_ledger" type="object" string="Partner Ledger" class="bg-transparent button cpa_tally_home_action">Partner Ledger</button>
+                                                <button name="partner_ageing" type="object" string="Partner Ageing" class="bg-transparent button cpa_tally_home_action">Partner Ageing</button>
+                                                <button name="stock_summary" type="object" string="Stock Summary" class="bg-transparent button cpa_tally_home_action">Stock Summary</button>
+                                                <button name="ratio_analysis" type="object" string="Ratio Analysis" class="bg-transparent button cpa_tally_home_action">Ratio Analysis</button>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-xl-3 col-lg-6 col-md-6 col-12">
+                                        <div class="cpa_tally_home_panel cpa_tally_home_panel_tools">
+                                            <div class="cpa_tally_home_panel_head">
+                                                <span class="cpa_tally_home_panel_tag">Control</span>
+                                                <h3>Display and Tools</h3>
+                                            </div>
+                                            <div class="cpa_tally_home_actions">
+                                                <button name="analysis_verification" type="object" string="Analysis and Verification" class="bg-transparent button cpa_tally_home_action">Analysis and Verification</button>
+                                                <button name="vat_reports" type="object" string="VAT Reports" class="bg-transparent button cpa_tally_home_action">VAT Reports</button>
+                                                <button name="display" type="object" string="Display" class="bg-transparent button cpa_tally_home_action">Display</button>
+                                                <button name="document_expiry_report" type="object" string="Document Expiry Report" class="bg-transparent button cpa_tally_home_action">Document Expiry Report</button>
+                                                <button name="multi_account_printing" type="object" string="Multi Account Printing" class="bg-transparent button cpa_tally_home_action">Multi Account Printing</button>
+                                                <button name="quite" type="object" string="Quite" class="bg-transparent button cpa_tally_home_action">Quite</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="action_tally_kanban" model="ir.actions.act_window">
+        <field name="name">Tally</field>
+        <field name="res_model">cpabooks.tally</field>
+        <field name="view_mode">kanban</field>
+    </record>
+
+    <menuitem id="menu_tally_root"
+              name="Tally"
+              web_icon="co_erp_tally,static/description/icon.png"
+              sequence="5"/>
+    <menuitem id="menu_tally_kanban" name="Tally Home" action="action_tally_kanban" parent="menu_tally_root"
+              sequence="1"/>
+</odoo>

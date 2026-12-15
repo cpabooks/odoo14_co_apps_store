@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="paperformat_contractual_statement_landscape" model="report.paperformat">
+        <field name="name">Contractual Statement (A4 Portrait)</field>
+        <field name="default" eval="False"/>
+        <field name="format">A4</field>
+        <field name="orientation">Portrait</field>
+        <field name="margin_top">40</field>
+        <field name="margin_bottom">30</field>
+        <field name="margin_left">7</field>
+        <field name="margin_right">7</field>
+        <field name="header_line" eval="False"/>
+        <field name="header_spacing">35</field>
+        <field name="dpi">90</field>
+    </record>
+
+    <record id="action_report_erp_service_contractual_statement" model="ir.actions.report">
+        <field name="name">Contractual Statement</field>
+        <field name="model">erp.service.contract.group</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">co_erp_tally.report_erp_service_contractual_statement</field>
+        <field name="report_file">co_erp_tally.report_erp_service_contractual_statement</field>
+        <field name="print_report_name">'Contractual Statement - %s' % (object.name or '')</field>
+        <field name="paperformat_id" ref="co_erp_tally.paperformat_contractual_statement_landscape"/>
+    </record>
+
+    <template id="report_erp_service_contractual_statement">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="web.external_layout">
+                    <div class="page o_cpstmt-report">
+                        <t t-set="statement_type" t-value="doc.env.context.get('statement_type', 'full')"/>
+                        <t t-set="statement_lines" t-value="doc._statement_report_lines(statement_type)"/>
+                        <t t-set="bank_lines" t-value="doc._statement_bank_detail_lines()"/>
+                        <style type="text/css">
+                            /* Corporate palette: navy, slate, warm accent — solid fills for wkhtmltopdf */
+                            .o_cpstmt-report .o_cpstmt-head {
+                                -webkit-print-color-adjust: exact !important;
+                                print-color-adjust: exact !important;
+                                color-adjust: exact !important;
+                                background-color: #f4f6f9 !important;
+                                border-radius: 6px;
+                                padding: 16px 20px;
+                                margin-bottom: 16px;
+                                border: 1px solid #d4dbe4 !important;
+                                border-top: 3px solid #1e3a5f !important;
+                            }
+                            .o_cpstmt-report .o_cpstmt-title {
+                                text-align: center;
+                                margin: 0 0 6px 0;
+                                font-size: 17px;
+                                font-weight: 700;
+                                color: #1e3a5f !important;
+                                letter-spacing: 0.03em;
+                            }
+                            .o_cpstmt-report .o_cpstmt-sub {
+                                text-align: center;
+                                margin: 0;
+                                font-size: 11px;
+                                color: #475569 !important;
+                            }
+                            .o_cpstmt-report .o_cpstmt-sub strong { color: #1e3a5f !important; font-weight: 600; }
+                            .o_cpstmt-report table.o_cpstmt-table {
+                                width: 100%;
+                                font-size: 9.5px;
+                                border-collapse: collapse;
+                                border: 1px solid #cbd5e1;
+                            }
+                            .o_cpstmt-report table.o_cpstmt-table thead th {
+                                -webkit-print-color-adjust: exact !important;
+                                print-color-adjust: exact !important;
+                                color-adjust: exact !important;
+                                background-color: #1e3a5f !important;
+                                color: #f8fafc !important;
+                                text-align: center;
+                                font-weight: 600;
+                                padding: 7px 4px;
+                                border: 1px solid #152a45 !important;
+                                text-transform: uppercase;
+                                letter-spacing: 0.05em;
+                                font-size: 8px;
+                            }
+                            .o_cpstmt-report table.o_cpstmt-table tbody td {
+                                padding: 5px 4px;
+                                border: 1px solid #e2e8f0;
+                                vertical-align: top;
+                                color: #1e293b !important;
+                            }
+                            .o_cpstmt-report table.o_cpstmt-table tbody tr:nth-child(odd) {
+                                -webkit-print-color-adjust: exact !important;
+                                print-color-adjust: exact !important;
+                                background-color: #ffffff !important;
+                            }
+                            .o_cpstmt-report table.o_cpstmt-table tbody tr:nth-child(even) {
+                                -webkit-print-color-adjust: exact !important;
+                                print-color-adjust: exact !important;
+                                background-color: #f8fafc !important;
+                            }
+                            .o_cpstmt-report .o_cpstmt-num { text-align: right; font-variant-numeric: tabular-nums; }
+                            .o_cpstmt-report .o_cpstmt-sr {
+                                text-align: center;
+                                width: 2.2em;
+                                font-weight: 600;
+                                color: #475569 !important;
+                            }
+                            .o_cpstmt-report table.o_cpstmt-table tfoot th {
+                                -webkit-print-color-adjust: exact !important;
+                                print-color-adjust: exact !important;
+                                color-adjust: exact !important;
+                                background-color: #2d4a6f !important;
+                                color: #f8fafc !important;
+                                font-weight: 700;
+                                padding: 7px 4px;
+                                border: 1px solid #1e3a5f !important;
+                                text-align: center;
+                                font-size: 9px;
+                            }
+                            .o_cpstmt-report table.o_cpstmt-table tfoot th.o_cpstmt-num { text-align: right; }
+                            .o_cpstmt-report table.o_cpstmt-table th.o_cpstmt-wrap,
+                            .o_cpstmt-report table.o_cpstmt-table td.o_cpstmt-wrap {
+                                white-space: normal !important;
+                                word-wrap: break-word;
+                                overflow-wrap: break-word;
+                                word-break: break-word;
+                                max-width: 11%;
+                            }
+                            .o_cpstmt-report .o_cpstmt-due-words {
+                                margin-top: 14px;
+                                font-size: 11px;
+                                font-weight: 600;
+                                color: #1e3a5f !important;
+                            }
+                            .o_cpstmt-report .o_cpstmt-bank {
+                                margin-top: 16px;
+                                padding: 12px 14px;
+                                -webkit-print-color-adjust: exact !important;
+                                print-color-adjust: exact !important;
+                                background-color: #fafbfc !important;
+                                border: 1px solid #d4dbe4 !important;
+                                border-radius: 6px;
+                            }
+                            .o_cpstmt-report .o_cpstmt-bank-title {
+                                font-size: 10px;
+                                font-weight: 700;
+                                text-transform: uppercase;
+                                letter-spacing: 0.08em;
+                                color: #1e3a5f !important;
+                                margin: 0 0 8px 0;
+                                padding-bottom: 6px;
+                                border-bottom: 1px solid #cbd5e1;
+                            }
+                            .o_cpstmt-report table.o_cpstmt-bank-table {
+                                width: 100%;
+                                font-size: 9.5px;
+                                border-collapse: collapse;
+                            }
+                            .o_cpstmt-report table.o_cpstmt-bank-table td {
+                                padding: 4px 8px 4px 0;
+                                vertical-align: top;
+                                color: #334155 !important;
+                                border: none;
+                            }
+                            .o_cpstmt-report table.o_cpstmt-bank-table td.o_cpstmt-bk-label {
+                                width: 22%;
+                                font-weight: 600;
+                                color: #1e3a5f !important;
+                                white-space: nowrap;
+                            }
+                        </style>
+                        <div class="o_cpstmt-head">
+                            <h2 class="o_cpstmt-title">
+                                <span t-esc="doc._statement_report_title(statement_type)"/>
+                            </h2>
+                            <p class="o_cpstmt-sub">
+                                <strong>Customer Group:</strong>
+                                <span t-field="doc.name"/>
+                            </p>
+                        </div>
+                        <table class="table table-sm o_cpstmt-table">
+                            <thead>
+                                <tr>
+                                    <th class="o_cpstmt-sr">Sr.</th>
+                                    <th>Contr. Date</th>
+                                    <th>Contr. Amount</th>
+                                    <th class="o_cpstmt-wrap">Customer Name</th>
+                                    <th>Scope name</th>
+                                    <th>Status</th>
+                                    <th>Aging Days</th>
+                                    <th>Invoice Date</th>
+                                    <th class="o_cpstmt-wrap">Invoice Ref</th>
+                                    <th>Inv. Amount</th>
+                                    <th>Pmt Amt</th>
+                                    <th>Pmt Date</th>
+                                    <th>Due Amount</th>
+                                    <th>Remarks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="statement_lines" t-as="line">
+                                    <td class="o_cpstmt-sr"><span t-esc="line.sequence"/></td>
+                                    <td><span t-field="line.contract_date"/></td>
+                                    <td class="o_cpstmt-num"><span t-esc="'%.2f' % (line.contract_amount or 0.0)"/></td>
+                                    <td class="o_cpstmt-wrap"><span t-field="line.customer_name"/></td>
+                                    <td><span t-field="line.scope_name"/></td>
+                                    <td><span t-field="line.work_status"/></td>
+                                    <td class="o_cpstmt-num"><span t-field="line.aging_days"/></td>
+                                    <td><span t-field="line.invoice_date"/></td>
+                                    <td class="o_cpstmt-wrap"><span t-field="line.invoice_ref"/></td>
+                                    <td class="o_cpstmt-num"><span t-esc="'%.2f' % (line.invoice_amount or 0.0)"/></td>
+                                    <td class="o_cpstmt-num"><span t-esc="'%.2f' % (line.payment_amount or 0.0)"/></td>
+                                    <td><span t-field="line.payment_date"/></td>
+                                    <td class="o_cpstmt-num"><span t-esc="'%.2f' % (line.due_amount or 0.0)"/></td>
+                                    <td><span t-field="line.remarks"/></td>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th/>
+                                    <th>Total</th>
+                                    <th class="o_cpstmt-num"><span t-esc="'%.2f' % sum(statement_lines.mapped('contract_amount'))"/></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th class="o_cpstmt-num"><span t-esc="'%.2f' % sum(statement_lines.mapped('invoice_amount'))"/></th>
+                                    <th class="o_cpstmt-num"><span t-esc="'%.2f' % sum(statement_lines.mapped('payment_amount'))"/></th>
+                                    <th></th>
+                                    <th class="o_cpstmt-num"><span t-esc="'%.2f' % sum(statement_lines.mapped('due_amount'))"/></th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                        <p class="o_cpstmt-due-words">
+                            <span t-esc="doc._statement_net_due_words(statement_lines)"/>
+                        </p>
+                        <div class="o_cpstmt-bank" t-if="bank_lines">
+                            <p class="o_cpstmt-bank-title">Bank details — remittance</p>
+                            <table class="o_cpstmt-bank-table">
+                                <t t-foreach="bank_lines" t-as="bline">
+                                    <tr t-if="bline['bank_name']">
+                                        <td class="o_cpstmt-bk-label">Bank</td>
+                                        <td><span t-esc="bline['bank_name']"/></td>
+                                    </tr>
+                                    <tr t-if="bline['holder']">
+                                        <td class="o_cpstmt-bk-label">Account name</td>
+                                        <td><span t-esc="bline['holder']"/></td>
+                                    </tr>
+                                    <tr t-if="bline['account']">
+                                        <td class="o_cpstmt-bk-label">Account no.</td>
+                                        <td><span t-esc="bline['account']"/></td>
+                                    </tr>
+                                    <tr t-if="bline['iban']">
+                                        <td class="o_cpstmt-bk-label">IBAN</td>
+                                        <td><span t-esc="bline['iban']"/></td>
+                                    </tr>
+                                    <tr t-if="bline['address']">
+                                        <td class="o_cpstmt-bk-label">Bank address</td>
+                                        <td><span t-esc="bline['address']"/></td>
+                                    </tr>
+                                    <tr t-if="bline['branch']">
+                                        <td class="o_cpstmt-bk-label">Branch</td>
+                                        <td><span t-esc="bline['branch']"/></td>
+                                    </tr>
+                                    <tr t-if="not bline_last">
+                                        <td colspan="2" style="height:8px;padding:0;border-bottom:1px solid #e2e8f0;"> </td>
+                                    </tr>
+                                </t>
+                            </table>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

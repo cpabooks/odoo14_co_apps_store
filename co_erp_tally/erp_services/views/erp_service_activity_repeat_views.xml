@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_mail_activity_form_repeat" model="ir.ui.view">
+        <field name="name">mail.activity.form.repeat.erp.service</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.mail_activity_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='recurring_activity']" position="attributes">
+                <attribute name="string">Repeat</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='repeat_period']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='recurring_activity']" position="after">
+                <field name="repeat_number" string="Number of Repeats" attrs="{'invisible': [('recurring_activity', '=', False)]}"/>
+                <field name="repeat_period" string="Frequency" attrs="{'invisible': [('recurring_activity', '=', False)]}"/>
+                <field name="repeat_day_of_month" attrs="{'invisible': ['|', ('recurring_activity', '=', False), ('repeat_period', 'in', ['daily', 'weekly'])]}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="erp_service_done_mail_activity_form_repeat" model="ir.ui.view">
+        <field name="name">done.mail.activity.form.repeat.erp.service</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.done_mail_activity_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='recurring_activity']" position="attributes">
+                <attribute name="string">Repeat</attribute>
+            </xpath>
+            <xpath expr="//group[field[@name='repeat_period']]" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='recurring_activity']" position="after">
+                <field name="repeat_number" string="Number of Repeats" attrs="{'invisible': [('recurring_activity', '=', False)]}"/>
+                <field name="repeat_period" string="Frequency" attrs="{'invisible': [('recurring_activity', '=', False)]}"/>
+                <field name="repeat_day_of_month" attrs="{'invisible': ['|', ('recurring_activity', '=', False), ('repeat_period', 'in', ['daily', 'weekly'])]}"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

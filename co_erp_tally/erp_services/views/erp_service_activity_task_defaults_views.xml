@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Pass activity project into task create/select dialogs (Activity Management form). -->
+    <record id="mail_activity_all_task_project_context" model="ir.ui.view">
+        <field name="name">mail.activity.all.task.project.context</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.mail_activity_view_form"/>
+        <field name="priority">40</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='task_id']" position="attributes">
+                <attribute name="domain">[('project_id', '=', project_id)]</attribute>
+                <attribute name="context">{'mail_activity_limit_task_by_project': True, 'activity_filter_project_id': project_id, 'default_project_id': project_id, 'show_task_name_only': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="mail_activity_shell_task_project_context" model="ir.ui.view">
+        <field name="name">mail.activity.shell.task.project.context</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="co_erp_tally.mail_activity_view_form_cpabooks_shell"/>
+        <field name="priority">35</field>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='erp_task_id']" position="attributes">
+                <attribute name="domain">[('project_id', '=', erp_project_id)]</attribute>
+                <attribute name="context">{'mail_activity_limit_task_by_project': True, 'activity_filter_project_id': erp_project_id, 'default_project_id': erp_project_id, 'default_partner_id': erp_customer_id, 'show_task_name_only': True}</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

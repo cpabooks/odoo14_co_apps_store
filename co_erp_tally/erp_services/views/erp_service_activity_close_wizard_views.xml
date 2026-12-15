@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_activity_close_wizard_view_form" model="ir.ui.view">
+        <field name="name">erp.service.activity.close.wizard.form</field>
+        <field name="model">erp.service.activity.close.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Close Activities">
+                <group>
+                    <field name="close_until_date" string="Date Until"/>
+                    <field name="planning_id" invisible="1"/>
+                    <field name="project_id" invisible="1"/>
+                    <field name="task_id" invisible="1"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"/>
+                    <button string="Cancel" special="cancel" class="btn-secondary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

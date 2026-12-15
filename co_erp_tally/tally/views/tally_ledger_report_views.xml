@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_tally_ledger_report_form" model="ir.ui.view">
+        <field name="name">tally.ledger.report.form</field>
+        <field name="model">tally.ledger.report</field>
+        <field name="arch" type="xml">
+            <form string="Ledger" create="0" delete="0" class="o_tally_ledger_form">
+                <sheet>
+                    <div class="cpa_tally_ledger_toolbar">
+                        <group col="8">
+                            <field name="date_from"/>
+                            <field name="date_to"/>
+                            <div class="cpa_tally_period_toggle" colspan="2">
+                                <button name="action_toggle_period" type="object"
+                                        string="Last Month" class="btn-primary"
+                                        attrs="{'invisible': [('period_preset', 'in', ['last_year', 'before_last_year'])]}"/>
+                                <button name="action_toggle_period" type="object"
+                                        string="Last Year" class="btn-primary"
+                                        attrs="{'invisible': [('period_preset', '!=', 'last_year')]}"/>
+                                <button name="action_toggle_period" type="object"
+                                        string="Before last year" class="btn-primary"
+                                        attrs="{'invisible': [('period_preset', '!=', 'before_last_year')]}"/>
+                            </div>
+                            <field name="period_preset" invisible="1"/>
+                            <field name="companies_label" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="view_mode" invisible="1"/>
+                            <field name="target_type" invisible="1"/>
+                            <field name="account_id" invisible="1"/>
+                            <field name="partner_id" invisible="1"/>
+                            <field name="master_target_type" invisible="1"/>
+                            <field name="master_account_id" invisible="1"/>
+                            <field name="master_partner_id" invisible="1"/>
+                            <field name="combo_account_ids" invisible="1"/>
+                            <field name="voucher_fold" invisible="1"/>
+                            <field name="show_branch_wise" invisible="1"/>
+                            <field name="show_all_ledgers" invisible="1"/>
+                            <field name="ca_vs_exp_mode" invisible="1"/>
+                            <field name="company_scope" invisible="1"/>
+                        </group>
+                        <div class="cpa_tally_ledger_toolbar_btns">
+                            <button name="action_refresh" type="object" string="Refresh"
+                                    class="btn-secondary"/>
+                            <button name="action_export_excel" type="object" string="Export Excel"
+                                    class="btn-secondary"
+                                    attrs="{'invisible': [('view_mode', '=', 'search')]}"/>
+                            <button name="action_yearly_summary" type="object" string="Yearly Summary"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('view_mode', '=', 'search')]}"/>
+                            <button name="action_open_bill_jv_wizard" type="object"
+                                    string="Create JV as per Vendor Bill"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('view_mode', '=', 'search')]}"/>
+                            <button name="action_open_year_closing_jv_wizard" type="object"
+                                    string="Create JV for Year Closing"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('view_mode', '=', 'search')]}"/>
+                            <button name="action_open_pass_monthly_jv_wizard" type="object"
+                                    string="Pass monthly JV"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('view_mode', '=', 'search')]}"/>
+                            <button name="action_open_no_bill_jv_wizard" type="object"
+                                    string="Create JV has no bill"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('view_mode', '=', 'search')]}"/>
+                            <button name="action_open_mej_adj_jv_wizard" type="object"
+                                    string="MEJ Adj"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('view_mode', '=', 'search')]}"/>
+                            <button name="action_change_ledger" type="object" string="Change Ledger"
+                                    class="btn-primary"
+                                    attrs="{'invisible': [('view_mode', '=', 'search')]}"/>
+                            <button name="action_show_ca_vs_exp" type="object"
+                                    string="CL vs. Exp" class="btn-primary"
+                                    attrs="{'invisible': [('ca_vs_exp_mode', '=', True)]}"/>
+                            <button name="action_show_ledger_search" type="object"
+                                    string="Ledger" class="btn-secondary"
+                                    attrs="{'invisible': [('ca_vs_exp_mode', '=', False)]}"/>
+                            <button name="action_open_verifications" type="object" string="Verifications"
+                                    class="btn-primary"/>
+                        </div>
+                    </div>
+                    <field name="report_html" nolabel="1" readonly="1"
+                           widget="tally_readonly_html"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_tally_ledger_report" model="ir.actions.server">
+        <field name="name">Ledger</field>
+        <field name="model_id" ref="model_tally_ledger_report"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open()</field>
+    </record>
+
+    <menuitem id="menu_tally_ledger"
+              name="Ledger"
+              action="action_tally_ledger_report"
+              parent="menu_tally_root"
+              sequence="2"/>
+</odoo>

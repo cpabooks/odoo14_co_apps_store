@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<odoo>
+    <data>
+        <!--SEARCH TASK BY CRM-->
+        <record id="view_task_search_form_inherit" model="ir.ui.view">
+            <field name="name">view.task.search.form.inherit</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_search_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <field name="crm_id" string="CRM Lead"
+                           filter_domain="[('crm_id.enquiry_number', 'ilike', self)]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="project_task_tree_inherit" model="ir.ui.view">
+            <field name="name">project.task.tree.inherit</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_tree2"/>
+            <field name="arch" type="xml">
+
+                <xpath expr="//tree" position="inside">
+                    <header>
+                        <button name="action_reset_tid" type="object" string="Reset TID"/>
+                        <button name="action_reset_name" type="object" string="Reset name" class="oe_highlight"/>
+                    </header>
+                </xpath>
+                <xpath expr="//field[@name='stage_id']" position="replace">
+                    <field name="stage_id" string="Status" optional="show"
+                           domain="[('name', 'in', ['To Do', 'Pending', 'Done', 'Hold', 'Cancelled'])]"/>
+                    <field name="state" optional="hide"/>
+                    <field name="priority_id" optional="hide"/>
+                    <field name="frequency_id" optional="hide"/>
+                    <field name="remarks" string="Next Action" optional="hide"/>
+                    <field name="date_start" optional="hide"/>
+                    <field name="date_end" optional="hide"/>
+                    <field name="aging_days" optional="hide"/>
+                    <field name="amount" string="Contract Amount" optional="hide" sum="Total"/>
+                    <field name="period" string="Invoice Freq" optional="hide"/>
+                    <field name="amount_monthly_value" optional="hide" sum="Total"/>
+                    <field name="amount_quarterly_value" optional="hide" sum="Total"/>
+                    <field name="amount_per_year" string="Yearly Value" optional="hide" sum="Total"/>
+                    <field name="invoice_value" optional="hide" sum="Total"/>
+                    <field name="amount_paid" string="Total Paid Amount" optional="hide" sum="Total"/>
+                    <field name="amount_due" string="Total Due Amount" optional="hide" sum="Total"/>
+                </xpath>
+                <xpath expr="//field[@name='name']" position="before">
+                    <field name="task_seq" string="TID" optional="show"/>
+                </xpath>
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="crm_id" optional="show"/>
+                </xpath>
+                <!--                <xpath expr="//field[@name='company_id']" position="after">-->
+                <!--                    <field name="forecast_hours" string="Plan Hrs." optional="show"/>-->
+                <!--                </xpath>-->
+                <!--                <xpath expr="//field[@name='company_id']" position="after">-->
+                <!--                    <field name="plan_diff" optional="show"/>-->
+                <!--                </xpath>-->
+                <xpath expr="//field[@name='company_id']" position="attributes">
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_timesheet_view_task_tree2_inherited" model="ir.ui.view">
+            <field name="name">hr.timesheet.view.task.tree2.inherited</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="hr_timesheet.view_task_tree2_inherited"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='planned_hours']" position="attributes">
+                    <attribute name="optional">hide</attribute>
+                    <attribute name="string">Plan Task</attribute>
+                </xpath>
+                <xpath expr="//field[@name='effective_hours']" position="attributes">
+                    <attribute name="string">Hrs. Spent</attribute>
+                    <attribute name="optional">hide</attribute>
+                </xpath>
+
+                <xpath expr="//field[@name='remaining_hours']" position="attributes">
+                    <attribute name="string">Remaining</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="hr_timesheet_timesheet_view_tree_user" model="ir.ui.view">
+            <field name="name">hr.timesheet.timesheet.view.tree.user</field>
+            <field name="model">account.analytic.line</field>
+            <field name="inherit_id" ref="hr_timesheet.timesheet_view_tree_user"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='name']" position="after">
+                    <field name="name_tree" optional="show" readonly="0"/>
+                </xpath>
+                <xpath expr="//field[@name='name']" position="attributes">
+                    <attribute name="invisible">1</attribute>
+                </xpath>
+                <!--                <xpath expr="//field[@name='unit_amount']" position="before">
+                                    <field name="plan_diff" optional="show" invisible="1"/>
+                                    <field name="plan_time" optional="show"/>
+                                </xpath>-->
+                <xpath expr="//field[@name='unit_amount']" position="attributes">
+                    <attribute name="string">Hrs. Spent</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!--Project task form view-->
+        <record id="project_view_task_form2_inherit_project_extend" model="ir.ui.view">
+            <field name="name">project.view.task.form2.inherit.project.extend</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='date_deadline']" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                </xpath>
+                <xpath expr="//div[@name='button_box']" position="inside">
+                    <button name="action_open_project_from_task" type="object" class="oe_stat_button" icon="fa-folder-open"
+                            attrs="{'invisible': [('project_id', '=', False)]}">
+                        <div class="o_field_widget o_stat_info">
+                            <span class="o_stat_text">Project</span>
+                        </div>
+                    </button>
+                </xpath>
+                <xpath expr="//div[@class='oe_title pr-0']" position="attributes">
+                    <attribute name="invisible">context.get('fsm_mode',False)</attribute>
+                </xpath>
+
+
+                <xpath expr="//group/group[1]" position="inside">
+                    <field name="amount" string="Contract Amount" invisible="context.get('fsm_mode',False)"/>
+                    <field name="period" string="Invoice Freq" invisible="context.get('fsm_mode',False)"/>
+                    <field name="amount_monthly_value" readonly="1" invisible="context.get('fsm_mode',False)"/>
+                    <field name="amount_quarterly_value" readonly="1" invisible="context.get('fsm_mode',False)"/>
+                    <field name="amount_per_year" string="Yearly Value" readonly="1" invisible="context.get('fsm_mode',False)"/>
+                    <field name="invoice_value" readonly="1" invisible="context.get('fsm_mode',False)"/>
+                    <field name="amount_paid" string="Total Paid Amount" invisible="context.get('fsm_mode',False)"/>
+                    <field name="amount_due" string="Total Due Amount" readonly="1" invisible="context.get('fsm_mode',False)"/>
+                </xpath>
+
+                <xpath expr="//field[@name='stage_id']" position="after">
+                    <field name="state" widget="statusbar" options="{'clickable': '1', 'fold_field': 'fold'}"
+                           attrs="{'invisible': [('project_id', '=', False)]}"/>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="before">
+                    <field name="task_seq" string="TID" copy="false" invisible="context.get('fsm_mode',False)"/>
+                    <field name="is_group" copy="false" invisible="context.get('fsm_mode',False)"/>
+                    <field name="crm_id" invisible="context.get('fsm_mode',False)"/>
+                </xpath>
+                <xpath expr="//field[@name='task_seq']" position="attributes">
+                    <attribute name="string">TID</attribute>
+                </xpath>
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="invisible">context.get('fsm_mode', False)</attribute>
+                </xpath>
+                <xpath expr="//field[@name='tag_ids']" position="attributes">
+                    <attribute name="invisible">context.get('fsm_mode', False)</attribute>
+                </xpath>
+                <xpath expr="//field[@name='date_deadline']" position="attributes">
+                    <attribute name="invisible">context.get('fsm_mode', False)</attribute>
+                </xpath>
+                <xpath expr="//field[@name='user_id']" position="attributes">
+                    <attribute name="invisible">context.get('fsm_mode', False)</attribute>
+                </xpath>
+                <xpath expr="//field[@name='project_id']" position="after">
+                    <field name="priority_id" invisible="context.get('fsm_mode',False)"/>
+                    <field name="frequency_id" invisible="context.get('fsm_mode',False)"/>
+                    <field name="remarks" string="Next Action" invisible="context.get('fsm_mode',False)"/>
+                    <field name="last_action" string="Last Action" invisible="context.get('fsm_mode',False)"/>
+                    <field name="date_start" optional="hide" invisible="context.get('fsm_mode',False)"/>
+                    <field name="date_end" optional="hide" invisible="context.get('fsm_mode',False)"/>
+                    <field name="aging_days" optional="hide" invisible="context.get('fsm_mode',False)"/>
+                </xpath>
+            </field>
+        </record>
+
+        <!-- Removed project_task_form_remove_activity_dashboard_fields: upstream project.view_task_form2
+             no longer contains activity_category_id / scope_group_id / activity dashboard page (Odoo 14).
+             task_seq label "TID" is set in project_view_task_form2_inherit_project_extend above. -->
+        <delete model="ir.ui.view" id="project_task_form_remove_activity_dashboard_fields"/>
+
+        <!--SEARCH TASK BY CRM-->
+        <!--		<record id="view_project_task_filter_inherit" model="ir.ui.view"></record>-->
+
+
+        <!--Project task kanban view-->
+        <record id="project_task_kanban_view_inherit_project_extend" model="ir.ui.view">
+            <field name="name">project.task.kanban.view.inherit.project.extend</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_kanban"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='stage_id']" position="attributes">
+                    <options>{'group_expand': '_read_group_stage_ids', 'group_by_tooltip': {'description':
+                        'Description'}}
+                    </options>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_task_search" model="ir.ui.view">
+            <field name="name">project.task.search</field>
+            <field name="model">project.task</field>
+            <field name="arch" type="xml">
+                <search>
+                    <field name="name"/>
+                    <group expand="1" string="Group By">
+                        <filter name="group_by_task_group_id"
+                                string="Task Group"
+                                context="{'group_by': 'task_group_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!--NEW ACTION TO FILETER PROJECT BY PROJECT GROUP-->
+        <record id="acton_task_group_by" model="ir.actions.act_window">
+            <field name="name">Task Groups</field>
+            <field name="res_model">project.task</field>
+            <field name="type">ir.actions.act_window</field>
+            <field name="view_mode">tree,form</field>
+            <field name="context">
+                {
+                'search_default_group_by_task_group_id': 1
+                }
+            </field>
+        </record>
+
+<!--        <record id="view_task_form2_inherit_industry_fsm" model="ir.ui.view">-->
+<!--            <field name="name">view.task.form2.inherit.industry.fsm</field>-->
+<!--            <field name="model">project.task</field>-->
+<!--            <field name="inherit_id" ref="industry_fsm.view_task_form2_inherit"/>-->
+<!--            <field name="arch" type="xml">-->
+<!--                <xpath expr="//button[@name='action_fsm_navigate']" position="attributes">-->
+<!--                    <attribute name="invisible">context.get('fsm_mode',False)</attribute>-->
+<!--                </xpath>-->
+<!--                <xpath expr="//field[@name='planned_date_begin']" position="attributes">-->
+<!--                    <attribute name="invisible">context.get('fsm_mode',False)</attribute>-->
+<!--                </xpath>-->
+<!--                <xpath expr="//field[@name='planned_date_end']" position="attributes">-->
+<!--                    <attribute name="invisible">context.get('fsm_mode',False)</attribute>-->
+<!--                </xpath>-->
+<!--                <label for="planned_date_begin" position="attributes">-->
+<!--                    <attribute name="invisible">context.get('fsm_mode', False)</attribute>-->
+<!--                </label>-->
+<!--                <xpath expr="//i[contains(@class, 'fa-long-arrow-right')]" position="attributes">-->
+<!--                    <attribute name="invisible">context.get('fsm_mode', False)</attribute>-->
+<!--                </xpath>-->
+
+<!--                &lt;!&ndash;  <xpath expr="//div[@class='w-100']" position="replace"/> &ndash;&gt;-->
+<!--            </field>-->
+<!--        </record>-->
+
+        <record id="view_project_task_inherit_sale_project_form" model="ir.ui.view">
+            <field name="name">view.project.task.inherit.sale.project.form</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="sale_project.view_sale_project_inherit_form"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='sale_order_id']" position="attributes">
+                    <attribute name="invisible">context.get('fsm_mode', False)</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="project_task_form_inherit_project_domain" model="ir.ui.view">
+            <field name="name">project.task.form.inherit.project.domain</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='project_id']" position="attributes">
+                    <attribute name="domain">[]</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="project_task_form_restore_field_editability" model="ir.ui.view">
+            <field name="name">project.task.form.restore.field.editability</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="priority" eval="999"/>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='partner_id']" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                    <attribute name="options">{'always_reload': True}</attribute>
+                    <attribute name="context">{'show_address': 1}</attribute>
+                </xpath>
+                <xpath expr="//field[@name='project_id']" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                    <attribute name="domain">[]</attribute>
+                </xpath>
+                <xpath expr="//field[@name='stage_id']" position="attributes">
+                    <attribute name="readonly">0</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <!--        &lt;!&ndash;MENU ITEM TO CALL ACTION PROJECT GROUP BY &ndash;&gt;-->
+        <!--        <menuitem name="Task Group" id="menu_task_group" action="acton_task_group_by" sequence="1"-->
+        <!--                  parent="project.menu_main_pm"/>-->
+
+        <record id="project_task_tree_status_column" model="ir.ui.view">
+            <field name="name">project.task.tree.status.column</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="co_erp_tally.project_task_tree_inherit"/>
+            <field name="priority">910</field>
+            <field name="arch" type="xml">
+                <xpath expr="//tree/field[@name='stage_id']" position="attributes">
+                    <attribute name="string">Status</attribute>
+                    <attribute name="optional">show</attribute>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="project_task_search_status_filters" model="ir.ui.view">
+            <field name="name">project.task.search.status.filters</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_search_form"/>
+            <field name="priority">900</field>
+            <field name="arch" type="xml">
+                <xpath expr="//search" position="inside">
+                    <separator/>
+                    <filter name="status_todo" string="To Do"
+                            domain="[('stage_id.name', '=', 'To Do')]"/>
+                    <filter name="status_pending" string="Pending"
+                            domain="[('stage_id.name', '=', 'Pending')]"/>
+                    <filter name="status_done" string="Done"
+                            domain="[('stage_id.name', '=', 'Done')]"/>
+                    <filter name="status_hold" string="Hold"
+                            domain="[('stage_id.name', '=', 'Hold')]"/>
+                    <filter name="status_cancelled" string="Cancelled"
+                            domain="[('stage_id.name', '=', 'Cancelled')]"/>
+                </xpath>
+            </field>
+        </record>
+
+        <record id="view_project_task_form_stage_domain_cpabooks" model="ir.ui.view">
+            <field name="name">project.task.form.stage.domain.cpabooks</field>
+            <field name="model">project.task</field>
+            <field name="inherit_id" ref="project.view_task_form2"/>
+            <field name="priority">950</field>
+            <field name="arch" type="xml">
+                <xpath expr="//field[@name='stage_id']" position="attributes">
+                    <attribute name="domain">[('name', 'in', ['To Do', 'Pending', 'Done', 'Hold', 'Cancelled'])]</attribute>
+                    <attribute name="string">Status</attribute>
+                </xpath>
+            </field>
+        </record>
+
+    </data>
+</odoo>

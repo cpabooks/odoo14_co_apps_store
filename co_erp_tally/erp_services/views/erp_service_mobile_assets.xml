@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Phone layout of My Activity Dashboard (/my-activity). In its own file, so a change of erp_service_assets.xml does not drop it. -->
+    <template id="webclient_bootstrap_mobile_assets" inherit_id="web.webclient_bootstrap" name="ERP Services Mobile Assets" priority="99">
+        <xpath expr="//t[@t-call-assets='web.assets_backend'][@t-css='false']" position="after">
+            <link rel="stylesheet" type="text/css" href="/co_erp_tally/static/erp_services/src/css/erp_service_mobile.css"/>
+            <script type="text/javascript" src="/co_erp_tally/static/erp_services/src/js/erp_service_mobile.js"/>
+        </xpath>
+    </template>
+</odoo>

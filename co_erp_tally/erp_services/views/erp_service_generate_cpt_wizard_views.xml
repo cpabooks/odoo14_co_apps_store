@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_generate_cpt_wizard_view_form" model="ir.ui.view">
+        <field name="name">erp.service.generate.cpt.wizard.form</field>
+        <field name="model">erp.service.generate.cpt.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Generate CPT from Tasks">
+                <group>
+                    <field name="generation_mode"/>
+                    <field name="project_id" attrs="{'required': [('generation_mode', '=', 'project')], 'invisible': [('generation_mode', '!=', 'project')]}"/>
+                    <field name="scope_id" attrs="{'invisible': [('generation_mode', '=', 'task')]}"/>
+                    <field name="task_id" domain="[('project_id', '=?', project_id), ('scope_id', '=?', scope_id)]" attrs="{'required': [('generation_mode', '=', 'task')], 'invisible': [('generation_mode', '!=', 'task')]}"/>
+                </group>
+                <footer>
+                    <button string="Close" special="cancel" class="btn-secondary"/>
+                    <button name="action_generate_cpt" type="object" string="Generate CPT" class="btn-primary"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="erp_service_generate_cpt_wizard_action" model="ir.actions.act_window">
+        <field name="name">Generate CPT from Tasks</field>
+        <field name="res_model">erp.service.generate.cpt.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="erp_service_contract_create_form_action" model="ir.actions.act_window">
+        <field name="name">Create CPT</field>
+        <field name="res_model">erp.service.contract</field>
+        <field name="view_mode">form</field>
+        <field name="target">current</field>
+        <field name="context">{}</field>
+    </record>
+</odoo>

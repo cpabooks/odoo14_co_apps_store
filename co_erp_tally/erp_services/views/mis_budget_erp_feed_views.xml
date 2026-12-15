@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Keep this inactive xmlid so upgrades can overwrite stale inherited views
+         without validating them. The active budget form now lives in ERP Services. -->
+    <record id="mis_budget_form_view_erp_feed" model="ir.ui.view">
+        <field name="name">mis.budget.form.erp.feed</field>
+        <field name="model">mis.budget</field>
+        <field name="inherit_id" eval="False"/>
+        <field name="mode">primary</field>
+        <field name="priority">999</field>
+        <field name="active" eval="False"/>
+        <field name="arch" type="xml">
+            <form string="Budgets"/>
+        </field>
+    </record>
+</odoo>

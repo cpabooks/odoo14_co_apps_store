@@ -1,0 +1,282 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="activity_project_category_tree_view" model="ir.ui.view">
+        <field name="name">activity.project.category.tree</field>
+        <field name="model">activity.project.category</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="color" widget="color_picker"/>
+                <field name="project_count"/>
+                <field name="task_count"/>
+                <field name="activity_count"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="activity_project_category_form_view" model="ir.ui.view">
+        <field name="name">activity.project.category.form</field>
+        <field name="model">activity.project.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="sequence"/>
+                        <field name="color" widget="color_picker"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="project_count" readonly="1"/>
+                        <field name="task_count" readonly="1"/>
+                        <field name="activity_count" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="activity_project_category_action" model="ir.actions.act_window">
+        <field name="name">Project Categories</field>
+        <field name="res_model">activity.project.category</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="activity_project_scope_group_tree_view" model="ir.ui.view">
+        <field name="name">activity.project.scope.group.tree</field>
+        <field name="model">activity.project.scope.group</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="task_count"/>
+                <field name="activity_count"/>
+                <field name="forecast_hours"/>
+                <field name="actual_hours"/>
+                <field name="active"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="activity_project_scope_group_form_view" model="ir.ui.view">
+        <field name="name">activity.project.scope.group.form</field>
+        <field name="model">activity.project.scope.group</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="project_id"/>
+                        <field name="sequence"/>
+                        <field name="color" widget="color_picker"/>
+                        <field name="active"/>
+                    </group>
+                    <group>
+                        <field name="task_count" readonly="1"/>
+                        <field name="activity_count" readonly="1"/>
+                        <field name="forecast_hours" readonly="1"/>
+                        <field name="actual_hours" readonly="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="activity_project_scope_group_action" model="ir.actions.act_window">
+        <field name="name">Scope Groups</field>
+        <field name="res_model">activity.project.scope.group</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="activity_project_form_inherit_dashboard" model="ir.ui.view">
+        <field name="name">project.project.form.activity.dashboard.inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.edit_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='settings']/group" position="after">
+                <group string="Activity Dashboard Metrics">
+                    <group>
+                        <field name="task_count_total" readonly="1"/>
+                        <field name="activity_count_total" readonly="1"/>
+                    </group>
+                    <group>
+                        <field name="forecast_activity_hours" readonly="1"/>
+                        <field name="actual_activity_hours" readonly="1"/>
+                    </group>
+                </group>
+                <group string="Scope Groups">
+                    <field name="scope_group_ids">
+                        <tree editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="active"/>
+                            <field name="task_count" readonly="1"/>
+                            <field name="activity_count" readonly="1"/>
+                            <field name="forecast_hours" readonly="1"/>
+                            <field name="actual_hours" readonly="1"/>
+                        </tree>
+                    </field>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="activity_project_tree_inherit_dashboard" model="ir.ui.view">
+        <field name="name">project.project.tree.activity.dashboard.inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="activity_category_id" optional="hide"/>
+                <field name="active" optional="show"/>
+                <field name="task_count_total" optional="hide"/>
+                <field name="activity_count_total" optional="hide"/>
+                <field name="forecast_activity_hours" optional="hide"/>
+                <field name="actual_activity_hours" optional="hide"/>
+            </xpath>
+            <xpath expr="//field[@name='user_id']" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="activity_project_search_inherit_dashboard" model="ir.ui.view">
+        <field name="name">project.project.search.activity.dashboard.inherit</field>
+        <field name="model">project.project</field>
+        <field name="inherit_id" ref="project.view_project_project_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="activity_category_id"/>
+                <filter string="Active Projects" name="active_projects" domain="[('active', '=', True)]"/>
+                <filter string="Inactive Projects" name="inactive_projects" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Project Category" name="group_by_activity_category"
+                            context="{'group_by': 'activity_category_id'}"/>
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="activity_task_form_inherit_dashboard" model="ir.ui.view">
+        <field name="name">project.task.form.activity.dashboard.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_form2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_id']" position="after">
+                <field name="activity_category_id" readonly="1"/>
+                <field name="scope_group_id"/>
+                <field name="active"/>
+            </xpath>
+            <xpath expr="//notebook" position="inside">
+                <page string="Activity Control">
+                    <group>
+                        <group>
+                            <field name="activity_count" readonly="1"/>
+                            <field name="activity_forecast_hours" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="activity_actual_hours" readonly="1"/>
+                            <field name="activity_variance_hours" readonly="1"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="activity_task_tree_inherit_dashboard" model="ir.ui.view">
+        <field name="name">project.task.tree.activity.dashboard.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_tree2"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='project_id']" position="after">
+                <field name="activity_category_id" optional="show"/>
+                <field name="scope_group_id" optional="show"/>
+                <field name="activity_count" optional="show"/>
+                <field name="activity_forecast_hours" optional="show"/>
+                <field name="activity_actual_hours" optional="show"/>
+                <field name="active" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="activity_task_search_inherit_dashboard" model="ir.ui.view">
+        <field name="name">project.task.search.activity.dashboard.inherit</field>
+        <field name="model">project.task</field>
+        <field name="inherit_id" ref="project.view_task_search_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="activity_category_id"/>
+                <field name="scope_group_id"/>
+                <filter string="Active Tasks" name="active_tasks" domain="[('active', '=', True)]"/>
+                <filter string="Inactive Tasks" name="inactive_tasks" domain="[('active', '=', False)]"/>
+            </xpath>
+            <xpath expr="//search/group" position="inside">
+                <filter string="Project Category" name="task_group_category"
+                        context="{'group_by': 'activity_category_id'}"/>
+                <filter string="Scope Group" name="task_group_scope" context="{'group_by': 'scope_group_id'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="activity_mail_tree_inherit_dashboard" model="ir.ui.view">
+        <field name="name">mail.activity.tree.activity.dashboard.inherit</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-danger">state == 'overdue'</attribute>
+                <attribute name="decoration-warning">state == 'today'</attribute>
+                <attribute name="decoration-success">state == 'done'</attribute>
+                <attribute name="decoration-muted">active == False</attribute>
+            </xpath>
+            <xpath expr="//tree" position="inside">
+                <field name="state" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='summary']" position="after">
+                <field name="project_id" optional="show"/>
+                <field name="scope_group_id" optional="show"/>
+                <field name="task_id" optional="show"/>
+                <field name="user_id" optional="show"/>
+                <field name="initial_planned_hour" optional="show"/>
+                <field name="actual_timesheet_hours" optional="show"/>
+                <field name="activity_variance_hours" optional="show"/>
+                <field name="active" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="activity_mail_done_tree_inherit_dashboard" model="ir.ui.view">
+        <field name="name">mail.activity.done.tree.activity.dashboard.inherit</field>
+        <field name="model">mail.activity</field>
+        <field name="inherit_id" ref="mail.mail_activity_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//tree" position="attributes">
+                <attribute name="decoration-success">state == 'done'</attribute>
+                <attribute name="decoration-muted">active == False</attribute>
+            </xpath>
+            <xpath expr="//field[@name='project_id']" position="after">
+                <field name="scope_group_id" optional="show"/>
+                <field name="task_id" optional="show"/>
+                <field name="actual_timesheet_hours" optional="show"/>
+                <field name="activity_variance_hours" optional="show"/>
+                <field name="active" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!--    <menuitem id="menu_activity_project_category"-->
+    <!--              name="Project Categories"-->
+    <!--              parent="menu_task_main"-->
+    <!--              action="activity_project_category_action"-->
+    <!--              sequence="20"/>-->
+
+    <!--    <menuitem id="menu_activity_scope_groups"-->
+    <!--              name="Scope Groups"-->
+    <!--              parent="menu_task_main"-->
+    <!--              action="activity_project_scope_group_action"-->
+    <!--              sequence="21"/>-->
+</odoo>

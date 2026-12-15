@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="erp_service_project_allocation_wizard_form_view" model="ir.ui.view">
+        <field name="name">erp.service.project.allocation.wizard.form</field>
+        <field name="model">erp.service.project.allocation.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Allocate Project Under Contract">
+                <group>
+                    <field name="profile_id" invisible="1"/>
+                    <field name="contract_id" attrs="{'required': [('create_new_contract', '=', False)]}"/>
+                    <field name="create_new_contract"/>
+                    <field name="new_contract_name" attrs="{'invisible': [('create_new_contract', '=', False)]}"/>
+                    <field name="scope_id" attrs="{'invisible': [('create_new_contract', '=', False)]}" options="{'no_create_edit': False}"/>
+                </group>
+                <footer>
+                    <button name="action_confirm" type="object" string="Continue" class="oe_highlight"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>
