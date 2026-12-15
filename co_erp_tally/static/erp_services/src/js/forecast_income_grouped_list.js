@@ -63,7 +63,7 @@ var ForecastIncomeGroupedList = AbstractField.extend({
 
     _incomeDomain: function () {
         var forecastId = this._getForecastId();
-        return [['forecast_id', '=', forecastId], ['display_type', '=', false)].concat(
+        return [['forecast_id', '=', forecastId], ['display_type', '=', false]].concat(
             forecastKeywordDomain(this._keyword)
         );
     },

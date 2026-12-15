@@ -193,6 +193,9 @@ def patch():
         new = re.sub(r'''((?:src|href)="/%s/static/[^"?]+)\?v=[^"]*"''' % TECH, r'\1"', text)
         if new != text:
             f.write_text(new)
+    # Source typo (file is not in any asset bundle, but CI runs node --check).
+    sub(d / 'static/erp_services/src/js/forecast_income_grouped_list.js',
+        "['display_type', '=', false)].concat(", "['display_type', '=', false]].concat(")
     # sh_pdc (OPL-1)
     sub(d / 'sequences/models/__init__.py', 'from . import pdc_voucher\n', '')
     # account_dynamic_reports (OPL-1) / account_reports (Enterprise): optional
