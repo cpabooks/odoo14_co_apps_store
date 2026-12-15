@@ -1,9 +1,11 @@
 # -*- coding: utf-8 -*-
 {'name': 'ERP Services & Tally',
- 'summary': 'Service contracts, projects, activities, budgets, Tally-style ledgers and VAT reports '
-            'in one app',
+ 'summary': 'Tally ERP for Odoo: Tally ledger, voucher register, VAT / FTA VAT report, service '
+            'contracts, AMC, budget and activities',
  'description': '\n'
-                'ERP Services and Tally Accounting for Odoo 14 Community.\n'
+                'ERP Services & Tally for Odoo 14 Community: Tally ERP style accounting,\n'
+                'Tally ledger, voucher register, VAT return, FTA VAT report, service contract,\n'
+                'AMC, project task, activity management and budget forecast in one app.\n'
                 '\n'
                 '* Service contracts, billing schedules, projects, tasks and an operational '
                 'register.\n'
@@ -235,7 +237,7 @@
           'erp_tally/views/mis_budget_erp_feed_views.xml',
           'erp_tally/views/erp_budget_menu.xml'],
  'qweb': ['static/activity/src/xml/activity_dashboard_new_view.xml'],
- 'images': ['static/description/icon.png'],
+ 'images': ['static/description/erp_tally_banner.png'],
  'pre_init_hook': 'pre_init_hook',
  'post_init_hook': 'post_init_hook',
  'installable': True,

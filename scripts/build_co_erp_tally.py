@@ -298,9 +298,11 @@ def write_root():
     glue = manifest('cpabooks_erp_tally')
     man = {
         'name': 'ERP Services & Tally',
-        'summary': 'Service contracts, projects, activities, budgets, Tally-style ledgers and VAT reports in one app',
+        'summary': 'Tally ERP for Odoo: Tally ledger, voucher register, VAT / FTA VAT report, service contracts, AMC, budget and activities',
         'description': """
-ERP Services and Tally Accounting for Odoo 14 Community.
+ERP Services & Tally for Odoo 14 Community: Tally ERP style accounting,
+Tally ledger, voucher register, VAT return, FTA VAT report, service contract,
+AMC, project task, activity management and budget forecast in one app.
 
 * Service contracts, billing schedules, projects, tasks and an operational register.
 * Activity management: schedule, done activities, dashboards and check lists.
@@ -322,7 +324,7 @@ ERP Services and Tally Accounting for Odoo 14 Community.
         'depends': depends,
         'data': data,
         'qweb': qweb,
-        'images': ['static/description/icon.png'],
+        'images': ['static/description/erp_tally_banner.png'],
         'pre_init_hook': 'pre_init_hook',
         'post_init_hook': 'post_init_hook',
         'installable': True,
@@ -336,6 +338,7 @@ ERP Services and Tally Accounting for Odoo 14 Community.
     page = ROOT / 'scripts' / 'co_erp_tally_index.html'
     if page.is_file():
         shutil.copy2(page, desc / 'index.html')
+    shutil.copy2(ROOT / 'scripts' / 'co_erp_tally_banner.png', desc / 'erp_tally_banner.png')
     for name in ('LICENSE', 'LICENSE.LESSER'):
         if (ROOT / name).is_file():
             shutil.copy2(ROOT / name, DST / name)
