@@ -43,5 +43,10 @@
     "original": "cpabooks_erp_tally",
     "technical": "co_erp_tally",
     "name": "ERP Services & Tally"
+  },
+  {
+    "original": "crm_enquiry_manager_cpa",
+    "technical": "co_crm_enquiry",
+    "name": "CRM Enquiry Manager"
   }
 ]
