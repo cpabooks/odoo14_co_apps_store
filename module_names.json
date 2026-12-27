@@ -38,5 +38,10 @@
     "original": "switchgear_cpa",
     "technical": "co_switchgear",
     "name": "Switchgear Production"
+  },
+  {
+    "original": "crm_enquiry_manager_cpa",
+    "technical": "co_crm_enquiry",
+    "name": "CRM Enquiry Manager"
   }
 ]

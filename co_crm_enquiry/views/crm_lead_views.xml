@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="crm_lead_view_form" model="ir.ui.view">
+        <field name="name">crm.lead.form.cpabooks.enquiry</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_lead_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div class="oe_title" name="enquiry">
+                    <h2>
+                        <field name="can_edit_enquiry_number" invisible="1"/>
+                        <field name="enquiry_number"
+                               readonly="not can_edit_enquiry_number"/>
+                    </h2>
+                </div>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="before">
+                <group name="enquiry_details">
+                    <group string="Enquiry">
+                        <field name="customer_ref"/>
+                        <field name="crm_date"/>
+                        <field name="project_id"/>
+                    </group>
+                    <group string="Follow-up">
+                        <field name="next_action"/>
+                        <field name="next_action_date"/>
+                        <field name="last_action" string="Last Action"/>
+                        <field name="summary_note"/>
+                    </group>
+                </group>
+            </xpath>
+            <xpath expr="//sheet/notebook" position="inside">
+                <page name="consultant_client" string="Consultant &amp; Client">
+                    <group>
+                        <group string="Consultant Company">
+                            <field name="consultant_company_name" string="Company"/>
+                            <label for="consultant_street" string="Address"/>
+                            <div class="o_address_format">
+                                <field name="consultant_street" placeholder="Street..." class="o_address_street"/>
+                                <field name="consultant_street2" placeholder="Street 2..." class="o_address_street"/>
+                                <field name="consultant_city" placeholder="City" class="o_address_city"/>
+                                <field name="consultant_state_id" placeholder="State" class="o_address_state"
+                                       options="{'no_open': True}"/>
+                                <field name="consultant_zip" placeholder="ZIP" class="o_address_zip"/>
+                                <field name="consultant_country_id" placeholder="Country" class="o_address_country"
+                                       options="{'no_open': True, 'no_create': True}"/>
+                            </div>
+                            <field name="consultant_website" string="Website" widget="url"
+                                   placeholder="e.g. https://www.example.com"/>
+                            <field name="consultant_lang_id" string="Language" options="{'no_create': True}"/>
+                        </group>
+                        <group string="Client Company">
+                            <field name="client_company_name" string="Company"/>
+                            <label for="client_street" string="Address"/>
+                            <div class="o_address_format">
+                                <field name="client_street" placeholder="Street..." class="o_address_street"/>
+                                <field name="client_street2" placeholder="Street 2..." class="o_address_street"/>
+                                <field name="client_city" placeholder="City" class="o_address_city"/>
+                                <field name="client_state_id" placeholder="State" class="o_address_state"
+                                       options="{'no_open': True}"/>
+                                <field name="client_zip" placeholder="ZIP" class="o_address_zip"/>
+                                <field name="client_country_id" placeholder="Country" class="o_address_country"
+                                       options="{'no_open': True, 'no_create': True}"/>
+                            </div>
+                            <field name="client_website" string="Website" widget="url"
+                                   placeholder="e.g. https://www.example.com"/>
+                            <field name="client_lang_id" string="Language" options="{'no_create': True}"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_case_tree_view_oppor" model="ir.ui.view">
+        <field name="name">crm.lead.list.opportunity.cpabooks.enquiry</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_oppor"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="enquiry_number" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="customer_ref" optional="hide"/>
+                <field name="next_action" optional="show"/>
+                <field name="next_action_date" optional="show"/>
+                <field name="last_action" string="Last Action" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="crm_case_tree_view_leads" model="ir.ui.view">
+        <field name="name">crm.lead.list.lead.cpabooks.enquiry</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.crm_case_tree_view_leads"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="before">
+                <field name="enquiry_number" optional="show"/>
+            </xpath>
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="customer_ref" optional="hide"/>
+                <field name="next_action" optional="show"/>
+                <field name="next_action_date" optional="show"/>
+                <field name="last_action" string="Last Action" optional="hide"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_case_opportunities_filter" model="ir.ui.view">
+        <field name="name">crm.lead.search.opportunity.cpabooks.enquiry</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_opportunities_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="enquiry_number"/>
+                <field name="customer_ref"/>
+                <field name="consultant_company_name"/>
+                <field name="client_company_name"/>
+                <field name="project_id"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Next Action Due" name="next_action_due"
+                        domain="[('next_action_date', '&lt;=', 'today')]"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_crm_case_leads_filter" model="ir.ui.view">
+        <field name="name">crm.lead.search.lead.cpabooks.enquiry</field>
+        <field name="model">crm.lead</field>
+        <field name="inherit_id" ref="crm.view_crm_case_leads_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="enquiry_number"/>
+                <field name="customer_ref"/>
+                <field name="consultant_company_name"/>
+                <field name="client_company_name"/>
+                <field name="project_id"/>
+            </xpath>
+            <xpath expr="//search" position="inside">
+                <separator/>
+                <filter string="Next Action Due" name="next_action_due"
+                        domain="[('next_action_date', '&lt;=', 'today')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
